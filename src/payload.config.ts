@@ -17,6 +17,36 @@ import { cloudinaryMediaStorage } from './lib/storage'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+/**
+ * Supabase PostgreSQL pooler over TLS on Vercel.
+ *
+ * `pg` v8 maps `sslmode=require` to `verify-full`, and a `sslrootcert` filesystem
+ * path / Supabase CA bundle isn't reliably present on Vercel -> `SELF_SIGNED_CERT_IN_CHAIN`.
+ * We keep TLS encryption but set `ssl.rejectUnauthorized = false`, and strip
+ * `sslmode`/`sslrootcert`/`ssl`/`uselibpqcompat` from the connection string so they
+ * can't re-enable cert chain verification. No credentials are hardcoded or logged.
+ *
+ * `DATABASE_URL` (pooler :6543) || `DATABASE_URI`; migrations/`PAYLOAD_DB_PUSH`
+ * reuse `DIRECT_URL` via `schema-push` (`DATABASE_URL=$DIRECT_URL`).
+ */
+function buildPoolConfig(): { connectionString: string; ssl?: { rejectUnauthorized: boolean } } {
+  const raw = (process.env.DATABASE_URL || process.env.DATABASE_URI || '').trim()
+  let connectionString = raw
+  if (raw) {
+    try {
+      const u = new URL(raw)
+      for (const k of ['sslmode', 'sslrootcert', 'ssl', 'uselibpqcompat']) u.searchParams.delete(k)
+      connectionString = u.toString()
+    } catch {
+      connectionString = raw
+    }
+  }
+  return {
+    connectionString,
+    ssl: raw ? { rejectUnauthorized: false } : undefined,
+  }
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -33,9 +63,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || process.env.DATABASE_URI || '',
-    },
+    pool: buildPoolConfig(),
     push: process.env.PAYLOAD_DB_PUSH === 'true',
   }),
   // Cloudinary storage for ALL unstructured binary media; Supabase PostgreSQL for structured data only.
