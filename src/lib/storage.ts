@@ -1,55 +1,181 @@
-import { s3Storage } from '@payloadcms/storage-s3'
-import type { GenerateFileURL } from '@payloadcms/plugin-cloud-storage/types'
-
 /**
- * Supabase public object URLs look like:
- *   https://<ref>.supabase.co/storage/v1/object/public/<bucket>/<objectKey>
+ * Cloudinary storage adapter for Payload CMS 3.x `@payloadcms/plugin-cloud-storage`.
  *
- * The S3 adapter's default URL (https://<ref>.supabase.co/storage/v1/s3/<bucket>/<key>) is the
- * private S3 API endpoint and is NOT publicly readable. We override via the collection-level
- * `generateFileURL` so every Media `url` resolves to the Supabase public CDN form.
- *
- * `prefix` here is the object's folder (the document `prefix` field, folded with `_objectKey`),
- * and `filename` is already size-aware. The plugin guarantees this `prefix` matches the path the
- * file was actually uploaded to, so the URL always points at the real object.
+ * Architecture: Supabase PostgreSQL holds ONLY lightweight structured data
+ * (services, sectors, case-study text, team info, insights text, inquiries).
+ * ALL unstructured binary media (images, videos, downloadable PDFs/raw) are
+ * offloaded to Cloudinary's CDN. `disableLocalStorage: true`, nothing is written
+ * to the local filesystem, and Supabase Storage / `@payloadcms/storage-s3` is
+ * removed — Supabase is used solely for PostgreSQL (`DATABASE_URL`/`DIRECT_URL`).
  */
-const mediaFileURL: GenerateFileURL = ({ filename, prefix }) => {
-  const base = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const bucket = process.env.S3_BUCKET
-  if (!base || !bucket || !filename) return ''
-  const folder = prefix ? `${prefix}/` : ''
-  return `${base}/storage/v1/object/public/${bucket}/${folder}${filename}`
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
+import type {
+  Adapter,
+  GeneratedAdapter,
+  GenerateURL,
+  HandleDelete,
+  HandleUpload,
+  StaticHandler,
+} from '@payloadcms/plugin-cloud-storage/types'
+import { v2 as cloudinary } from 'cloudinary'
+
+/** Organized Cloudinary folder root. Everything lands under `pulse-consultant/...`. */
+const FOLDER_ROOT = 'pulse-consultant'
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
+  api_key: process.env.CLOUDINARY_API_KEY || '',
+  api_secret: process.env.CLOUDINARY_API_SECRET || '',
+  secure: true,
+})
+
+type CloudinaryResourceType = 'image' | 'video' | 'raw'
+
+/** Map MIME → Cloudinary destroy `resource_type`. Upload itself uses `resource_type: 'auto'`. */
+function resourceTypeForMime(mimeType: string | undefined): CloudinaryResourceType {
+  if (!mimeType) return 'raw'
+  if (mimeType.startsWith('image/')) return 'image'
+  if (mimeType.startsWith('video/')) return 'video'
+  return 'raw'
+}
+
+/** Infer stored Cloudinary `resource_type` from a `secure_url`. */
+function resourceTypeFromUrl(url: string | undefined): CloudinaryResourceType {
+  if (!url) return 'image'
+  if (/\/video\/upload\//.test(url)) return 'video'
+  if (/\/raw\/upload\//.test(url)) return 'raw'
+  return 'image'
+}
+
+function folderFor(prefix: string | undefined, category: string | undefined): string {
+  return [FOLDER_ROOT, prefix, category].filter(Boolean).join('/')
+}
+
+const handleUpload: HandleUpload = async ({ file, data }) => {
+  const category = typeof data?.category === 'string' ? data.category : undefined
+  const docPrefix = typeof data?.prefix === 'string' ? data.prefix : undefined
+  const folder = folderFor(docPrefix, category)
+
+  const buffer = file.buffer
+  if (!buffer) throw new Error(`Cloudinary handleUpload: no buffer for ${file.filename}`)
+
+  const result = await new Promise<Record<string, any>>((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        resource_type: 'auto', // images, videos, raw/PDF — Cloudinary picks the right pipeline
+        use_filename: true,
+        unique_filename: true,
+        overwrite: false,
+        invalidate: true,
+        // keep PDFs/raw documents deliverable; delivery also requires
+        // Cloudinary Dashboard → Settings → Security → "Allow delivery of PDF and ZIP files"
+      },
+      (error, res) => (error ? reject(error) : resolve((res ?? {}) as Record<string, any>)),
+    )
+    stream.end(buffer)
+  })
+
+  const secureUrl = typeof result.secure_url === 'string' ? result.secure_url : ''
+  const publicId = typeof result.public_id === 'string' ? result.public_id : ''
+  const resourceType = (result.resource_type as CloudinaryResourceType) || resourceTypeForMime(file.mimeType)
+
+  return {
+    // Payload FileData.url → direct Cloudinary CDN URL
+    url: secureUrl,
+    // keep original filename for reference; `public_id` is the Cloudinary key
+    filename: file.filename,
+    cloudinaryPublicId: publicId,
+    cloudinarySecureUrl: secureUrl,
+    cloudinaryResourceType: resourceType,
+  }
+}
+
+const handleDelete: HandleDelete = async ({ doc }) => {
+  const record = doc as unknown as Record<string, unknown>
+  const publicId =
+    typeof record.cloudinaryPublicId === 'string' && record.cloudinaryPublicId
+      ? record.cloudinaryPublicId
+      : undefined
+
+  if (!publicId) return
+
+  const resourceType =
+    (typeof record.cloudinaryResourceType === 'string' ? (record.cloudinaryResourceType as CloudinaryResourceType) : undefined) ||
+    resourceTypeFromUrl(typeof record.url === 'string' ? record.url : undefined)
+
+  try {
+    await cloudinary.uploader.destroy(publicId, { resource_type: resourceType, invalidate: true })
+  } catch {
+    // Deletion in Payload should not hard-fail if the asset is already gone in Cloudinary.
+  }
+}
+
+const generateURL: GenerateURL = ({ data, filename }) => {
+  const record = (data ?? {}) as Record<string, unknown>
+  // Prefer the stored Cloudinary secure_url captured at upload time.
+  if (typeof record.url === 'string' && record.url) return record.url
+  if (typeof record.cloudinarySecureUrl === 'string' && record.cloudinarySecureUrl) {
+    return record.cloudinarySecureUrl
+  }
+  // Reconstruct a Cloudinary CDN URL as a last resort.
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME
+  const publicId = typeof record.cloudinaryPublicId === 'string' ? record.cloudinaryPublicId : ''
+  if (cloud && publicId) {
+    const rt = resourceTypeFromUrl(typeof record.url === 'string' ? record.url : undefined)
+    return `https://res.cloudinary.com/${cloud}/${rt}/upload/${publicId}`
+  }
+  return filename ?? ''
+}
+
+const staticHandler: StaticHandler = async () => {
+  // Files are served directly from Cloudinary CDN via `generateURL`; Payload proxy is disabled.
+  return new Response(null, { status: 404 })
+}
+
+/** Custom Cloudinary adapter factory for `cloudStoragePlugin`. */
+export const cloudinaryAdapter: Adapter = ({ prefix }) => {
+  const generated: GeneratedAdapter = {
+    name: 'cloudinary',
+    handleUpload,
+    handleDelete,
+    generateURL,
+    staticHandler,
+    fields: [
+      {
+        name: 'cloudinaryPublicId',
+        type: 'text',
+        admin: { readOnly: true, description: 'Cloudinary `public_id`.', condition: () => false },
+      },
+      {
+        name: 'cloudinarySecureUrl',
+        type: 'text',
+        admin: { readOnly: true, description: 'Cloudinary `secure_url`.', condition: () => false },
+      },
+      {
+        name: 'cloudinaryResourceType',
+        type: 'text',
+        admin: { readOnly: true, description: 'Cloudinary `resource_type`.', condition: () => false },
+      },
+    ],
+  }
+  void prefix
+  return generated
 }
 
 /**
- * S3 storage plugin for the Media collection, backed by Supabase Storage's S3-compatible API.
- *
- * Gated by env so the build passes WITHOUT Supabase credentials: when the S3 access key and
- * bucket are present the plugin enables cloud storage, otherwise Media falls back to local
- * storage. `alwaysInsertFields` keeps the `prefix`/`_objectKey` fields in the schema even when
- * the plugin is disabled, so `payload-types.ts` stays stable across build and runtime.
+ * Payload `cloudStoragePlugin` instance. `disableLocalStorage: true`; `prefix` is folded
+ * into the Cloudinary folder alongside `pulse-consultant/` + the Media `category`.
  */
-export const s3MediaStorage = s3Storage({
-  enabled: Boolean(process.env.S3_ACCESS_KEY_ID && process.env.S3_BUCKET),
+export const cloudinaryMediaStorage = cloudStoragePlugin({
   alwaysInsertFields: true,
-  config: {
-    endpoint: process.env.S3_ENDPOINT,
-    region: process.env.S3_REGION,
-    credentials: {
-      accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-      secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
-    },
-    forcePathStyle: process.env.S3_FORCE_PATH_STYLE !== 'false',
-  },
-  bucket: process.env.S3_BUCKET || 'media',
+  enabled: true,
   collections: {
     media: {
-      // No collection-level folder: the bucket name is the namespace. Per-document folders are
-      // set by the Media `beforeChange` hook (prefix = category).
-      prefix: '',
-      generateFileURL: mediaFileURL,
-      // Serve files directly from the public CDN URL instead of proxying through Payload.
+      adapter: cloudinaryAdapter,
+      disableLocalStorage: true,
       disablePayloadAccessControl: true,
+      prefix: '',
     },
   },
 })

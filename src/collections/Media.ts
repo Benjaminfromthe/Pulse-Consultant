@@ -14,7 +14,7 @@ export const Media: CollectionConfig = {
       label: 'Media Category',
       admin: {
         position: 'sidebar',
-        description: 'Organizes the file under this folder in the Supabase bucket.',
+        description: 'Organizes the asset under a `pulse-consultant/<category>/` folder in Cloudinary.',
       },
       options: [
         { label: 'Team Avatar', value: 'team-avatar' },
@@ -26,9 +26,9 @@ export const Media: CollectionConfig = {
   ],
   upload: true,
   hooks: {
-    // Runs BEFORE the S3 plugin's normalizeUploadPrefix hook (the plugin spreads existing
-    // collection hooks first), so the injected `prefix` field becomes the category and the
-    // plugin composes it into the object key. Guarded: only on a real upload with a category.
+    // Runs BEFORE the cloud-storage plugin's normalizeUploadPrefix hook (the plugin spreads
+    // existing collection hooks first), so the injected `prefix` field becomes the category
+    // and the plugin composes it into the Cloudinary folder. Guarded: only on real uploads.
     beforeChange: [
       ({ data, req }) => {
         if (!data || !req?.file) return data

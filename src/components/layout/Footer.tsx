@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { MapPin, Mail, Phone, Calendar, Download } from 'lucide-react';
+import { companyProfileUrl } from '@/lib/companyProfileUrl';
 
 const offices = ['Lagos, Nigeria', 'Nairobi, Kenya', 'Johannesburg, RSA'];
 const navLinks = [
@@ -37,7 +38,7 @@ export default function Footer() {
               for ambitious enterprises across Pan-African markets.
             </p>
             <a
-              href="/pulse-consultant-company-profile.pdf"
+              href={companyProfileUrl()}
               className="inline-flex items-center gap-2 text-xs font-semibold text-[#C5A15B] hover:text-white transition-colors"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />

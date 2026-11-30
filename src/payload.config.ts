@@ -12,7 +12,7 @@ import { Insights } from './collections/Insights'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { Inquiries } from './collections/Inquiries'
-import { s3MediaStorage } from './lib/storage'
+import { cloudinaryMediaStorage } from './lib/storage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -38,7 +38,8 @@ export default buildConfig({
     },
     push: process.env.PAYLOAD_DB_PUSH === 'true',
   }),
-  plugins: [s3MediaStorage],
+  // Cloudinary storage for ALL unstructured binary media; Supabase PostgreSQL for structured data only.
+  plugins: [cloudinaryMediaStorage],
   sharp,
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
 })

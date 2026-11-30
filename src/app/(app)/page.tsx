@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { companyProfileUrl } from '@/lib/companyProfileUrl';
 import {
   Calendar, ArrowRight, FileText, CheckCircle,
   Award, Lock, ShieldCheck, FileDown, TrendingUp, Handshake,
@@ -693,7 +694,7 @@ export default function HomePage() {
           </div>
           <a
             className="w-full sm:w-auto px-space-md py-2.5 rounded bg-primary-container text-on-primary font-label-md text-label-md font-semibold text-center hover:bg-primary transition-all"
-            href="/pulse-consultant-company-profile.pdf"
+            href={companyProfileUrl()}
           >
             Download PDF
           </a>

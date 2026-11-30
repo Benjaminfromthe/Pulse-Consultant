@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import {
   Menu, X, Calendar, Download, ChevronRight
 } from 'lucide-react'
+import { companyProfileUrl } from '@/lib/companyProfileUrl'
 
 const navLinks = [
   { label: 'Home',       href: '/' },
@@ -129,7 +130,7 @@ export default function Header() {
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
             <a
-              href="/pulse-consultant-company-profile.pdf"
+              href={companyProfileUrl()}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
             >
               <Download className="w-4 h-4 shrink-0" />

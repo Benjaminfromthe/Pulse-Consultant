@@ -4,6 +4,13 @@ import type { NextConfig } from 'next'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
-const nextConfig: NextConfig = {}
+const nextConfig: NextConfig = {
+  images: {
+    // Cloudinary CDN delivery for all unstructured binary media offloaded from Supabase.
+    remotePatterns: [
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
+    ],
+  },
+}
 
 export default withNextIntl(withPayload(nextConfig))
