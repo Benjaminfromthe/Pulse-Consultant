@@ -1,5 +1,6 @@
 import { getPayloadClient } from '@/lib/payload'
 import Link from 'next/link'
+import { Users, ChevronRight, UserCog, Calendar } from 'lucide-react'
 import TeamMemberCard from '@/components/cards/TeamMemberCard'
 
 export const metadata = {
@@ -58,11 +59,11 @@ export default async function TeamPage() {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#C5A15B]">Our Team</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">groups</span>
+          <Users className="w-4 h-4 shrink-0 text-[#C5A15B]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Leadership &amp; Expertise</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
@@ -84,7 +85,7 @@ export default async function TeamPage() {
 
         {leadership.length === 0 ? (
           <div className="p-space-xl rounded-xl bg-surface-container-low text-center">
-            <span className="material-symbols-outlined text-[40px] text-on-surface-variant block mb-3">manage_accounts</span>
+            <UserCog className="w-10 h-10 shrink-0 text-on-surface-variant" />
             <p className="font-headline-sm text-headline-sm text-[#10243D] mb-2">Profiles Coming Soon</p>
             <p className="font-body-sm text-body-sm text-on-surface-variant">
               Leadership profiles are being updated. Check back soon or{' '}
@@ -148,7 +149,7 @@ export default async function TeamPage() {
           href="/contact"
           className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-white font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all"
         >
-          <span className="material-symbols-outlined text-[18px]">calendar_month</span>
+          <Calendar className="w-4 h-4 shrink-0" />
           Schedule a Consultation
         </Link>
       </section>

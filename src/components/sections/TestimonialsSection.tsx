@@ -55,7 +55,7 @@ export default function TestimonialsSection() {
         {/* Section header */}
         <div className="text-center mb-14">
           <div className="inline-block w-12 h-0.5 bg-gold mb-4" aria-hidden="true" />
-          <h2 className="font-playfair text-navy font-semibold text-3xl md:text-4xl mb-4">
+          <h2 className="  text-navy font-semibold text-3xl md:text-4xl mb-4">
             What Our Clients Say
           </h2>
           <p className="font-jakarta text-slate-600 max-w-xl mx-auto leading-relaxed">
@@ -76,7 +76,7 @@ export default function TestimonialsSection() {
               </blockquote>
               <div className="flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center text-white font-playfair font-semibold text-sm flex-shrink-0"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-white   font-semibold text-sm flex-shrink-0"
                   style={{background: 'linear-gradient(135deg, #10243D, #087F75)'}}
                   aria-hidden="true"
                 >

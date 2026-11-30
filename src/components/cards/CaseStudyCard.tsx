@@ -26,7 +26,7 @@ export default function CaseStudyCard({
             {sectorName}
           </span>
         )}
-        <h3 className="font-playfair text-xl font-semibold text-navy mt-2 mb-1">
+        <h3 className="  text-xl font-semibold text-navy mt-2 mb-1">
           {projectTitle}
         </h3>
         {authorizedClientName && (
@@ -41,7 +41,7 @@ export default function CaseStudyCard({
           <div className="flex gap-4 mb-4">
             {metrics.map((m, i) => (
               <div key={i} className="flex flex-col">
-                <span className="font-playfair text-gold font-semibold text-lg leading-tight">
+                <span className="  text-gold font-semibold text-lg leading-tight">
                   {m.value}
                 </span>
                 <span className="text-xs text-slate-500 leading-tight">{m.metric}</span>

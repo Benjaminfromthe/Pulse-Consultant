@@ -9,7 +9,7 @@ export default function CTABannerSection() {
     >
       <div className="section-container text-center">
         <div className="inline-block w-12 h-0.5 bg-gold mb-6" aria-hidden="true" />
-        <h2 className="font-playfair text-white font-semibold text-3xl md:text-4xl mb-5 leading-tight">
+        <h2 className="  text-white font-semibold text-3xl md:text-4xl mb-5 leading-tight">
           Ready to Transform Your Business?
         </h2>
         <p className="font-jakarta text-white/75 max-w-xl mx-auto mb-10 leading-relaxed">

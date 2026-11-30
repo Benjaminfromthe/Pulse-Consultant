@@ -25,7 +25,7 @@ export default async function CaseStudyPage({ params }: Props) {
     <main className="min-h-screen bg-offwhite">
       <section className="section-container py-20">
         <div className="max-w-4xl mx-auto">
-          <h1 className="font-playfair text-4xl md:text-5xl text-navy font-semibold mb-6">
+          <h1 className="  text-4xl md:text-5xl text-navy font-semibold mb-6">
             {caseStudy.projectTitle as string}
           </h1>
           {caseStudy.authorizedClientName && (

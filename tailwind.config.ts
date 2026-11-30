@@ -28,8 +28,8 @@ const config: Config = {
         border: '#E2E8F0',
       },
       fontFamily: {
-        playfair: ['var(--font-playfair)', 'serif'],
-        jakarta: ['var(--font-jakarta)', 'sans-serif'],
+        sans: ['var(--font-jakarta)', 'Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        jakarta: ['var(--font-jakarta)', 'Plus Jakarta Sans', 'sans-serif'],
       },
       boxShadow: {
         'card-1': '0px 1px 3px rgba(16,36,61,0.04), 0px 4px 8px rgba(16,36,61,0.02)',

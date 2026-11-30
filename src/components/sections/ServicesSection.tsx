@@ -44,7 +44,7 @@ export default function ServicesSection() {
         {/* Section header */}
         <div className="text-center mb-14">
           <div className="inline-block w-12 h-0.5 bg-gold mb-4" aria-hidden="true" />
-          <h2 className="font-playfair text-navy font-semibold text-3xl md:text-4xl mb-4">
+          <h2 className="  text-navy font-semibold text-3xl md:text-4xl mb-4">
             Our Services
           </h2>
           <p className="font-jakarta text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -67,7 +67,7 @@ export default function ServicesSection() {
               >
                 {service.icon}
               </div>
-              <h3 className="font-playfair text-navy font-semibold text-xl mb-3 group-hover:text-teal transition-colors duration-200">
+              <h3 className="  text-navy font-semibold text-xl mb-3 group-hover:text-teal transition-colors duration-200">
                 {service.title}
               </h3>
               <p className="font-jakarta text-slate-600 text-sm leading-relaxed">

@@ -57,7 +57,7 @@ export default async function ServicePage({ params }: Props) {
           <span className="inline-block text-sm font-semibold text-teal uppercase tracking-widest mb-4">
             {String(service.category).replace(/-/g, ' ')}
           </span>
-          <h1 className="font-playfair text-4xl md:text-5xl text-navy font-semibold mb-6">
+          <h1 className="  text-4xl md:text-5xl text-navy font-semibold mb-6">
             {service.title as string}
           </h1>
           <p className="text-slate-600 text-lg mb-10">{service.shortDescription as string}</p>

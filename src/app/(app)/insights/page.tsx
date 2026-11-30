@@ -1,5 +1,6 @@
 import { getPayloadClient } from '@/lib/payload'
 import InsightCard from '@/components/cards/InsightCard'
+import { Star, BookOpen, FileText, ChevronRight } from 'lucide-react'
 import InsightsClient from './InsightsClient'
 
 export const metadata = {
@@ -44,11 +45,11 @@ export default async function InsightsPage() {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <span>Home</span>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#C5A15B]">Insights</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">menu_book</span>
+          <BookOpen className="w-4 h-4 shrink-0 text-[#C5A15B]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Research &amp; Publications</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">Insights &amp; Publications</h1>
@@ -59,7 +60,7 @@ export default async function InsightsPage() {
       {featured.length > 0 && (
         <section className="w-full bg-surface px-margin-mobile py-space-xl md:px-margin-desktop">
           <div className="flex items-center gap-1 mb-space-md">
-            <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">star</span>
+            <Star className="w-4 h-4 shrink-0 text-[#C5A15B]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Featured</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
@@ -71,7 +72,7 @@ export default async function InsightsPage() {
       {/* All Insights with filter tabs */}
       <section className="w-full bg-surface-container-low px-margin-mobile py-space-xl md:px-margin-desktop">
         <div className="flex items-center gap-1 mb-space-md">
-          <span className="material-symbols-outlined text-[16px] text-primary">article</span>
+          <FileText className="w-4 h-4 shrink-0 text-primary" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">All Insights</span>
         </div>
         <InsightsClient insights={all} />

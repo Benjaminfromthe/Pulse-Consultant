@@ -1,8 +1,8 @@
 const stats = [
-  { value: '15+', label: 'Years Experience', description: 'Delivering expert financial guidance' },
-  { value: '500+', label: 'Clients Served', description: 'Across diverse industries' },
-  { value: '$2B+', label: 'Assets Managed', description: 'Under active advisory' },
-  { value: '98%', label: 'Client Retention', description: 'Year over year consistency' },
+  { value: 'Pan-African', label: 'Advisory Reach', description: 'Across diverse industries' },
+  { value: 'Senior-Led', label: 'Partner Engagement', description: 'Expert financial guidance' },
+  { value: 'Evidence-Based', label: 'Recommendations', description: 'Rigorous, data-driven analysis' },
+  { value: 'Confidential', label: 'Strict Discretion', description: 'Trusted, transparent counsel' },
 ];
 
 const values = [
@@ -16,7 +16,7 @@ const leadership = [
   {
     name: 'Dr. Emmanuel Okafor',
     title: 'Chief Executive Officer',
-    bio: 'A seasoned financial strategist with 20+ years leading corporate advisory mandates across West Africa.',
+    bio: 'A seasoned financial strategist leading corporate advisory mandates across West Africa.',
   },
   {
     name: 'Mrs. Adaeze Nwosu',
@@ -37,12 +37,12 @@ export default function AboutSection() {
         {/* Section header */}
         <div className="text-center mb-16">
           <div className="inline-block w-12 h-0.5 bg-gold mb-4" aria-hidden="true" />
-          <h2 className="font-playfair text-navy font-semibold text-3xl md:text-4xl mb-4">
+          <h2 className="  text-navy font-semibold text-3xl md:text-4xl mb-4">
             About Pulse Consultant
           </h2>
           <p className="font-jakarta text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Founded with a mandate to bring institutional-grade financial expertise to growing businesses,
-            Pulse Consultant has been a trusted partner for over 15 years.
+            Pulse Consultant has been a trusted partner for ambitious enterprises.
           </p>
         </div>
 
@@ -50,10 +50,10 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-20">
           {/* Story */}
           <div>
-            <h3 className="font-playfair text-navy font-semibold text-2xl mb-5">Our Story</h3>
+            <h3 className="  text-navy font-semibold text-2xl mb-5">Our Story</h3>
             <div className="space-y-4 font-jakarta text-slate-600 leading-relaxed">
               <p>
-                Established in Lagos in 2009, Pulse Consultant Ltd was born from a vision to bridge the gap
+                Established in Lagos, Pulse Consultant Ltd was born from a vision to bridge the gap
                 between world-class financial expertise and the ambitious businesses driving Africa&apos;s
                 economic transformation.
               </p>
@@ -68,7 +68,7 @@ export default function AboutSection() {
             </div>
 
             <div className="mt-8 p-6 bg-offwhite rounded-lg border-l-4 border-gold">
-              <p className="font-playfair text-navy text-lg font-medium italic">
+              <p className="  text-navy text-lg font-medium italic">
                 &ldquo;Our vision is to be the most trusted financial advisory partner for businesses
                 pursuing excellence across Africa and beyond.&rdquo;
               </p>
@@ -76,7 +76,7 @@ export default function AboutSection() {
 
             {/* Core Values */}
             <div className="mt-8">
-              <h4 className="font-playfair text-navy font-semibold text-xl mb-4">Core Values</h4>
+              <h4 className="  text-navy font-semibold text-xl mb-4">Core Values</h4>
               <div className="grid grid-cols-2 gap-3">
                 {values.map((v) => (
                   <div key={v.title} className="p-4 bg-offwhite rounded-lg">
@@ -97,7 +97,7 @@ export default function AboutSection() {
                 className="bg-white border border-border rounded-lg p-6 shadow-card-1 gold-hairline hover:shadow-card-2 transition-shadow duration-200"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-playfair text-navy font-semibold text-4xl font-tabular-nums">
+                  <span className="  text-navy font-semibold text-4xl font-tabular-nums">
                     {stat.value}
                   </span>
                   <span className="font-jakarta text-teal font-semibold text-sm uppercase tracking-wider">
@@ -112,7 +112,7 @@ export default function AboutSection() {
 
         {/* Leadership */}
         <div>
-          <h3 className="font-playfair text-navy font-semibold text-2xl mb-8 text-center">Leadership Team</h3>
+          <h3 className="  text-navy font-semibold text-2xl mb-8 text-center">Leadership Team</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {leadership.map((person) => (
               <div
@@ -121,13 +121,13 @@ export default function AboutSection() {
               >
                 {/* Avatar placeholder */}
                 <div
-                  className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-white font-playfair text-xl font-semibold"
+                  className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-white   text-xl font-semibold"
                   style={{background: 'linear-gradient(135deg, #10243D, #087F75)'}}
                   aria-label={`Photo of ${person.name}`}
                 >
                   {person.name.split(' ').slice(-1)[0][0]}
                 </div>
-                <h4 className="font-playfair text-navy font-semibold text-base mb-1">{person.name}</h4>
+                <h4 className="  text-navy font-semibold text-base mb-1">{person.name}</h4>
                 <p className="font-jakarta text-teal text-xs font-semibold uppercase tracking-wider mb-3">
                   {person.title}
                 </p>

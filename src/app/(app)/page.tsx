@@ -1,7 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import {
+  Calendar, ArrowRight, FileText, CheckCircle,
+  Award, Lock, ShieldCheck, FileDown, TrendingUp, Handshake,
+  Landmark, Cpu, Leaf, Calculator, RefreshCw, Globe
+} from 'lucide-react';
 
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -42,15 +46,15 @@ export default function HomePage() {
               className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-primary-container text-on-primary font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all active:scale-[0.99] min-h-[48px]"
               href="#consultation-form"
             >
-              <span className="material-symbols-outlined text-[20px]">calendar_today</span>
+              <Calendar className="w-5 h-5 shrink-0" />
               <span>Book Consultation</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
             <a
               className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-surface-container-lowest text-[#10243D] font-label-lg text-label-lg rounded shadow-sm hover:bg-surface-container transition-all active:scale-[0.99] min-h-[48px]"
               href="#profile-download"
             >
-              <span className="material-symbols-outlined text-[20px] text-tertiary">picture_as_pdf</span>
+              <FileText className="w-5 h-5 shrink-0 text-[#C5A15B]" />
               <span>Download Firm Profile</span>
             </a>
           </div>
@@ -80,7 +84,7 @@ export default function HomePage() {
             {/* Bottom metric pill */}
             <div className="absolute bottom-space-sm inset-x-space-sm p-space-sm rounded-lg bg-[#10243D]/95 backdrop-blur-lg shadow-lg flex items-center gap-space-sm">
               <div className="w-10 h-10 rounded bg-tertiary/20 flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-tertiary-fixed text-[24px]">account_balance</span>
+                <Landmark className="w-6 h-6 shrink-0 text-[#C5A15B]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-headline-sm text-headline-sm text-tertiary-fixed-dim font-bold leading-tight truncate">
@@ -102,8 +106,11 @@ export default function HomePage() {
             Institutional Standing
           </span>
           <h2 className="font-headline-sm text-headline-sm text-surface-container-lowest leading-tight">
-            Delivering Quantifiable African Impact
+            Our Coverage at a Glance
           </h2>
+          <p className="font-label-sm text-label-sm text-secondary-fixed-dim/80 leading-relaxed max-w-md mt-1">
+            Self-reported coverage reflecting what is listed on this site; figures are not independently verified.
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-space-sm">
           {[
@@ -135,7 +142,7 @@ export default function HomePage() {
       >
         <div className="flex flex-col gap-1">
           <div className="inline-flex items-center gap-1 text-primary">
-            <span className="material-symbols-outlined text-[18px]">verified</span>
+            <CheckCircle className="w-4 h-4 shrink-0 text-[#087F75]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest font-bold">
               Specialized Advisory Practices
             </span>
@@ -152,55 +159,55 @@ export default function HomePage() {
         <div className="flex flex-col gap-space-sm">
           {[
             {
-              icon: 'trending_up',
+              Icon: TrendingUp,
               num: '01',
               title: 'Strategic Management & Corporate Growth',
               desc: 'Formulating defensible corporate trajectories, market entry blueprints, and board-level strategic oversight tailored for African economic cycles.',
             },
             {
-              icon: 'account_balance_wallet',
+              Icon: Landmark,
               num: '02',
               title: 'Financial Advisory & Capital Raising',
               desc: 'Debt syndication, private equity placement, and institutional balance sheet restructuring to fuel sustainable growth and mitigate FX exposure.',
             },
             {
-              icon: 'handshake',
+              Icon: Handshake,
               num: '03',
               title: 'Mergers & Acquisitions (M&A)',
               desc: 'Buy-side and sell-side transaction advisory, discrete target screening, valuation modeling, and comprehensive post-merger integration.',
             },
             {
-              icon: 'gavel',
+              Icon: ShieldCheck,
               num: '04',
               title: 'Risk Management & Regulatory Compliance',
               desc: 'Enterprise risk governance, statutory compliance audits, and sovereign regulatory dispute mitigation across central banking jurisdictions.',
             },
             {
-              icon: 'hub',
+              Icon: Cpu,
               num: '05',
               title: 'Digital Transformation & FinTech Advisory',
               desc: 'Modernizing core banking infrastructure, cross-border digital payments architecture, and proprietary tech stack evaluation.',
             },
             {
-              icon: 'eco',
+              Icon: Leaf,
               num: '06',
               title: 'ESG & Sustainable Investment Advisory',
               desc: 'Aligning institutional portfolios with global climate standards, green bonds certification, and sovereign sustainability taxonomies.',
             },
             {
-              icon: 'calculate',
+              Icon: Calculator,
               num: '07',
               title: 'Tax Optimization & Cross-Border Structuring',
               desc: 'International treaty utilization, transfer pricing governance, and double-taxation defense across regional trade zones (AfCFTA).',
             },
             {
-              icon: 'sync_alt',
+              Icon: RefreshCw,
               num: '08',
               title: 'Operational Restructuring & Turnaround',
               desc: 'Emergency cash preservation, operational cost rationalization, and creditor standstill agreements for distressed institutional assets.',
             },
             {
-              icon: 'domain',
+              Icon: Globe,
               num: '09',
               title: 'Sovereign & Public-Private Partnerships (PPP)',
               desc: 'Advising ministerial authorities and concessionaires on bankable framework design, risk-sharing matrices, and multi-lateral funding.',
@@ -212,7 +219,7 @@ export default function HomePage() {
             >
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">
-                  <span className="material-symbols-outlined text-[22px]">{service.icon}</span>
+                  <service.Icon className="w-5 h-5 shrink-0" />
                 </div>
                 <span className="font-label-sm text-label-sm text-tertiary font-bold tracking-wider">
                   PRACTICE {service.num}
@@ -227,7 +234,7 @@ export default function HomePage() {
                 href="#consultation-form"
               >
                 <span>Engage Practice</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
             </div>
           ))}
@@ -253,34 +260,34 @@ export default function HomePage() {
         <div className="flex gap-space-sm overflow-x-auto pb-space-xs pt-1 -mx-margin-mobile px-margin-mobile">
           {[
             {
-              icon: 'account_balance',
+              Icon: Landmark,
               title: 'Banking & Financial Services',
               desc: 'Tier-1 balance sheet recapitalization, prudential compliance, and cross-border bank integrations.',
-              stat: '12 Mandates Advised',
+              stat: 'Specialist Focus',
             },
             {
-              icon: 'solar_power',
+              Icon: Leaf,
               title: 'Energy & Renewables',
               desc: 'Utility-scale solar, hydro IPP financing, and transmission infrastructure concession frameworks.',
-              stat: '450MW Financed',
+              stat: 'Pan-African Coverage',
             },
             {
-              icon: 'agriculture',
+              Icon: Globe,
               title: 'Agribusiness Value Chains',
               desc: 'Commercial processing hubs, export logistics syndication, and sustainable crop monetization.',
-              stat: '$220M Outlay',
+              stat: 'Value Chain Advisory',
             },
             {
-              icon: 'local_hospital',
+              Icon: ShieldCheck,
               title: 'Healthcare & Life Sciences',
               desc: 'Regional hospital network mergers, pharmaceutical supply chain funding, and cold-storage REITs.',
               stat: 'Pan-Regional',
             },
             {
-              icon: 'cell_tower',
+              Icon: Cpu,
               title: 'Technology & Telecom (TMT)',
               desc: 'Fiber consortium debt restructuring, sovereign spectrum acquisitions, and data center developments.',
-              stat: 'Tier-3 Infrastructure',
+              stat: 'Digital Infrastructure',
             },
           ].map((sector) => (
             <div
@@ -289,7 +296,7 @@ export default function HomePage() {
             >
               <div className="flex flex-col gap-space-xs">
                 <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-[#10243D]">
-                  <span className="material-symbols-outlined text-[22px]">{sector.icon}</span>
+                  <sector.Icon className="w-5 h-5 shrink-0" />
                 </div>
                 <h4 className="font-headline-sm text-headline-sm text-[#10243D]">{sector.title}</h4>
                 <p className="font-body-sm text-body-sm text-on-surface-variant leading-normal">
@@ -308,7 +315,7 @@ export default function HomePage() {
       <section className="w-full px-margin-mobile py-space-2xl bg-surface-container flex flex-col gap-space-lg">
         <div className="flex flex-col gap-1">
           <div className="inline-flex items-center gap-1 text-tertiary">
-            <span className="material-symbols-outlined text-[18px]">workspace_premium</span>
+            <Award className="w-4 h-4 shrink-0 text-[#C5A15B]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest font-bold">
               Proven Track Record
             </span>
@@ -337,7 +344,7 @@ export default function HomePage() {
                 Telecommunications • East Africa
               </div>
               <div className="absolute bottom-space-sm right-space-sm px-2.5 py-1 rounded-full bg-tertiary-fixed text-[#5c4202] font-label-sm text-label-sm font-bold shadow-sm">
-                Completed in 7 Months
+                Engagement Delivered
               </div>
             </div>
             <div className="p-space-md flex flex-col gap-space-xs">
@@ -345,7 +352,7 @@ export default function HomePage() {
                 Pan-African Telecommunications Debt Restructuring
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Consortium advisory for syndicated multilateral credit facilities covering 4
+                Consortium advisory for syndicated multilateral credit facilities covering
                 operational national subsidiaries facing acute foreign currency shortages.
               </p>
               <div className="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-0.5 mt-space-2xs">
@@ -373,7 +380,7 @@ export default function HomePage() {
                 Banking M&A • West & Central Africa
               </div>
               <div className="absolute bottom-space-sm right-space-sm px-2.5 py-1 rounded-full bg-tertiary-fixed text-[#5c4202] font-label-sm text-label-sm font-bold shadow-sm">
-                +45% Market Share Expansion
+                Market Share Expansion
               </div>
             </div>
             <div className="p-space-md flex flex-col gap-space-xs">
@@ -417,7 +424,7 @@ export default function HomePage() {
                 Renewable Energy Grid PPP Financial Close
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Structuring the 25-year Power Purchase Agreement (PPA), government sovereign
+                Structuring a long-term Power Purchase Agreement (PPA), government sovereign
                 guarantee, and non-recourse senior debt package.
               </p>
               <div className="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-0.5 mt-space-2xs">
@@ -472,15 +479,11 @@ export default function HomePage() {
 
           {/* Testimonial 1 */}
           <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-space-sm relative">
-            <div className="flex items-center gap-1 text-tertiary">
+            <div className="flex items-center gap-0.5 text-[#C5A15B]">
               {[1, 2, 3, 4, 5].map((i) => (
-                <span
-                  key={i}
-                  className="material-symbols-outlined text-[20px]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
+                <svg key={i} className="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
               ))}
             </div>
             <p className="font-body-md text-body-md text-[#10243D] italic leading-relaxed">
@@ -505,15 +508,11 @@ export default function HomePage() {
 
           {/* Testimonial 2 */}
           <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-space-sm relative">
-            <div className="flex items-center gap-1 text-tertiary">
+            <div className="flex items-center gap-0.5 text-[#C5A15B]">
               {[1, 2, 3, 4, 5].map((i) => (
-                <span
-                  key={i}
-                  className="material-symbols-outlined text-[20px]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
+                <svg key={i} className="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
               ))}
             </div>
             <p className="font-body-md text-body-md text-[#10243D] italic leading-relaxed">
@@ -548,7 +547,7 @@ export default function HomePage() {
 
         <div className="flex flex-col gap-space-xs">
           <div className="inline-flex items-center gap-1 text-tertiary-fixed">
-            <span className="material-symbols-outlined text-[18px]">lock</span>
+            <Lock className="w-4 h-4 shrink-0 text-[#C5A15B]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest font-semibold">
               Strict Discretion Guaranteed
             </span>
@@ -643,26 +642,25 @@ export default function HomePage() {
                 className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-primary-container text-on-primary font-label-lg text-label-lg rounded shadow-lg hover:bg-primary transition-all active:scale-[0.99] min-h-[48px]"
                 type="submit"
               >
-                <span className="material-symbols-outlined text-[20px]">verified_user</span>
+                <ShieldCheck className="w-5 h-5 shrink-0" />
                 <span>Schedule Confidential Advisory Session</span>
               </button>
               <span className="font-label-sm text-label-sm text-center text-secondary-fixed-dim/70">
-                Protected by non-disclosure protocol. Direct partner reply within 4 hours.
+                Protected by non-disclosure protocol.
               </span>
             </div>
           </form>
         ) : (
           <div className="p-space-lg rounded-xl bg-surface-container-lowest text-on-surface flex flex-col items-center text-center gap-space-sm">
             <div className="w-12 h-12 rounded-full bg-primary/20 text-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[28px]">mark_email_read</span>
+              <CheckCircle className="w-7 h-7 shrink-0 text-[#087F75]" />
             </div>
             <h3 className="font-headline-sm text-headline-sm text-[#10243D]">
               Confidential Dossier Received
             </h3>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
               Thank you. A Senior Managing Partner from Pulse Consultant Ltd has been designated to
-              review your institutional mandate. Our executive office will contact you within 4
-              business hours.
+              review your institutional mandate. Our executive office will be in touch.
             </p>
             <button
               className="mt-2 text-primary font-label-md text-label-md font-semibold underline"
@@ -682,14 +680,14 @@ export default function HomePage() {
         <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
           <div className="flex items-center gap-space-sm">
             <div className="w-12 h-12 rounded bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[28px]">description</span>
+              <FileDown className="w-7 h-7 shrink-0 text-[#C5A15B]" />
             </div>
             <div className="flex flex-col">
               <h4 className="font-headline-sm text-headline-sm text-[#10243D]">
-                Pulse 2024 Institutional Firm Profile
+                Pulse Consultant Ltd Firm Profile
               </h4>
               <span className="font-label-sm text-label-sm text-secondary">
-                PDF Comprehensive Capabilities & Track Record (4.2 MB)
+                PDF overview of capabilities; full document coming soon
               </span>
             </div>
           </div>

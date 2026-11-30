@@ -1,5 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import {
+  ShieldCheck, Award, Handshake, BarChart2, Lock, Leaf,
+  Zap, Target, Eye, Flag, Network, Users, BarChart3,
+  Globe, CheckCircle, Calendar, ArrowRight, BookOpen,
+  Building2, ChevronRight
+} from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -10,20 +16,20 @@ export const metadata: Metadata = {
 
 const stats = [
   { value: 'Pan-African', label: 'Advisory Reach' },
-  { value: '9', label: 'Advisory Practices' },
-  { value: '5', label: 'Priority Sectors' },
+  { value: 'Senior-Led', label: 'Partner Engagement' },
+  { value: 'Evidence-Based', label: 'Recommendations' },
   { value: 'Partner-Led', label: 'Every Engagement' },
 ]
 
 const values = [
-  { icon: 'verified_user', title: 'Integrity', desc: 'Uncompromising ethical standards in every client engagement and transaction.' },
-  { icon: 'workspace_premium', title: 'Excellence', desc: 'Delivering outcomes that consistently exceed client expectations.' },
-  { icon: 'handshake', title: 'Partnership', desc: 'Building long-term collaborative relationships grounded in trust.' },
-  { icon: 'analytics', title: 'Evidence-Based', desc: 'Every recommendation grounded in rigorous data analysis and research.' },
-  { icon: 'lock', title: 'Confidentiality', desc: 'Absolute discretion in every client relationship and mandate.' },
-  { icon: 'eco', title: 'Sustainability', desc: 'Embedding long-term thinking into every strategy we craft.' },
-  { icon: 'bolt', title: 'Agility', desc: 'Adapting quickly to evolving market conditions and client needs.' },
-  { icon: 'track_changes', title: 'Impact', desc: 'Measured by the tangible, lasting value created for our clients.' },
+  { Icon: ShieldCheck, title: 'Integrity', desc: 'Uncompromising ethical standards in every client engagement and transaction.' },
+  { Icon: Award, title: 'Excellence', desc: 'Delivering outcomes that consistently exceed client expectations.' },
+  { Icon: Handshake, title: 'Partnership', desc: 'Building long-term collaborative relationships grounded in trust.' },
+  { Icon: BarChart2, title: 'Evidence-Based', desc: 'Every recommendation grounded in rigorous data analysis and research.' },
+  { Icon: Lock, title: 'Confidentiality', desc: 'Absolute discretion in every client relationship and mandate.' },
+  { Icon: Leaf, title: 'Sustainability', desc: 'Embedding long-term thinking into every strategy we craft.' },
+  { Icon: Zap, title: 'Agility', desc: 'Adapting quickly to evolving market conditions and client needs.' },
+  { Icon: Target, title: 'Impact', desc: 'Measured by the tangible, lasting value created for our clients.' },
 ]
 
 const methodology = [
@@ -34,12 +40,12 @@ const methodology = [
 ]
 
 const advantages = [
-  { icon: 'hub', title: 'Deep Sector Expertise', desc: 'Sector-specific knowledge across 5 priority industries built over a decade of pan-African advisory mandates.' },
-  { icon: 'person_pin', title: 'Senior-Led Engagements', desc: 'Every mandate is led by a senior partner — not delegated to junior staff. You get our best people, always.' },
-  { icon: 'analytics', title: 'Proprietary Frameworks', desc: 'Internally developed analytical models refined across hundreds of transactions and strategic engagements.' },
-  { icon: 'diversity_3', title: 'Integrated Advisory', desc: 'Financial, strategic, transactional, and operational expertise under one roof for seamless end-to-end support.' },
-  { icon: 'public', title: 'Pan-African Intelligence', desc: 'Deep understanding of African market dynamics, regulatory environments, and cross-border structuring nuances.' },
-  { icon: 'verified', title: 'Measurable Outcomes', desc: 'All engagements defined by agreed KPIs and verified result metrics — we are accountable to your outcomes.' },
+  { Icon: Network, title: 'Deep Sector Expertise', desc: 'Sector-specific knowledge across priority industries built on pan-African advisory mandates.' },
+  { Icon: Users, title: 'Senior-Led Engagements', desc: 'Every mandate is led by a senior partner — not delegated to junior staff. You get our best people, always.' },
+  { Icon: BarChart3, title: 'Proprietary Frameworks', desc: 'Internally developed analytical models refined across transactions and strategic engagements.' },
+  { Icon: Building2, title: 'Integrated Advisory', desc: 'Financial, strategic, transactional, and operational expertise under one roof for seamless end-to-end support.' },
+  { Icon: Globe, title: 'Pan-African Intelligence', desc: 'Deep understanding of African market dynamics, regulatory environments, and cross-border structuring nuances.' },
+  { Icon: CheckCircle, title: 'Measurable Outcomes', desc: 'Engagements defined by agreed KPIs and clearly documented outcomes — we are accountable to your results.' },
 ]
 
 export default function AboutPage() {
@@ -49,12 +55,12 @@ export default function AboutPage() {
       {/* ── HERO ── */}
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 mb-3">
-          <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">domain</span>
+          <Building2 className="w-4 h-4 shrink-0 text-[#C5A15B]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Our Firm</span>
         </div>
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           <span className="text-[#C5A15B]">About Us</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
@@ -86,7 +92,7 @@ export default function AboutPage() {
         <div className="flex flex-col md:grid md:grid-cols-2 gap-space-xl max-w-6xl mx-auto">
           <div className="flex flex-col gap-space-md">
             <div className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[16px] text-primary">auto_stories</span>
+              <BookOpen className="w-4 h-4 shrink-0 text-primary" />
               <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Our Story</span>
             </div>
             <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold leading-tight">
@@ -125,7 +131,7 @@ export default function AboutPage() {
             <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-[#C5A15B]" />
             <div className="pl-space-sm">
               <div className="w-10 h-10 rounded bg-[#C5A15B]/10 flex items-center justify-center mb-space-sm">
-                <span className="material-symbols-outlined text-[22px] text-[#C5A15B]">visibility</span>
+                <Eye className="w-6 h-6 shrink-0 text-[#C5A15B]" />
               </div>
               <h3 className="font-headline-sm text-headline-sm text-[#10243D] mb-space-xs">Our Vision</h3>
               <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -138,7 +144,7 @@ export default function AboutPage() {
             <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-primary-container" />
             <div className="pl-space-sm">
               <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center mb-space-sm">
-                <span className="material-symbols-outlined text-[22px] text-primary">flag</span>
+                <Flag className="w-6 h-6 shrink-0 text-primary" />
               </div>
               <h3 className="font-headline-sm text-headline-sm text-[#10243D] mb-space-xs">Our Mission</h3>
               <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -161,7 +167,7 @@ export default function AboutPage() {
             <div key={v.title} className="relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C5A15B]" />
               <div className="w-9 h-9 rounded bg-[#C5A15B]/10 flex items-center justify-center">
-                <span className="material-symbols-outlined text-[20px] text-[#C5A15B]">{v.icon}</span>
+                <v.Icon className="w-5 h-5 shrink-0 text-[#C5A15B]" />
               </div>
               <h3 className="font-headline-sm text-headline-sm text-[#10243D]">{v.title}</h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{v.desc}</p>
@@ -199,7 +205,7 @@ export default function AboutPage() {
             <div key={a.title} className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
               <div className="flex items-start gap-space-sm">
                 <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px] text-primary">{a.icon}</span>
+                <a.Icon className="w-5 h-5 shrink-0 text-primary" />
                 </div>
                 <div>
                   <h3 className="font-headline-sm text-headline-sm text-[#10243D] mb-1">{a.title}</h3>
@@ -226,14 +232,14 @@ export default function AboutPage() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-white font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all"
             >
-              <span className="material-symbols-outlined text-[18px]">calendar_month</span>
+              <Calendar className="w-4 h-4 shrink-0" />
               Book a Consultation
             </Link>
             <Link
               href="/services"
               className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm border border-[#C5A15B] text-[#C5A15B] font-label-lg text-label-lg rounded hover:bg-[#C5A15B]/10 transition-all"
             >
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
               View Our Services
             </Link>
           </div>

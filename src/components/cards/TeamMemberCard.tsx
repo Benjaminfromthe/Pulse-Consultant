@@ -31,7 +31,7 @@ export default function TeamMemberCard({
       </div>
       {/* Content */}
       <div className={isLarge ? 'p-6' : 'flex-1 min-w-0'}>
-        <h3 className={`font-playfair font-semibold text-navy ${isLarge ? 'text-xl mb-1' : 'text-base mb-0.5'}`}>{fullName}</h3>
+        <h3 className={`  font-semibold text-navy ${isLarge ? 'text-xl mb-1' : 'text-base mb-0.5'}`}>{fullName}</h3>
         <p className={`text-teal font-semibold ${isLarge ? 'text-sm mb-3' : 'text-xs mb-1'}`}>{title}</p>
         {yearsExperience !== undefined && yearsExperience > 0 && (
           <span className="inline-block text-xs font-semibold text-gold border border-gold/30 bg-gold/10 rounded-full px-2 py-0.5 mb-2">

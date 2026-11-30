@@ -2,6 +2,10 @@ import { getPayloadClient } from '@/lib/payload'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import {
+  ChevronRight, CircleAlert, ClipboardList, Brain, ClipboardCheck,
+  CircleCheck, BadgeCheck, CalendarDays, Quote,
+} from 'lucide-react'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -121,9 +125,9 @@ export default async function ProjectDetailPage({ params }: Props) {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <Link href="/projects" className="hover:text-white transition-colors">Projects</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="text-[#C5A15B] truncate">{projectTitle}</span>
         </div>
         {sectorName && (
@@ -142,14 +146,14 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg max-w-4xl mx-auto">
           <div className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
             <div className="flex items-center gap-1 mb-space-sm">
-              <span className="material-symbols-outlined text-[18px] text-[#C5A15B]">error_outline</span>
+              <CircleAlert className="w-4 h-4 shrink-0 text-[#C5A15B]" aria-hidden="true" />
               <h2 className="font-headline-sm text-headline-sm text-[#10243D]">Business Challenge</h2>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{renderField(engagement.businessChallenge)}</p>
           </div>
           <div className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
             <div className="flex items-center gap-1 mb-space-sm">
-              <span className="material-symbols-outlined text-[18px] text-primary">assignment</span>
+              <ClipboardList className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
               <h2 className="font-headline-sm text-headline-sm text-[#10243D]">Assignment Scope</h2>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{renderField(engagement.assignmentScope)}</p>
@@ -162,7 +166,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="max-w-4xl mx-auto">
           <div className="border-l-4 border-[#C5A15B] pl-space-md">
             <div className="flex items-center gap-1 mb-space-sm">
-              <span className="material-symbols-outlined text-[18px] text-primary">psychology</span>
+              <Brain className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
               <h2 className="font-headline-sm text-headline-sm text-[#10243D]">Our Approach</h2>
             </div>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{renderField(engagement.consultingApproach)}</p>
@@ -175,13 +179,13 @@ export default async function ProjectDetailPage({ params }: Props) {
         <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-xl md:px-margin-desktop">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-1 mb-space-md">
-              <span className="material-symbols-outlined text-[18px] text-[#C5A15B]">checklist</span>
+              <ClipboardCheck className="w-4 h-4 shrink-0 text-[#C5A15B]" aria-hidden="true" />
               <h2 className="font-headline-sm text-headline-sm text-white">Deliverables</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
               {deliverables.map((d, i) => (
                 <div key={i} className="flex items-start gap-space-xs">
-                  <span className="material-symbols-outlined text-[16px] text-[#C5A15B] mt-0.5 shrink-0">check_circle</span>
+                  <CircleCheck className="w-4 h-4 shrink-0 text-[#C5A15B] mt-0.5" aria-hidden="true" />
                   <span className="font-body-sm text-body-sm text-white/80">{typeof d.deliverable === 'string' ? d.deliverable : ''}</span>
                 </div>
               ))}
@@ -194,7 +198,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <section className="w-full bg-surface px-margin-mobile py-space-xl md:px-margin-desktop">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-1 mb-space-md">
-            <span className="material-symbols-outlined text-[18px] text-[#C5A15B]">verified</span>
+            <BadgeCheck className="w-4 h-4 shrink-0 text-[#C5A15B]" aria-hidden="true" />
             <h2 className="font-headline-sm text-headline-sm text-[#10243D]">Verified Results</h2>
           </div>
           {metrics.length > 0 && (
@@ -217,7 +221,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       {clientTestimonial && (
         <section className="w-full bg-surface-container-low px-margin-mobile py-space-xl md:px-margin-desktop">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="text-[#C5A15B] text-5xl leading-none font-serif block mb-2">&ldquo;</span>
+            <Quote className="w-8 h-8 shrink-0 text-[#C5A15B] mb-2" aria-hidden="true" />
             <p className="font-body-lg text-body-lg text-[#10243D] italic leading-relaxed mb-space-md">{clientTestimonial}</p>
             {testimonialAuthor && <p className="font-label-md text-label-md text-primary font-semibold">— {testimonialAuthor}</p>}
           </div>
@@ -254,7 +258,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </p>
         <Link href="/contact"
           className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-white font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all">
-          <span className="material-symbols-outlined text-[18px]">calendar_month</span>
+          <CalendarDays className="w-4 h-4 shrink-0" aria-hidden="true" />
           Schedule a Consultation
         </Link>
       </section>

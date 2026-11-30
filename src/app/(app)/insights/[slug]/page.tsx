@@ -5,6 +5,7 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 import InsightCard from '@/components/cards/InsightCard'
 import ArticleJsonLd from '@/components/seo/ArticleJsonLd'
+import { ChevronRight, User, ArrowLeft, Newspaper } from 'lucide-react'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -97,9 +98,9 @@ export default async function InsightDetailPage({ params }: Props) {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <Link href="/insights" className="hover:text-white transition-colors">Insights</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="text-[#C5A15B] line-clamp-1">{String(doc.title ?? '')}</span>
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/20 text-primary-fixed font-label-sm text-label-sm uppercase tracking-wide mb-3">
@@ -146,7 +147,7 @@ export default async function InsightDetailPage({ params }: Props) {
             {author != null && (
               <div className="rounded-xl bg-surface-container-lowest shadow-sm p-space-md">
                 <div className="flex items-center gap-1 mb-space-sm">
-                  <span className="material-symbols-outlined text-[16px] text-primary">person</span>
+                  <User className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Author</span>
                 </div>
                 <p className="font-headline-sm text-headline-sm text-[#10243D]">{String(author.fullName || '')}</p>
@@ -158,7 +159,7 @@ export default async function InsightDetailPage({ params }: Props) {
             )}
             <Link href="/insights"
               className="flex items-center justify-center gap-2 bg-[#10243D] text-white font-label-md text-label-md py-space-sm px-space-md rounded hover:bg-[#10243D]/90 transition-colors">
-              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+              <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               Back to Insights
             </Link>
           </aside>
@@ -169,7 +170,7 @@ export default async function InsightDetailPage({ params }: Props) {
       {recent.length > 0 && (
         <section className="w-full bg-surface-container-low px-margin-mobile py-space-xl md:px-margin-desktop">
           <div className="flex items-center gap-1 mb-space-md">
-            <span className="material-symbols-outlined text-[16px] text-primary">article</span>
+            <Newspaper className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">More Insights</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-space-sm">

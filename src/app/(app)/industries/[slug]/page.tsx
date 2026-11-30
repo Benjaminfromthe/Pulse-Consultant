@@ -51,7 +51,7 @@ export default async function IndustryPage({ params }: Props) {
     <main className="min-h-screen bg-offwhite">
       <section className="section-container py-20">
         <div className="max-w-4xl mx-auto">
-          <h1 className="font-playfair text-4xl md:text-5xl text-navy font-semibold mb-6">
+          <h1 className="  text-4xl md:text-5xl text-navy font-semibold mb-6">
             {industry.name as string}
           </h1>
           {industry.tagline && (

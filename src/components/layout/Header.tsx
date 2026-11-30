@@ -2,16 +2,19 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import {
+  Menu, X, Calendar, Download, ChevronRight
+} from 'lucide-react'
 
 const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
+  { label: 'Home',       href: '/' },
+  { label: 'About',      href: '/about' },
+  { label: 'Services',   href: '/services' },
   { label: 'Industries', href: '/industries' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Team', href: '/team' },
-  { label: 'Insights', href: '/insights' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Projects',   href: '/projects' },
+  { label: 'Team',       href: '/team' },
+  { label: 'Insights',   href: '/insights' },
+  { label: 'Contact',    href: '/contact' },
 ]
 
 export default function Header() {
@@ -23,14 +26,15 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#10243D] shadow-[0_4px_16px_rgba(16,36,61,0.18)]">
-        {/* Main nav row */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#10243D] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
+        {/* ── Main nav row ── */}
         <div className="h-16 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
+
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="flex flex-col">
-              <span className="font-bold text-white leading-tight tracking-tight text-lg">
-                Pulse
+            <div className="flex flex-col leading-tight">
+              <span className="text-lg font-bold text-white tracking-tight">
+                Pulse Consultant
               </span>
               <span className="text-[10px] font-semibold text-[#C5A15B] uppercase tracking-widest hidden sm:block">
                 Strategic Advisory
@@ -38,107 +42,105 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Desktop nav — hidden on mobile */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-0.5">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 text-sm font-semibold rounded transition-colors ${
+                className={`px-3 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${
                   isActive(link.href)
-                    ? 'text-[#C5A15B] border-b-2 border-[#C5A15B]'
+                    ? 'text-[#C5A15B]'
                     : 'text-white/80 hover:text-white'
                 }`}
               >
                 {link.label}
+                {isActive(link.href) && (
+                  <span className="block h-0.5 bg-[#C5A15B] rounded-full mt-0.5" />
+                )}
               </Link>
             ))}
           </nav>
 
-          {/* Desktop right CTA */}
+          {/* Desktop CTA */}
           <Link
             href="/contact"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded hover:bg-[#066860] transition-colors shrink-0"
+            className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors shrink-0"
           >
-            <span className="material-symbols-outlined text-base">calendar_month</span>
+            <Calendar className="w-4 h-4 shrink-0" />
             Schedule Consultation
           </Link>
 
-          {/* Mobile right — Consult + Hamburger */}
-          <div className="flex md:hidden items-center gap-3">
+          {/* Mobile: Consult + Hamburger */}
+          <div className="flex md:hidden items-center gap-2">
             <Link
               href="/contact"
-              className="inline-flex items-center px-3 py-1.5 bg-[#087F75] text-white text-xs font-semibold rounded hover:bg-[#066860] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#087F75] text-white text-xs font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
               Consult
             </Link>
             <button
               onClick={() => setOpen(!open)}
-              aria-label="Toggle menu"
-              className="w-9 h-9 flex items-center justify-center text-white hover:text-[#C5A15B] transition-colors"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className="w-9 h-9 flex items-center justify-center text-white hover:text-[#C5A15B] transition-colors rounded"
             >
-              <span className="material-symbols-outlined">
-                {open ? 'close' : 'menu'}
-              </span>
+              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Tagline sub-bar */}
-        <div className="bg-[#0a1628] px-4 md:px-8 py-1 border-t border-white/5">
-          <p className="text-xs text-[#b5c8e8]/70 text-center tracking-wide">
-            Strategic Insights · Financial Solutions · Sustainable Growth
-          </p>
-        </div>
-      </header>
+        {/* single-row header — tagline removed to avoid cluttered double-header */}      </header>
 
-      {/* Mobile drawer */}
+      {/* ── Mobile full-screen drawer ── */}
       {open && (
-        <div className="fixed inset-0 z-50 bg-[#10243D]/98 backdrop-blur-xl flex flex-col px-6 pt-6 pb-10">
+        <div className="fixed inset-0 z-50 bg-[#10243D] flex flex-col">
           {/* Drawer header */}
-          <div className="flex items-center justify-between mb-8">
-            <span className="text-white font-bold text-lg">Pulse Advisory</span>
+          <div className="h-16 flex items-center justify-between px-6 border-b border-white/10">
+            <span className="text-white font-bold text-base">Pulse Consultant</span>
             <button
               onClick={() => setOpen(false)}
-              className="w-10 h-10 flex items-center justify-center text-white"
+              aria-label="Close menu"
+              className="w-9 h-9 flex items-center justify-center text-white/70 hover:text-white rounded"
             >
-              <span className="material-symbols-outlined">close</span>
+              <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Nav links */}
-          <nav className="flex flex-col gap-1 flex-1">
+          <nav className="flex flex-col px-4 py-4 flex-1 overflow-y-auto">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`py-3 px-4 text-lg font-semibold rounded transition-colors ${
+                className={`flex items-center justify-between py-3.5 px-3 text-base font-semibold rounded-lg mb-0.5 transition-colors ${
                   isActive(link.href)
                     ? 'text-[#C5A15B] bg-white/5'
-                    : 'text-white hover:text-[#C5A15B] hover:bg-white/5'
+                    : 'text-white/85 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {link.label}
+                <ChevronRight className="w-4 h-4 opacity-40 shrink-0" />
               </Link>
             ))}
           </nav>
 
           {/* Bottom CTAs */}
-          <div className="flex flex-col gap-3 mt-6">
+          <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
             <a
               href="/pulse-consultant-company-profile.pdf"
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
             >
-              <span className="material-symbols-outlined text-lg">download</span>
+              <Download className="w-4 h-4 shrink-0" />
               Download Firm Profile
             </a>
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
             >
-              <span className="material-symbols-outlined text-lg">calendar_month</span>
+              <Calendar className="w-4 h-4 shrink-0" />
               Book Consultation
             </Link>
           </div>

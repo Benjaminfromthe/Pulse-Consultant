@@ -39,7 +39,7 @@ export default function WhyUsSection() {
         {/* Section header */}
         <div className="text-center mb-14">
           <div className="inline-block w-12 h-0.5 bg-gold mb-4" aria-hidden="true" />
-          <h2 className="font-playfair text-white font-semibold text-3xl md:text-4xl mb-4">
+          <h2 className="  text-white font-semibold text-3xl md:text-4xl mb-4">
             Why Choose Pulse Consultant
           </h2>
           <p className="font-jakarta text-white/70 max-w-2xl mx-auto leading-relaxed">
@@ -62,7 +62,7 @@ export default function WhyUsSection() {
                 {item.icon}
               </div>
               <div className="w-8 h-0.5 bg-gold mb-4" aria-hidden="true" />
-              <h3 className="font-playfair text-white font-semibold text-xl mb-3">{item.title}</h3>
+              <h3 className="  text-white font-semibold text-xl mb-3">{item.title}</h3>
               <p className="font-jakarta text-white/70 text-sm leading-relaxed">{item.description}</p>
             </div>
           ))}

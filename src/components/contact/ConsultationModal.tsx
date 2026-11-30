@@ -63,7 +63,7 @@ export default function ConsultationModal({
         {/* Header */}
         <div className="bg-navy px-6 py-5 flex items-start justify-between flex-shrink-0">
           <div>
-            <h2 className="font-playfair text-xl font-semibold text-white">
+            <h2 className="  text-xl font-semibold text-white">
               Start Your Consultation
             </h2>
             <p className="text-white/60 text-sm mt-0.5">

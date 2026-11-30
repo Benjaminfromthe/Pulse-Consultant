@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { getPayloadClient } from '@/lib/payload'
 import Link from 'next/link'
 import ProjectsClient, { type CaseStudyItem, type FilterOption } from './ProjectsClient'
+import { ChevronRight, Award } from 'lucide-react'
 
 export const metadata = {
   title: 'Projects & Portfolio',
@@ -158,11 +159,11 @@ export default async function ProjectsPage() {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
           <span className="text-[#C5A15B]">Projects</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">workspace_premium</span>
+          <Award className="w-4 h-4 shrink-0 text-[#C5A15B]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Proven Track Record</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">

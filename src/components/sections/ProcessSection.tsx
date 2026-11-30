@@ -32,7 +32,7 @@ export default function ProcessSection() {
         {/* Section header */}
         <div className="text-center mb-16">
           <div className="inline-block w-12 h-0.5 bg-gold mb-4" aria-hidden="true" />
-          <h2 className="font-playfair text-navy font-semibold text-3xl md:text-4xl mb-4">
+          <h2 className="  text-navy font-semibold text-3xl md:text-4xl mb-4">
             Our Engagement Process
           </h2>
           <p className="font-jakarta text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -66,12 +66,12 @@ export default function ProcessSection() {
 
                 {/* Number badge */}
                 <div className="relative z-10 w-20 h-20 rounded-full bg-teal flex items-center justify-center mb-6 shadow-card-2">
-                  <span className="font-playfair text-white font-semibold text-2xl">
+                  <span className="  text-white font-semibold text-2xl">
                     {step.number}
                   </span>
                 </div>
 
-                <h3 className="font-playfair text-navy font-semibold text-xl mb-3">{step.title}</h3>
+                <h3 className="  text-navy font-semibold text-xl mb-3">{step.title}</h3>
                 <p className="font-jakarta text-slate-600 text-sm leading-relaxed">
                   {step.description}
                 </p>

@@ -110,7 +110,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="font-playfair text-navy font-semibold text-2xl mb-3">Inquiry Sent</h3>
+        <h3 className="  text-navy font-semibold text-2xl mb-3">Inquiry Sent</h3>
         <p className="font-jakarta text-slate-600 text-sm leading-relaxed">{state.message}</p>
       </div>
     )

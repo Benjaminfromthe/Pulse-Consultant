@@ -1,5 +1,9 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import {
+  Landmark, Leaf, Wheat, Heart, Cpu,
+  ArrowRight, Calendar, ShieldCheck, ChevronRight
+} from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Industries We Serve',
@@ -9,51 +13,11 @@ export const metadata: Metadata = {
 }
 
 const industries = [
-  {
-    slug: 'banking-financial-services',
-    icon: 'account_balance',
-    title: 'Banking & Financial Services',
-    description:
-      'Tier-1 balance sheet recapitalisation, prudential compliance, cross-border bank integrations, and capital markets advisory for commercial banks and development finance institutions.',
-    stat: '12 Mandates Advised',
-    tags: ['Commercial Banking', 'DFIs', 'Capital Markets', 'Prudential Compliance'],
-  },
-  {
-    slug: 'energy-renewables',
-    icon: 'solar_power',
-    title: 'Energy & Renewables',
-    description:
-      'Utility-scale solar, hydro IPP financing, transmission infrastructure concession frameworks, and off-grid energy solutions across the African energy transition.',
-    stat: '450MW Financed',
-    tags: ['Solar IPPs', 'Hydro', 'Off-Grid', 'PPAs'],
-  },
-  {
-    slug: 'agribusiness',
-    icon: 'agriculture',
-    title: 'Agribusiness Value Chains',
-    description:
-      'Commercial processing hubs, export logistics syndication, sustainable crop monetisation, and agri-finance structuring from smallholder to large-scale operations.',
-    stat: '$220M Outlay Advised',
-    tags: ['Value Chains', 'Agri-Finance', 'Export Logistics', 'Processing'],
-  },
-  {
-    slug: 'healthcare-life-sciences',
-    icon: 'local_hospital',
-    title: 'Healthcare & Life Sciences',
-    description:
-      'Regional hospital network mergers, pharmaceutical supply chain funding, cold-storage REITs, and health system financing across public and private sectors.',
-    stat: 'Pan-Regional Coverage',
-    tags: ['Hospital Networks', 'Pharma', 'Health REITs', 'PPP Structures'],
-  },
-  {
-    slug: 'technology-telecom',
-    icon: 'cell_tower',
-    title: 'Technology & Telecom (TMT)',
-    description:
-      'Fibre consortium debt restructuring, sovereign spectrum acquisitions, data centre developments, and digital infrastructure concession frameworks.',
-    stat: 'Tier-3 Infrastructure',
-    tags: ['Fibre Networks', 'Spectrum', 'Data Centres', 'Digital Infra'],
-  },
+  { slug: 'banking-financial-services', Icon: Landmark, title: 'Banking & Financial Services',  description: 'Tier-1 balance sheet recapitalisation, prudential compliance, cross-border bank integrations, and capital markets advisory for commercial banks and development finance institutions.', stat: 'Specialist Focus', tags: ['Commercial Banking', 'DFIs', 'Capital Markets', 'Prudential Compliance'] },
+  { slug: 'energy-renewables',          Icon: Leaf,     title: 'Energy & Renewables',           description: 'Utility-scale solar, hydro IPP financing, transmission infrastructure concession frameworks, and off-grid energy solutions across the African energy transition.', stat: 'Pan-African Coverage', tags: ['Solar IPPs', 'Hydro', 'Off-Grid', 'PPAs'] },
+  { slug: 'agribusiness',               Icon: Wheat,    title: 'Agribusiness Value Chains',     description: 'Commercial processing hubs, export logistics syndication, sustainable crop monetisation, and agri-finance structuring from smallholder to large-scale operations.', stat: 'Value Chain Advisory', tags: ['Value Chains', 'Agri-Finance', 'Export Logistics', 'Processing'] },
+  { slug: 'healthcare-life-sciences',   Icon: Heart,    title: 'Healthcare & Life Sciences',    description: 'Regional hospital network mergers, pharmaceutical supply chain funding, cold-storage REITs, and health system financing across public and private sectors.', stat: 'Pan-Regional', tags: ['Hospital Networks', 'Pharma', 'Health REITs', 'PPP Structures'] },
+  { slug: 'technology-telecom',         Icon: Cpu,      title: 'Technology & Telecom (TMT)',    description: 'Fibre consortium debt restructuring, sovereign spectrum acquisitions, data centre developments, and digital infrastructure concession frameworks.', stat: 'Digital Infrastructure', tags: ['Fibre Networks', 'Spectrum', 'Data Centres', 'Digital Infra'] },
 ]
 
 export default function IndustriesPage() {
@@ -64,11 +28,11 @@ export default function IndustriesPage() {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#C5A15B]">Industries</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">corporate_fare</span>
+          <Landmark className="w-4 h-4 shrink-0 text-[#C5A15B]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Deep Domain Focus</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
@@ -91,7 +55,7 @@ export default function IndustriesPage() {
               {/* Icon column */}
               <div className="flex items-center justify-center bg-[#10243D]/5 p-space-lg md:w-24 md:min-h-full shrink-0">
                 <div className="w-12 h-12 rounded bg-[#10243D] flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[26px] text-[#C5A15B]">{ind.icon}</span>
+                  <ind.Icon className="w-6 h-6 shrink-0 text-[#C5A15B]" />
                 </div>
               </div>
 
@@ -125,7 +89,7 @@ export default function IndustriesPage() {
                   className="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:text-[#10243D] pt-space-2xs transition-colors self-start"
                 >
                   <span>Explore Sector</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
             </div>
@@ -147,14 +111,14 @@ export default function IndustriesPage() {
             href="/contact"
             className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-white font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all"
           >
-            <span className="material-symbols-outlined text-[18px]">calendar_month</span>
+            <Calendar className="w-4 h-4 shrink-0" />
             Book a Consultation
           </Link>
           <Link
             href="/services"
             className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm border border-[#C5A15B] text-[#C5A15B] font-label-lg text-label-lg rounded hover:bg-[#C5A15B]/10 transition-all"
           >
-            <span className="material-symbols-outlined text-[18px]">verified</span>
+            <ShieldCheck className="w-4 h-4 shrink-0" />
             View Our Services
           </Link>
         </div>

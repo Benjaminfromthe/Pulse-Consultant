@@ -1,6 +1,10 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import {
+  MapPin, Phone, Mail, Clock, MessageCircle, Calendar,
+  Map, ChevronRight
+} from 'lucide-react'
 import InquiryForm from '@/components/contact/InquiryForm'
 import CalWidget from '@/components/contact/CalWidget'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
@@ -13,10 +17,10 @@ export const metadata: Metadata = {
 }
 
 const contactDetails = [
-  { icon: 'location_on', label: 'Office', value: '1 Broad Street, Lagos Island, Lagos, Nigeria' },
-  { icon: 'call', label: 'Phone', value: '+234 800 000 0000' },
-  { icon: 'mail', label: 'Email', value: 'enquiries@pulseconsultant.com' },
-  { icon: 'schedule', label: 'Hours', value: 'Monday – Friday, 8:00 AM – 6:00 PM WAT' },
+  { Icon: MapPin,  label: 'Office', value: '1 Broad Street, Lagos Island, Lagos, Nigeria' },
+  { Icon: Phone,   label: 'Phone',  value: '+234 800 000 0000' },
+  { Icon: Mail,    label: 'Email',  value: 'enquiries@pulseconsultant.com' },
+  { Icon: Clock,   label: 'Hours',  value: 'Monday – Friday, 8:00 AM – 6:00 PM WAT' },
 ]
 
 export default function ContactPage() {
@@ -29,11 +33,11 @@ export default function ContactPage() {
       <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#C5A15B]">Contact</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">connect_without_contact</span>
+          <MessageCircle className="w-4 h-4 shrink-0 text-[#C5A15B]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Get In Touch</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
@@ -51,7 +55,7 @@ export default function ContactPage() {
           <a href="#inquiry-form" className="relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs text-center items-center hover:shadow-md transition-shadow overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary-container" />
             <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[22px] text-primary">mail</span>
+              <Mail className="w-5 h-5 shrink-0 text-primary" />
             </div>
             <span className="font-headline-sm text-headline-sm text-[#10243D]">Send Inquiry</span>
             <span className="font-body-sm text-body-sm text-on-surface-variant">Fill our form — reply within 1 business day</span>
@@ -59,7 +63,7 @@ export default function ContactPage() {
           <a href="#schedule" className="relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs text-center items-center hover:shadow-md transition-shadow overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C5A15B]" />
             <div className="w-10 h-10 rounded bg-[#C5A15B]/10 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[22px] text-[#C5A15B]">calendar_month</span>
+              <Calendar className="w-5 h-5 shrink-0 text-[#C5A15B]" />
             </div>
             <span className="font-headline-sm text-headline-sm text-[#10243D]">Book a Call</span>
             <span className="font-body-sm text-body-sm text-on-surface-variant">Schedule directly with a senior partner</span>
@@ -88,7 +92,7 @@ export default function ContactPage() {
                 {contactDetails.map((item) => (
                   <div key={item.label} className="flex items-start gap-space-sm">
                     <div className="w-8 h-8 rounded bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                      <span className="material-symbols-outlined text-[16px] text-primary">{item.icon}</span>
+                      <item.Icon className="w-4 h-4 shrink-0 text-primary" />
                     </div>
                     <div>
                       <p className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-0.5">{item.label}</p>
@@ -101,7 +105,7 @@ export default function ContactPage() {
             {/* Map placeholder */}
             <div className="rounded-lg bg-surface-container overflow-hidden h-44 flex items-center justify-center">
               <div className="text-center">
-                <span className="material-symbols-outlined text-[36px] text-on-surface-variant block mb-2">map</span>
+                <Map className="w-9 h-9 shrink-0 text-on-surface-variant" />
                 <p className="font-label-md text-label-md text-[#10243D] font-semibold">1 Broad Street</p>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">Lagos Island, Lagos, Nigeria</p>
                 <a href="https://maps.google.com/?q=1+Broad+Street+Lagos" target="_blank" rel="noopener noreferrer"
@@ -131,7 +135,7 @@ export default function ContactPage() {
       <section id="schedule" className="w-full bg-surface-container-low px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="text-center mb-space-xl">
           <div className="flex items-center justify-center gap-1 mb-2">
-            <span className="material-symbols-outlined text-[16px] text-[#C5A15B]">calendar_month</span>
+            <Calendar className="w-4 h-4 shrink-0 text-[#C5A15B]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Executive Scheduling</span>
           </div>
           <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">Book a Strategy Call</h2>

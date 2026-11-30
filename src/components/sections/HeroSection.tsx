@@ -35,7 +35,7 @@ export default function HeroSection() {
         </div>
 
         {/* Main headline */}
-        <h1 className="font-playfair text-white font-semibold mb-6 leading-tight" style={{fontSize: 'clamp(2rem, 5vw, 3.5rem)'}}>
+        <h1 className="  text-white font-semibold mb-6 leading-tight" style={{fontSize: 'clamp(2rem, 5vw, 3.5rem)'}}>
           Strategic Insights.<br />
           <span className="text-teal">Financial Solutions.</span><br />
           Sustainable Growth.
@@ -63,16 +63,16 @@ export default function HeroSection() {
           </Button>
         </div>
 
-        {/* Stats strip */}
+        {/* Trust strip — qualitative, no unverified metrics */}
         <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-3xl mx-auto">
           {[
-            { value: '15+', label: 'Years Experience' },
-            { value: '500+', label: 'Clients Served' },
-            { value: '$2B+', label: 'Assets Managed' },
-            { value: '98%', label: 'Client Retention' },
+            { value: 'Partner-Led', label: 'Every Engagement' },
+            { value: 'Pan-African', label: 'Advisory Reach' },
+            { value: 'Evidence-Based', label: 'Recommendations' },
+            { value: 'Confidential', label: 'Strict Discretion' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="font-playfair text-gold font-semibold text-2xl md:text-3xl font-tabular-nums">
+              <div className="text-gold font-semibold text-lg md:text-xl">
                 {stat.value}
               </div>
               <div className="font-jakarta text-white/60 text-xs uppercase tracking-wider mt-1">

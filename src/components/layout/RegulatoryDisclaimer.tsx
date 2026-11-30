@@ -1,3 +1,5 @@
+import { Scale } from 'lucide-react'
+
 interface RegulatoryDisclaimerProps {
   variant?: 'compact' | 'full'
 }
@@ -15,11 +17,9 @@ export default function RegulatoryDisclaimer({ variant = 'full' }: RegulatoryDis
     <div className="bg-navy/5 border-t border-gold/30">
       <div className="max-w-5xl mx-auto px-6 md:px-12 py-10">
         <div className="flex items-start gap-3">
-          <span className="text-xl leading-none mt-1" aria-hidden="true">
-            ⚖️
-          </span>
+          <Scale className="w-5 h-5 shrink-0 mt-1 text-[#C5A15B]" aria-hidden="true" />
           <div>
-            <h2 className="font-playfair text-lg font-semibold text-navy mb-2">
+            <h2 className="text-lg font-semibold text-navy mb-2">
               Regulatory Notice
             </h2>
             <p className="font-jakarta text-sm text-slate-600 leading-relaxed">{text}</p>
