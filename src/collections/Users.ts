@@ -14,7 +14,7 @@ export const Users: CollectionConfig = {
         { label: 'Editor', value: 'editor' },
         { label: 'Viewer', value: 'viewer' },
       ],
-      defaultValue: 'editor',
+      defaultValue: 'super-admin',
       required: true,
     },
   ],
