@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdminOrEditor } from '../lib/access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -7,9 +8,9 @@ export const Media: CollectionConfig = {
     // Public can read media (Cloudinary CDN); any authenticated user can manage it.
     // No custom admin components; @payloadcms/plugin-cloud-storage disables payload access control for storage.
     read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
   fields: [
     { name: 'alt', type: 'text', required: true, label: 'Alt Text' },
@@ -49,3 +50,4 @@ export const Media: CollectionConfig = {
     ],
   },
 }
+
