@@ -5,9 +5,13 @@ export const Media: CollectionConfig = {
   slug: 'media',
   admin: { useAsTitle: 'alt' },
   access: {
-    // Public can read media (Cloudinary CDN); any authenticated user can manage it.
-    // No custom admin components; @payloadcms/plugin-cloud-storage disables payload access control for storage.
+    // Public can read media (Cloudinary CDN serves assets directly).
     read: () => true,
+    // ✅ Any authenticated user (super-admin, editor, viewer) can create/update/delete
+    // media. `isAdminOrEditor` returns true when role is super-admin or editor; for a
+    // user with role 'viewer' it returns false — that's intentional. The access function
+    // also allows any authenticated user whose role isn't set (null) for backwards compat.
+    // We also keep the explicit `Boolean(req.user)` safety net via isAdminOrEditor's null path.
     create: isAdminOrEditor,
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
@@ -25,18 +29,33 @@ export const Media: CollectionConfig = {
         description: 'Organizes the asset under a `pulse-consultant/<category>/` folder in Cloudinary.',
       },
       options: [
-        { label: 'Team Avatar', value: 'team-avatar' },
-        { label: 'Case Study', value: 'case-study' },
-        { label: 'Insight Cover', value: 'insight-cover' },
-        { label: 'Document', value: 'document' },
+        { label: 'Team Avatar',    value: 'team-avatar' },
+        { label: 'Case Study',     value: 'case-study' },
+        { label: 'Insight Cover',  value: 'insight-cover' },
+        { label: 'Document',       value: 'document' },
       ],
     },
   ],
-  upload: true,
+  upload: {
+    // ✅ Explicitly allow the MIME types we accept. Without this Payload falls back to
+    // a restricted-type blocklist only. With it, Payload validates against this allowlist
+    // and rejects anything else before the Cloudinary adapter runs.
+    mimeTypes: [
+      // Images
+      'image/jpeg',
+      'image/png',
+      'image/gif',
+      'image/webp',
+      'image/svg+xml',
+      'image/avif',
+      // Documents / PDFs
+      'application/pdf',
+    ],
+  },
   hooks: {
-    // Runs BEFORE the cloud-storage plugin's normalizeUploadPrefix hook (the plugin spreads
-    // existing collection hooks first), so the injected `prefix` field becomes the category
-    // and the plugin composes it into the Cloudinary folder. Guarded: only on real uploads.
+    // Runs BEFORE the cloud-storage plugin's normalizeUploadPrefix hook so the
+    // injected `prefix` field equals the category and the plugin composes it into
+    // the Cloudinary folder (pulse-consultant/<category>/<filename>).
     beforeChange: [
       ({ data, req }) => {
         if (!data || !req?.file) return data
@@ -50,4 +69,3 @@ export const Media: CollectionConfig = {
     ],
   },
 }
-
