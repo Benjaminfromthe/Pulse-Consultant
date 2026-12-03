@@ -47,14 +47,18 @@ function resourceTypeFromUrl(url: string | undefined): CloudinaryResourceType {
   return 'image'
 }
 
-function folderFor(prefix: string | undefined, category: string | undefined): string {
-  return [FOLDER_ROOT, prefix, category].filter(Boolean).join('/')
+function folderFor(prefix: string | undefined): string {
+  // `prefix` is set by the Media.beforeChange hook to the document's `category`
+  // (e.g. 'document', 'team-avatar'). The plugin's normalizeUploadPrefix hook
+  // then writes the same value back as `data.prefix`. Using ONLY prefix here
+  // prevents the double-nesting that occurred when both prefix AND category were
+  // joined: `pulse-consultant/document/document/` → `pulse-consultant/document/`
+  return [FOLDER_ROOT, prefix].filter(Boolean).join('/')
 }
 
 const handleUpload: HandleUpload = async ({ file, data }) => {
-  const category = typeof data?.category === 'string' ? data.category : undefined
   const docPrefix = typeof data?.prefix === 'string' ? data.prefix : undefined
-  const folder = folderFor(docPrefix, category)
+  const folder = folderFor(docPrefix)
 
   const buffer = file.buffer
   if (!buffer) throw new Error(`Cloudinary handleUpload: no buffer for ${file.filename}`)
