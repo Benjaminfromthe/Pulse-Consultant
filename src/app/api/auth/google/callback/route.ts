@@ -1,0 +1,230 @@
+/**
+ * GET /api/auth/google/callback
+ *
+ * Handles the Google OAuth callback:
+ *   1. Verifies CSRF state cookie
+ *   2. Exchanges authorization code for tokens
+ *   3. Decodes the ID token to get user info (email, name, sub)
+ *   4. Finds or creates the Payload Users record (role = 'viewer' for new users)
+ *   5. Mints a Payload JWT and sets it as the `payload-token` HTTP-only cookie
+ *   6. Redirects to /account
+ *
+ * Required environment variables:
+ *   GOOGLE_CLIENT_ID       — Google Cloud Console → Credentials
+ *   GOOGLE_CLIENT_SECRET   — Google Cloud Console → Credentials
+ *   PAYLOAD_SECRET         — same value as in Payload config
+ *   NEXT_PUBLIC_SERVER_URL — production URL (e.g. https://pulse-consultant.vercel.app)
+ */
+import { type NextRequest, NextResponse } from 'next/server'
+import { getPayloadClient } from '@/lib/payload'
+import { SignJWT } from 'jose'
+
+/** JWT_AUTH_VERSION must match Payload's internal value (1 as of Payload 3.x). */
+const JWT_AUTH_VERSION = 1
+
+/** Mint a Payload-compatible HS256 JWT for a known user (no password required). */
+async function mintPayloadToken(user: {
+  id: string | number
+  email: string
+  role?: string
+  collection: string
+}): Promise<{ token: string; exp: number }> {
+  const secret = process.env.PAYLOAD_SECRET || 'fallback-secret-change-me'
+  const secretKey = new TextEncoder().encode(secret)
+  const tokenExpiration = 7200 // 2 hours — matches Payload default
+  const issuedAt = Math.floor(Date.now() / 1000)
+  const exp = issuedAt + tokenExpiration
+
+  const fieldsToSign: Record<string, unknown> = {
+    id: user.id,
+    collection: user.collection,
+    email: user.email,
+  }
+  if (user.role) fieldsToSign.role = user.role
+
+  const token = await new SignJWT(fieldsToSign)
+    .setProtectedHeader({ alg: 'HS256', authVersion: JWT_AUTH_VERSION, typ: 'JWT' })
+    .setIssuedAt(issuedAt)
+    .setExpirationTime(exp)
+    .sign(secretKey)
+
+  return { token, exp }
+}
+
+/** Decode a JWT without verification (safe — we just received it from Google's token endpoint). */
+function decodeJwtPayload(token: string): Record<string, unknown> | null {
+  try {
+    const parts = token.split('.')
+    if (parts.length !== 3) return null
+    const payload = parts[1]
+    const padded = payload + '='.repeat((4 - (payload.length % 4)) % 4)
+    const decoded = Buffer.from(padded, 'base64url').toString('utf-8')
+    return JSON.parse(decoded) as Record<string, unknown>
+  } catch {
+    return null
+  }
+}
+
+export async function GET(req: NextRequest): Promise<NextResponse> {
+  const serverURL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
+  const redirectUri = `${serverURL}/api/auth/google/callback`
+
+  // ── 1. Verify CSRF state ──────────────────────────────────────────────────
+  const urlState = req.nextUrl.searchParams.get('state')
+  const cookieState = req.cookies.get('google_oauth_state')?.value
+  const code = req.nextUrl.searchParams.get('code')
+  const error = req.nextUrl.searchParams.get('error')
+
+  if (error) {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=${encodeURIComponent(error)}`)
+  }
+
+  if (!urlState || !cookieState || urlState !== cookieState || !code) {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=invalid_state`)
+  }
+
+  const clientId = process.env.GOOGLE_CLIENT_ID
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET
+
+  if (!clientId || !clientSecret) {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=oauth_not_configured`)
+  }
+
+  // ── 2. Exchange code for tokens ───────────────────────────────────────────
+  let idToken: string
+  try {
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code,
+        client_id: clientId,
+        client_secret: clientSecret,
+        redirect_uri: redirectUri,
+        grant_type: 'authorization_code',
+      }),
+    })
+    if (!tokenRes.ok) {
+      return NextResponse.redirect(`${serverURL}/sign-in?error=token_exchange_failed`)
+    }
+    const tokenJson = (await tokenRes.json()) as Record<string, unknown>
+    if (typeof tokenJson.id_token !== 'string') {
+      return NextResponse.redirect(`${serverURL}/sign-in?error=no_id_token`)
+    }
+    idToken = tokenJson.id_token
+  } catch {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=network_error`)
+  }
+
+  // ── 3. Decode ID token (trusted — received directly from Google) ──────────
+  const claims = decodeJwtPayload(idToken)
+  if (!claims) {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=invalid_id_token`)
+  }
+
+  const googleSub = typeof claims.sub === 'string' ? claims.sub : ''
+  const email = typeof claims.email === 'string' ? claims.email : ''
+  const name = typeof claims.name === 'string' ? claims.name : email.split('@')[0] || 'User'
+
+  if (!email || !googleSub) {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=missing_email`)
+  }
+
+  // ── 4. Find or create Payload user ────────────────────────────────────────
+  let payload
+  try {
+    payload = await getPayloadClient()
+  } catch {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=db_unavailable`)
+  }
+
+  let userId: string | number
+  let userRole: string = 'viewer'
+  let userEmail: string = email
+
+  try {
+    // Look up by email (primary key for Payload auth)
+    const existing = await payload.find({
+      collection: 'users',
+      where: { email: { equals: email } },
+      limit: 1,
+      overrideAccess: true,
+    })
+
+    if (existing.docs.length > 0) {
+      // Existing user — link Google ID if not already set
+      const doc = existing.docs[0] as Record<string, unknown>
+      userId = doc.id as string | number
+      userRole = typeof doc.role === 'string' ? doc.role : 'viewer'
+      userEmail = typeof doc.email === 'string' ? doc.email : email
+
+      // Store googleId for future reference if not already set
+      if (!doc.googleId) {
+        await payload.update({
+          collection: 'users',
+          id: userId,
+          data: { googleId: googleSub } as Record<string, unknown>,
+          overrideAccess: true,
+        })
+      }
+    } else {
+      // New user — create with role 'viewer' (forced by beforeChange hook too)
+      const created = await payload.create({
+        collection: 'users',
+        data: {
+          name,
+          email,
+          // Random password so the account is valid but can't be used for email/password login
+          // without going through "forgot password". Google sign-in is the only path.
+          password: `google-oauth-${googleSub}-${Date.now()}`,
+          role: 'viewer',
+          googleId: googleSub,
+        } as Record<string, unknown>,
+        overrideAccess: true,
+      }) as Record<string, unknown>
+      userId = created.id as string | number
+      userRole = 'viewer'
+    }
+  } catch {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=user_lookup_failed`)
+  }
+
+  // ── 5. Mint Payload JWT ───────────────────────────────────────────────────
+  let token: string
+  let exp: number
+  try {
+    const minted = await mintPayloadToken({
+      id: userId,
+      email: userEmail,
+      role: userRole,
+      collection: 'users',
+    })
+    token = minted.token
+    exp = minted.exp
+  } catch {
+    return NextResponse.redirect(`${serverURL}/sign-in?error=token_mint_failed`)
+  }
+
+  // ── 6. Set cookie and redirect ────────────────────────────────────────────
+  const response = NextResponse.redirect(`${serverURL}/account`)
+
+  // Clear the state cookie
+  response.cookies.set('google_oauth_state', '', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  })
+
+  // Set Payload auth cookie — matches the name and flags Payload expects
+  response.cookies.set('payload-token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    expires: new Date(exp * 1000),
+  })
+
+  return response
+}

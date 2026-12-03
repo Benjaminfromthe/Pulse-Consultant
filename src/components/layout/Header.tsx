@@ -1,9 +1,9 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Menu, X, Calendar, Download, ChevronRight
+  Menu, X, Calendar, Download, ChevronRight, User
 } from 'lucide-react'
 import { companyProfileUrl } from '@/lib/companyProfileUrl'
 
@@ -18,12 +18,32 @@ const navLinks = [
   { label: 'Contact',    href: '/contact' },
 ]
 
+type CurrentUser = { name?: string; email?: string } | null
+
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [currentUser, setCurrentUser] = useState<CurrentUser>(null)
   const pathname = usePathname()
+
+  useEffect(() => {
+    fetch('/api/users/me', { credentials: 'include' })
+      .then(r => r.ok ? r.json() : null)
+      .then((data: Record<string, unknown> | null) => {
+        if (data?.user && typeof data.user === 'object') {
+          setCurrentUser(data.user as CurrentUser)
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
+
+  const userInitials = currentUser
+    ? currentUser.name
+      ? currentUser.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase()
+      : (currentUser.email ?? '').slice(0, 2).toUpperCase()
+    : ''
 
   return (
     <>
@@ -63,14 +83,33 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <Link
-            href="/contact"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors shrink-0"
-          >
-            <Calendar className="w-4 h-4 shrink-0" />
-            Schedule Consultation
-          </Link>
+          {/* Desktop CTA + auth */}
+          <div className="hidden md:flex items-center gap-2 shrink-0">
+            {currentUser ? (
+              <Link
+                href="/account"
+                title={currentUser.name || currentUser.email || 'My Account'}
+                className="w-9 h-9 rounded-full bg-[#10243D] border-2 border-[#C5A15B] flex items-center justify-center hover:bg-[#1a3554] transition-colors"
+              >
+                <span className="text-xs font-bold text-white">{userInitials}</span>
+              </Link>
+            ) : (
+              <Link
+                href="/sign-in"
+                className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white transition-colors rounded"
+              >
+                <User className="w-4 h-4 shrink-0" />
+                Sign In
+              </Link>
+            )}
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors"
+            >
+              <Calendar className="w-4 h-4 shrink-0" />
+              Schedule Consultation
+            </Link>
+          </div>
 
           {/* Mobile: Consult + Hamburger */}
           <div className="flex md:hidden items-center gap-2">
@@ -129,6 +168,25 @@ export default function Header() {
 
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
+            {currentUser ? (
+              <Link
+                href="/account"
+                onClick={() => setOpen(false)}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
+              >
+                <User className="w-4 h-4 shrink-0" />
+                My Account
+              </Link>
+            ) : (
+              <Link
+                href="/sign-in"
+                onClick={() => setOpen(false)}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
+              >
+                <User className="w-4 h-4 shrink-0" />
+                Sign In
+              </Link>
+            )}
             <a
               href={companyProfileUrl()}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"

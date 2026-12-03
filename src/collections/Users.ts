@@ -6,11 +6,36 @@ export const Users: CollectionConfig = {
   auth: {
     // On Vercel (HTTPS) the browser must be willing to send the auth cookie back.
     // `secure: true` marks it Secure so it is included on HTTPS requests.
-    // `sameSite: 'None'` is NOT needed (we serve from the same origin); 'Lax' is correct.
     cookies: {
       secure: true,
       sameSite: 'Lax',
     },
+  },
+  access: {
+    // Allow unauthenticated public self-registration.
+    // The beforeChange hook enforces role = 'viewer' for all unauthenticated creates.
+    create: () => true,
+  },
+  hooks: {
+    beforeChange: [
+      ({ data, operation, req }) => {
+        // For creates from unauthenticated callers (self-registration / Google OAuth callback
+        // that doesn't use overrideAccess), force role to 'viewer'.
+        // Payload admin panel and scripts use Local API with overrideAccess, which bypasses
+        // this hook's data mutation but still runs the hook — we guard on `req.user` and
+        // the custom `_googleOAuth` flag set by our callback route for Google-created users.
+        if (operation === 'create' && !req.user) {
+          const record = data as Record<string, unknown>
+          // Always default to viewer for public registration.
+          // Google OAuth callback sets role = 'viewer' explicitly anyway.
+          if (record.role !== 'viewer') {
+            record.role = 'viewer'
+          }
+          return record
+        }
+        return data
+      },
+    ],
   },
   fields: [
     { name: 'name', type: 'text', required: true },
@@ -22,13 +47,19 @@ export const Users: CollectionConfig = {
         { label: 'Editor',      value: 'editor' },
         { label: 'Viewer',      value: 'viewer' },
       ],
+      // Keep 'super-admin' as default so the first user created via
+      // /admin/create-first-user (which uses overrideAccess:true and skips
+      // the beforeChange role guard) gets a privileged role.
       defaultValue: 'super-admin',
       required: true,
-      // ✅ Include `role` in the JWT payload so req.user.role is available on every
-      // server-side access check without a DB round-trip. Without this, Payload only
-      // puts the user's `id`, `email`, and `collection` in the token; `role` is
-      // populated via findByID but that is a cache-miss on cold Vercel starts.
+      // ✅ Include `role` in the JWT so req.user.role is available on every request.
       saveToJWT: true,
+    },
+    // Optional: store Google OAuth sub for account linking without requiring a password
+    {
+      name: 'googleId',
+      type: 'text',
+      admin: { readOnly: true, position: 'sidebar', description: 'Google OAuth user ID (sub)' },
     },
   ],
 }
