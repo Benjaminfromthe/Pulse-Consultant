@@ -15,7 +15,7 @@
 import { randomBytes } from 'crypto'
 import { type NextRequest, NextResponse } from 'next/server'
 
-export async function GET(_req: NextRequest): Promise<NextResponse> {
+export async function GET(req: NextRequest): Promise<NextResponse> {
   const clientId = process.env.GOOGLE_CLIENT_ID
   if (!clientId) {
     return NextResponse.json(
@@ -27,8 +27,12 @@ export async function GET(_req: NextRequest): Promise<NextResponse> {
   const serverURL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
   const redirectUri = `${serverURL}/api/auth/google/callback`
 
+  // Optional destination to return the user to after successful auth
+  const returnTo = req.nextUrl.searchParams.get('returnTo')
+
   // Generate a cryptographically random state nonce (CSRF protection)
-  const state = randomBytes(16).toString('hex')
+  const nonce = randomBytes(16).toString('hex')
+  const state = JSON.stringify({ nonce, returnTo })
 
   const params = new URLSearchParams({
     client_id: clientId,

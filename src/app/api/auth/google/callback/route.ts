@@ -7,7 +7,7 @@
  *   3. Decodes the ID token to get user info (email, name, sub)
  *   4. Finds or creates the Payload Users record (role = 'viewer' for new users)
  *   5. Mints a Payload JWT and sets it as the `payload-token` HTTP-only cookie
- *   6. Redirects to /account
+ *   6. Redirects to returnTo (from the OAuth state) or /account
  *
  * Required environment variables:
  *   GOOGLE_CLIENT_ID       — Google Cloud Console → Credentials
@@ -79,7 +79,22 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     return NextResponse.redirect(`${serverURL}/sign-in?error=${encodeURIComponent(error)}`)
   }
 
-  if (!urlState || !cookieState || urlState !== cookieState || !code) {
+  // Parse the state payload: { nonce, returnTo? }
+  let nonce = ''
+  let returnTo: string | null = null
+  if (cookieState) {
+    try {
+      const parsed = JSON.parse(cookieState) as Record<string, unknown>
+      if (typeof parsed.nonce === 'string') nonce = parsed.nonce
+      if (typeof parsed.returnTo === 'string' && parsed.returnTo.startsWith('/')) {
+        returnTo = parsed.returnTo
+      }
+    } catch {
+      // fall through — nonce stays empty and state check fails below
+    }
+  }
+
+  if (!urlState || !nonce || urlState !== nonce || !code) {
     return NextResponse.redirect(`${serverURL}/sign-in?error=invalid_state`)
   }
 
@@ -206,7 +221,9 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   }
 
   // ── 6. Set cookie and redirect ────────────────────────────────────────────
-  const response = NextResponse.redirect(`${serverURL}/account`)
+  const response = NextResponse.redirect(
+    returnTo ? `${serverURL}${returnTo}` : `${serverURL}/account`,
+  )
 
   // Clear the state cookie
   response.cookies.set('google_oauth_state', '', {

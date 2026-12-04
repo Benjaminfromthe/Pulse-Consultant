@@ -1,7 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { companyProfileUrl } from '@/lib/companyProfileUrl';
+import { useAuthGate } from '@/hooks/useAuthGate';
+import AuthGateModal from '@/components/auth/AuthGateModal';
 import {
   Calendar, ArrowRight, FileText, CheckCircle,
   Award, Lock, ShieldCheck, FileDown, TrendingUp, Handshake,
@@ -10,6 +12,34 @@ import {
 
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const { gateState, requireAuth, closeGate } = useAuthGate(isAuthenticated);
+
+  useEffect(() => {
+    fetch('/api/users/me', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: Record<string, unknown> | null) => {
+        if (data && typeof data.user === 'object' && data.user !== null) {
+          setIsAuthenticated(true);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const bookConsultation = (e: React.MouseEvent) => {
+    requireAuth(() => {
+      const form = document.getElementById('consultation-form');
+      if (form) {
+        form.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.location.href = '/contact';
+      }
+    }, {
+      reason: 'To book a consultation, please sign in or create a free account.',
+      returnTo: '/contact',
+    });
+    if (!isAuthenticated) e.preventDefault();
+  };
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,6 +76,7 @@ export default function HomePage() {
             <a
               className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-primary-container text-on-primary font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all active:scale-[0.99] min-h-[48px]"
               href="#consultation-form"
+              onClick={bookConsultation}
             >
               <Calendar className="w-5 h-5 shrink-0" />
               <span>Book Consultation</span>
@@ -699,8 +730,14 @@ export default function HomePage() {
             Download PDF
           </a>
         </div>
-      </section>
+        </section>
 
+      <AuthGateModal
+        open={gateState.open}
+        onClose={closeGate}
+        reason={gateState.options.reason}
+        returnTo={gateState.options.returnTo}
+      />
     </div>
   );
 }

@@ -1,11 +1,13 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   Menu, X, Calendar, Download, ChevronRight, User
 } from 'lucide-react'
 import { companyProfileUrl } from '@/lib/companyProfileUrl'
+import AuthGateModal from '@/components/auth/AuthGateModal'
+import { useAuthGate } from '@/hooks/useAuthGate'
 
 const navLinks = [
   { label: 'Home',       href: '/' },
@@ -24,6 +26,7 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [currentUser, setCurrentUser] = useState<CurrentUser>(null)
   const pathname = usePathname()
+  const { gateState, requireAuth, closeGate } = useAuthGate(currentUser !== null)
 
   useEffect(() => {
     fetch('/api/users/me', { credentials: 'include' })
@@ -35,6 +38,16 @@ export default function Header() {
       })
       .catch(() => {})
   }, [])
+
+  const scheduleConsultation = (e: MouseEvent) => {
+    requireAuth(() => {
+      window.location.href = '/contact'
+    }, {
+      reason: 'To schedule a consultation, please sign in or create a free account.',
+      returnTo: '/contact',
+    })
+    if (!currentUser) e.preventDefault()
+  }
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
@@ -104,6 +117,7 @@ export default function Header() {
             )}
             <Link
               href="/contact"
+              onClick={scheduleConsultation}
               className="inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
               <Calendar className="w-4 h-4 shrink-0" />
@@ -115,6 +129,7 @@ export default function Header() {
           <div className="flex md:hidden items-center gap-2">
             <Link
               href="/contact"
+              onClick={scheduleConsultation}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#087F75] text-white text-xs font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
               <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -196,7 +211,10 @@ export default function Header() {
             </a>
             <Link
               href="/contact"
-              onClick={() => setOpen(false)}
+              onClick={(e) => {
+                setOpen(false)
+                scheduleConsultation(e)
+              }}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
             >
               <Calendar className="w-4 h-4 shrink-0" />
@@ -205,6 +223,13 @@ export default function Header() {
           </div>
         </div>
       )}
+
+      <AuthGateModal
+        open={gateState.open}
+        onClose={closeGate}
+        reason={gateState.options.reason}
+        returnTo={gateState.options.returnTo}
+      />
     </>
   )
 }
