@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { companyProfileUrl } from '@/lib/companyProfileUrl';
 import { useAuthGate } from '@/hooks/useAuthGate';
+import { useAuthSession } from '@/components/auth/AuthSessionProvider';
 import AuthGateModal from '@/components/auth/AuthGateModal';
 import {
   Calendar, ArrowRight, FileText, CheckCircle,
@@ -12,19 +13,10 @@ import {
 
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const { gateState, requireAuth, closeGate } = useAuthGate(isAuthenticated);
-
-  useEffect(() => {
-    fetch('/api/users/me', { credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: Record<string, unknown> | null) => {
-        if (data && typeof data.user === 'object' && data.user !== null) {
-          setIsAuthenticated(true);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const { status } = useAuthSession();
+  // Fail open while the session check is in flight — an authenticated user
+  // clicking the CTA right after load must not see the auth modal.
+  const { gateState, requireAuth, closeGate } = useAuthGate(status !== 'anonymous');
 
   const bookConsultation = (e: React.MouseEvent) => {
     requireAuth(() => {
@@ -38,7 +30,7 @@ export default function HomePage() {
       reason: 'To book a consultation, please sign in or create a free account.',
       returnTo: '/contact',
     });
-    if (!isAuthenticated) e.preventDefault();
+    if (status === 'anonymous') e.preventDefault();
   };
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

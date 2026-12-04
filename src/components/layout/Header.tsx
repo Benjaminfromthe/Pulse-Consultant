@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, type MouseEvent } from 'react'
+import { useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -8,6 +8,7 @@ import {
 import { companyProfileUrl } from '@/lib/companyProfileUrl'
 import AuthGateModal from '@/components/auth/AuthGateModal'
 import { useAuthGate } from '@/hooks/useAuthGate'
+import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 
 const navLinks = [
   { label: 'Home',       href: '/' },
@@ -20,33 +21,22 @@ const navLinks = [
   { label: 'Contact',    href: '/contact' },
 ]
 
-type CurrentUser = { name?: string; email?: string } | null
-
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [currentUser, setCurrentUser] = useState<CurrentUser>(null)
+  const { status, user: currentUser } = useAuthSession()
   const pathname = usePathname()
-  const { gateState, requireAuth, closeGate } = useAuthGate(currentUser !== null)
-
-  useEffect(() => {
-    fetch('/api/users/me', { credentials: 'include' })
-      .then(r => r.ok ? r.json() : null)
-      .then((data: Record<string, unknown> | null) => {
-        if (data?.user && typeof data.user === 'object') {
-          setCurrentUser(data.user as CurrentUser)
-        }
-      })
-      .catch(() => {})
-  }, [])
+  // Fail open while the session check is in flight — an authenticated user
+  // clicking the CTA right after load must not see the auth modal.
+  const { gateState, requireAuth, closeGate } = useAuthGate(status !== 'anonymous')
 
   const scheduleConsultation = (e: MouseEvent) => {
     requireAuth(() => {
-      window.location.href = '/contact'
+      /* Signed-in (or still loading): let the Link navigate to /contact */
     }, {
       reason: 'To schedule a consultation, please sign in or create a free account.',
       returnTo: '/contact',
     })
-    if (!currentUser) e.preventDefault()
+    if (status === 'anonymous') e.preventDefault()
   }
 
   const isActive = (href: string) =>

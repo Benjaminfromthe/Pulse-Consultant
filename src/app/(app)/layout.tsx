@@ -6,6 +6,7 @@ import '../globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/ui/WhatsAppButton';
+import { AuthSessionProvider } from '@/components/auth/AuthSessionProvider';
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
 import Analytics from '@/components/analytics/Analytics';
 
@@ -82,10 +83,12 @@ export default async function AppLayout({
     <html lang={locale} className={jakarta.variable} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Header />
-          <main className="flex-1 flex flex-col relative w-full pt-16 bg-[#F5F7FA]">{children}</main>
-          <Footer />
-          <WhatsAppButton />
+          <AuthSessionProvider>
+            <Header />
+            <main className="flex-1 flex flex-col relative w-full pt-16 bg-[#F5F7FA]">{children}</main>
+            <Footer />
+            <WhatsAppButton />
+          </AuthSessionProvider>
         </NextIntlClientProvider>
         <OrganizationJsonLd />
         <Analytics />

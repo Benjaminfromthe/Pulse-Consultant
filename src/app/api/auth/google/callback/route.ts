@@ -79,14 +79,30 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     return NextResponse.redirect(`${serverURL}/sign-in?error=${encodeURIComponent(error)}`)
   }
 
-  // Parse the state payload: { nonce, returnTo? }
-  let nonce = ''
+  // Parse the state payload sent to Google: { nonce, returnTo? }
+  let urlNonce = ''
+  if (urlState) {
+    try {
+      const parsed = JSON.parse(urlState) as Record<string, unknown>
+      if (typeof parsed.nonce === 'string') urlNonce = parsed.nonce
+    } catch {
+      urlNonce = ''
+    }
+  }
+
+  // Decode the base64url-encoded cookie payload: { nonce, returnTo? }
+  let cookieNonce = ''
   let returnTo: string | null = null
   if (cookieState) {
     try {
-      const parsed = JSON.parse(cookieState) as Record<string, unknown>
-      if (typeof parsed.nonce === 'string') nonce = parsed.nonce
-      if (typeof parsed.returnTo === 'string' && parsed.returnTo.startsWith('/')) {
+      const decoded = Buffer.from(cookieState, 'base64url').toString('utf8')
+      const parsed = JSON.parse(decoded) as Record<string, unknown>
+      if (typeof parsed.nonce === 'string') cookieNonce = parsed.nonce
+      if (
+        typeof parsed.returnTo === 'string' &&
+        parsed.returnTo.startsWith('/') &&
+        !parsed.returnTo.startsWith('//')
+      ) {
         returnTo = parsed.returnTo
       }
     } catch {
@@ -94,7 +110,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     }
   }
 
-  if (!urlState || !nonce || urlState !== nonce || !code) {
+  if (!urlNonce || !cookieNonce || urlNonce !== cookieNonce || !code) {
     return NextResponse.redirect(`${serverURL}/sign-in?error=invalid_state`)
   }
 

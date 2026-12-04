@@ -30,16 +30,18 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   // Optional destination to return the user to after successful auth
   const returnTo = req.nextUrl.searchParams.get('returnTo')
 
-  // Generate a cryptographically random state nonce (CSRF protection)
+  // Generate a cryptographically random state nonce (CSRF protection).
+  // The state payload travels to Google as the raw `state` param and is stored
+  // in the cookie base64url-encoded (cookie values must be valid RFC 6265 octets).
   const nonce = randomBytes(16).toString('hex')
-  const state = JSON.stringify({ nonce, returnTo })
+  const statePayload = JSON.stringify({ nonce, returnTo })
 
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
     response_type: 'code',
     scope: 'openid email profile',
-    state,
+    state: statePayload,
     access_type: 'offline',
     prompt: 'select_account',
   })
@@ -48,14 +50,19 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
   const response = NextResponse.redirect(authUrl)
 
-  // Store state in HTTP-only cookie (10 min TTL, same-site Lax)
-  response.cookies.set('google_oauth_state', state, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 600,
-  })
+  // Store the base64url-encoded state payload in an HTTP-only cookie
+  // (10 min TTL, same-site Lax)
+  response.cookies.set(
+    'google_oauth_state',
+    Buffer.from(statePayload, 'utf8').toString('base64url'),
+    {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 600,
+    },
+  )
 
   return response
 }

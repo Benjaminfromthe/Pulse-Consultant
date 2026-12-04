@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/app/actions/auth'
+import { sanitizeReturnTo } from '@/lib/returnTo'
 import AuthCard from '@/components/auth/AuthCard'
 
 export const metadata: Metadata = {
@@ -16,8 +17,7 @@ export default async function SignUpPage({
   if (user) redirect('/')
 
   const params = await searchParams
-  const raw = params.returnTo
-  const returnTo = (Array.isArray(raw) ? raw[0] : raw) || '/'
+  const returnTo = sanitizeReturnTo(params.returnTo)
 
   return <AuthCard defaultMode="signup" returnTo={returnTo} />
 }
