@@ -25,7 +25,7 @@ export default function InsightCard({ slug, title, type, excerpt, authorName, pu
   const date = publishedAt ? new Date(publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''
 
   return (
-    <div className="bg-white rounded-lg border border-[#E2E8F0] shadow-card-1 hover:shadow-card-2 hover:border-t-2 hover:border-t-gold transition-all duration-200 flex flex-col overflow-hidden">
+    <div className="card-hover bg-white rounded-lg border border-[#E2E8F0] shadow-card-1 hover:shadow-card-2 hover:border-t-2 hover:border-t-gold transition-all duration-200 flex flex-col overflow-hidden">
       {/* Image placeholder */}
       <div className="relative w-full h-44 bg-offwhite flex-shrink-0">
         {featuredImageUrl ? (
@@ -54,3 +54,4 @@ export default function InsightCard({ slug, title, type, excerpt, authorName, pu
     </div>
   )
 }
+
