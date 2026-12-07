@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { FileText } from 'lucide-react'
 
 interface InsightCardProps {
   slug: string
@@ -32,7 +33,7 @@ export default function InsightCard({ slug, title, type, excerpt, authorName, pu
           <Image src={featuredImageUrl} alt={title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-navy/10 to-teal/10 flex items-center justify-center">
-            <span className="text-4xl opacity-30">📄</span>
+            <FileText className="w-8 h-8 shrink-0 text-teal/40" aria-hidden="true" />
           </div>
         )}
       </div>

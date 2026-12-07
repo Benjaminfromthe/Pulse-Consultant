@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 import { useState } from 'react';
 import { companyProfileUrl } from '@/lib/companyProfileUrl';
 import { useAuthGate } from '@/hooks/useAuthGate';
@@ -87,13 +89,15 @@ export default function HomePage() {
         {/* Boardroom image */}
         <div className="relative w-full rounded-xl overflow-hidden shadow-xl bg-surface-container-high">
           <div className="h-1 w-full bg-gradient-to-r from-tertiary-fixed-dim via-tertiary to-primary-container"></div>
-          <div
-            className="relative w-full aspect-[4/3] bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBICLOV9EBMriB_n_HJpaXDI25-hky7qpxKvREZ-jXiPyau1XgbZZVd2T7r4n0tRFVF9wZ_OoWJ9mqzK6EbDiiToE03nGfr0awPQ2ArpfoFbG-WNdKxdhmEoSoxzOpBJsebbXBUb_8jqIGDicq-fzf6FM3bOP64n2KPZ-vhs2d2vGbxHMfKsjofH9wFRnXKaAWHX9U4VFI5zkNED92_56SWcu6X6wnpUwrqEF8hTQ')",
-            }}
-          >
+          <div className="relative w-full aspect-[4/3] bg-surface-container-high">
+            <Image
+              src="/images/hero-pan-african-advisory.svg"
+              alt="Senior advisors in a modern boardroom reviewing growth, capital, and regional strategy"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 720px"
+              className="object-cover object-center"
+            />
             {/* Gradient scrim */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#10243D]/90 via-[#10243D]/30 to-transparent"></div>
 
@@ -114,7 +118,7 @@ export default function HomePage() {
                 <span className="font-headline-sm text-headline-sm text-tertiary-fixed-dim font-bold leading-tight truncate">
                   Pan-African Strategic Advisory
                 </span>
-                <span className="font-label-sm text-label-sm text-secondary-fixed-dim truncate">
+                <span className="font-label-sm text-label-sm text-secondary-fixed-dim leading-snug">
                   Partner-Led · Evidence-Based · Results-Driven
                 </span>
               </div>
@@ -356,13 +360,14 @@ export default function HomePage() {
         <div className="flex flex-col gap-space-md">
           {/* Case Study 1 */}
           <div className="rounded-xl bg-surface-container-lowest shadow-md overflow-hidden flex flex-col">
-            <div
-              className="h-44 w-full bg-cover bg-center relative"
-              style={{
-                backgroundImage:
-                  "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCP6IQSB1Xp17z6tCZa7s76Z_RCVkXk9ZGy8nLtJAdv_Vtw1k97b3uJRApfxRjWyI3Etbn-Jwt1vJYgaG0LkR0fTmo4aaR5JRXi7FxKEoqBZo4u4TymndyYGpfEdW8wZY8A9MiFdnD-BM1MAJepVOU0LcsoX6np4ocmRz0Lr03FyajnQHI_wueyNJKKYQntVbYgK49LRP-apBrUPWF3-b5DamORNeGWpy9kdD3Gw')",
-              }}
-            >
+            <div className="relative h-44 w-full flex-shrink-0">
+                <Image
+                  src="/images/case-study.svg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover object-center"
+                />
               <div className="absolute inset-0 bg-gradient-to-t from-[#10243D] via-[#10243D]/40 to-transparent"></div>
               <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#10243D]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
                 Telecommunications • East Africa
@@ -392,13 +397,14 @@ export default function HomePage() {
 
           {/* Case Study 2 */}
           <div className="rounded-xl bg-surface-container-lowest shadow-md overflow-hidden flex flex-col">
-            <div
-              className="h-44 w-full bg-cover bg-center relative"
-              style={{
-                backgroundImage:
-                  "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBK_Ch7D5htpLfVGEpEio8D3v4Mi52w8hsfG9x3133xr5WGoT1Hgm8Z-nq_dCeXl9LJg3mrWy8vbNaQTU3mPIKe0enSTJyVjawUKxSgzyks2EqRpgWJmfLn_ha5fWck1eE7mPEMVpn9zFCV1PYM2_4kAf_n6WhtnGmNVjMzW00WDVjwAUjnJyR1B1pRgBKAe1aKi1GZC0y6RMZduwTumN2zhlg-Jh_zLdi38ZrxYQ')",
-              }}
-            >
+            <div className="relative h-44 w-full flex-shrink-0">
+                <Image
+                  src="/images/case-study.svg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover object-center"
+                />
               <div className="absolute inset-0 bg-gradient-to-t from-[#10243D] via-[#10243D]/40 to-transparent"></div>
               <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#10243D]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
                 Banking M&A • West & Central Africa
@@ -428,13 +434,14 @@ export default function HomePage() {
 
           {/* Case Study 3 */}
           <div className="rounded-xl bg-surface-container-lowest shadow-md overflow-hidden flex flex-col">
-            <div
-              className="h-44 w-full bg-cover bg-center relative"
-              style={{
-                backgroundImage:
-                  "url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1k_c2xCGW9S5UV2YLtHjhjbL4-E7UQIuatZSyoLt59ZwKs1AcpyE4a2mmy6ks1gvqbKarI4oIewsLOv6rpNM-TXY3uS1G90K4NhoGtEsp8Fi1TdzVCaFVqM_zlAvPQeH9aexAV_xfKWyunVAo9XEpH3x_woxM07d0i2Ts6smR9T6lvolQxaiHQZatmIaJf1E800vKTvON77myglZuzgLy1OteZ9BINUNLryTlkQ')",
-              }}
-            >
+            <div className="relative h-44 w-full flex-shrink-0">
+                <Image
+                  src="/images/case-study.svg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover object-center"
+                />
               <div className="absolute inset-0 bg-gradient-to-t from-[#10243D] via-[#10243D]/40 to-transparent"></div>
               <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#10243D]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
                 Renewable Energy PPP • Southern Africa

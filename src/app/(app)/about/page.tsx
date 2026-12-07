@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
@@ -110,12 +111,14 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="relative rounded-xl overflow-hidden bg-surface-container-high min-h-[280px]">
-            <div
-              className="w-full h-full min-h-[280px] bg-cover bg-center"
-              style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBICLOV9EBMriB_n_HJpaXDI25-hky7qpxKvREZ-jXiPyau1XgbZZVd2T7r4n0tRFVF9wZ_OoWJ9mqzK6EbDiiToE03nGfr0awPQ2ArpfoFbG-WNdKxdhmEoSoxzOpBJsebbXBUb_8jqIGDicq-fzf6FM3bOP64n2KPZ-vhs2d2vGbxHMfKsjofH9wFRnXKaAWHX9U4VFI5zkNED92_56SWcu6X6wnpUwrqEF8hTQ')" }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-[#10243D]/60 to-transparent" />
-            </div>
+            <Image
+              src="/images/hero-pan-african-advisory.svg"
+              alt="Senior advisors in a modern boardroom reviewing strategic plans"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10243D]/60 to-transparent" />
           </div>
         </div>
       </section>
