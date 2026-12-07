@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={jakarta.variable}>
-      <body className="bg-[#F5F7FA] min-h-screen flex flex-col">
+      <body className="bg-[#F5F7FA] min-h-dvh flex flex-col">
         {/* Slim brand bar */}
-        <header className="h-14 bg-[#10243D] flex items-center justify-between px-6 shrink-0">
+        <header className="h-12 bg-[#10243D] flex items-center justify-between px-6 shrink-0">
           <Link href="/" className="flex flex-col leading-tight">
             <span className="text-sm font-bold text-white tracking-tight">
               Pulse Consultant
@@ -40,14 +40,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </Link>
         </header>
 
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 lg:py-10 grid lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
+        <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-4 lg:py-5 grid lg:grid-cols-[1.05fr_0.95fr] gap-6 items-center">
           <AuthShowcase />
           <div className="flex items-center justify-center">
             {children}
           </div>
         </main>
 
-        <footer className="py-4 text-center text-xs text-[#94A3B8]">
+        <footer className="py-2 text-center text-xs text-[#94A3B8]">
           © 2026 Pulse Consultant Ltd ·{' '}
           <Link href="/contact" className="hover:text-[#087F75] transition-colors">
             Contact

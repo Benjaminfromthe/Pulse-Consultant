@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { BarChart3, Globe, ShieldCheck, Sparkles } from 'lucide-react'
+import { BarChart3, Globe, ShieldCheck } from 'lucide-react'
 
 const highlights = [
   { Icon: ShieldCheck, title: 'Confidential advisory', body: 'Secure sessions for profile, documents, and next steps.' },
@@ -24,15 +24,15 @@ export default function AuthShowcase() {
   }
 
   return (
-    <aside className="hidden lg:flex flex-col justify-between rounded-3xl overflow-hidden bg-[#10243D] text-white p-8 xl:p-10 min-h-[680px] shadow-2xl">
-      <div className="relative z-10 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-[#C5A15B]">Pulse Consultant</span><Sparkles className="w-5 h-5 text-[#C5A15B]" aria-hidden="true" /></div>
-      <div className="relative z-10 flex flex-col gap-7">
+    <aside className="hidden lg:flex flex-col justify-between rounded-3xl overflow-hidden bg-[#10243D] text-white p-6 xl:p-7 min-h-0 shadow-2xl">
+      <div className="relative z-10 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-widest text-[#C5A15B]">Pulse Consultant</span><span className="text-[10px] font-semibold uppercase tracking-widest text-white/50">Secure workspace</span></div>
+      <div className="relative z-10 flex flex-col gap-4">
         <div className="max-w-xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#C5A15B] mb-4">Signed-in advisory workspace</p>
-          <h2 className="text-4xl xl:text-5xl font-bold tracking-tight leading-tight text-wrap-balance">Clarity for complex institutions.</h2>
-          <p className="mt-4 text-white/75 leading-relaxed">Continue with your secure account for account details, settings, and intended next actions—returning you where you left off.</p>
+          <h2 className="text-3xl xl:text-4xl font-bold tracking-tight leading-tight text-wrap-balance">Clarity for complex institutions.</h2>
+          <p className="mt-3 text-white/75 leading-relaxed text-sm">Continue with your secure account for account details, settings, and intended next actions—returning you where you left off.</p>
         </div>
-        <div ref={ref} onPointerMove={onPointerMove} className="card-hover group relative rounded-2xl border border-white/15 bg-white/8 p-4 shadow-xl overflow-hidden" style={{ '--px': '50%', '--py': '50%' } as React.CSSProperties}>
+        <div ref={ref} onPointerMove={onPointerMove} className="card-hover group relative rounded-2xl border border-white/15 bg-white/8 p-3 shadow-xl overflow-hidden" style={{ '--px': '50%', '--py': '50%' } as React.CSSProperties}>
           <Image src="/images/case-study.svg" alt="Advisory case-study preview" width={760} height={352} className="rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]" />
           <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: 'radial-gradient(circle at var(--px) var(--py), rgba(197,161,91,0.22), transparent 45%)' }} aria-hidden="true" />
           <div className="flex items-center justify-between mt-4 px-1"><span className="text-sm font-semibold">Case-study showcase</span><span className="text-xs text-white/55">Hover or focus</span></div>

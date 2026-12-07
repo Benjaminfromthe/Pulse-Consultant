@@ -85,8 +85,8 @@ export default function AuthCard({ defaultMode = 'signin', returnTo = '/' }: { d
 
   return (
     <div className="w-full max-w-md">
-      <div className="bg-white rounded-2xl shadow-[0_24px_70px_-30px_rgba(16,36,61,0.45)] border border-[#E2E8F0] p-7 md:p-8">
-        <div className="flex border-b border-[#E2E8F0] mb-6" role="tablist" aria-label="Authentication mode">
+      <div className="bg-white rounded-2xl shadow-[0_24px_70px_-30px_rgba(16,36,61,0.45)] border border-[#E2E8F0] p-5 md:p-6">
+        <div className="flex border-b border-[#E2E8F0] mb-4" role="tablist" aria-label="Authentication mode">
           <button type="button" role="tab" aria-selected={mode === 'signin'} onClick={() => { setMode('signin'); setLocalError(''); setSuccessMessage('') }}
             className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signin' ? 'text-[#10243D] font-bold border-[#C5A15B]' : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'}`}>Sign In</button>
           <button type="button" role="tab" aria-selected={mode === 'signup'} onClick={() => { setMode('signup'); setLocalError(''); setSuccessMessage('') }}
@@ -94,7 +94,7 @@ export default function AuthCard({ defaultMode = 'signin', returnTo = '/' }: { d
         </div>
 
         <h1 className="text-2xl font-bold text-[#10243D] mb-1 tracking-tight">{mode === 'signin' ? 'Welcome back' : 'Join Pulse Consultant'}</h1>
-        <p className="text-sm text-[#64748B] mb-6">{mode === 'signin' ? 'Sign in to continue to your account.' : 'Create a free account. New accounts use safe viewer access.'}</p>
+        <p className="text-sm text-[#64748B] mb-4">{mode === 'signin' ? 'Sign in to continue to your account.' : 'Create a free account. New accounts use safe viewer access.'}</p>
 
         <a href={googleHref} className="w-full flex items-center justify-center gap-3 border border-[#E2E8F0] bg-white rounded-lg px-6 py-3 text-sm font-semibold text-[#10243D] hover:bg-[#F5F7FA] transition-colors mb-4">
           <GoogleGIcon /> Continue with Google
