@@ -8,19 +8,24 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { usePathname } from 'next/navigation'
 
 export type SessionStatus = 'loading' | 'authenticated' | 'anonymous'
 
 export type SessionUser = {
+  id?: string | number
   name?: string
   email?: string
   role?: string
+  googleId?: string | null
 } | null
 
 type AuthSession = {
   status: SessionStatus
   user: SessionUser
   refresh: () => Promise<void>
+  /** Immediately drop client session state (used before the logout POST). */
+  clearUser: () => void
   logout: () => Promise<boolean>
 }
 
@@ -28,6 +33,7 @@ const AuthSessionContext = createContext<AuthSession>({
   status: 'loading',
   user: null,
   refresh: async () => {},
+  clearUser: () => {},
   logout: async () => false,
 })
 
@@ -58,9 +64,16 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const pathname = usePathname()
+
   useEffect(() => {
     void refresh()
-  }, [refresh])
+  }, [refresh, pathname])
+
+  const clearUser = useCallback(() => {
+    setUser(null)
+    setStatus('anonymous')
+  }, [])
 
   const logout = useCallback(async () => {
     // Clear client state immediately for responsive UI; server POST clears Payload `payload-token`.
@@ -80,7 +93,10 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     return ok
   }, [])
 
-  const value = useMemo(() => ({ status, user, refresh, logout }), [status, user, refresh, logout])
+  const value = useMemo(
+    () => ({ status, user, refresh, clearUser, logout }),
+    [status, user, refresh, clearUser, logout],
+  )
 
   return <AuthSessionContext.Provider value={value}>{children}</AuthSessionContext.Provider>
 }

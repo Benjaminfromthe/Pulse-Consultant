@@ -1,7 +1,7 @@
 'use client'
 import { useState, type MouseEvent } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   Menu, X, Calendar, Download, ChevronRight, User
 } from 'lucide-react'
@@ -10,7 +10,8 @@ import AuthGateModal from '@/components/auth/AuthGateModal'
 import { useAuthGate } from '@/hooks/useAuthGate'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import UserMenu from '@/components/auth/UserMenu'
-import SignOutButton from '@/components/auth/SignOutButton'
+import { logout } from '@/lib/logout'
+import { LogOut, ShieldCheck, UserRound } from 'lucide-react'
 
 const navLinks = [
   { label: 'Home',       href: '/' },
@@ -25,7 +26,8 @@ const navLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const { status, user: currentUser } = useAuthSession()
+  const { status, user: currentUser, clearUser } = useAuthSession()
+  const router = useRouter()
   const pathname = usePathname()
   // Fail open while the session check is in flight — an authenticated user
   // clicking the CTA right after load must not see the auth modal.
@@ -43,6 +45,14 @@ export default function Header() {
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
+
+  const role = typeof currentUser?.role === 'string' ? currentUser.role : 'viewer'
+  const canAccessAdmin = role === 'super-admin' || role === 'editor'
+
+  const handleMobileLogOut = () => {
+    setOpen(false)
+    void logout(router, clearUser)
+  }
 
   const userInitials = currentUser
     ? currentUser.name
@@ -90,9 +100,9 @@ export default function Header() {
 
           {/* Desktop CTA + auth */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
-            {currentUser ? (
+            {status === 'authenticated' && currentUser ? (
               <UserMenu initials={userInitials} />
-            ) : (
+            ) : status === 'anonymous' ? (
               <Link
                 href="/sign-in"
                 className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white transition-colors rounded"
@@ -100,6 +110,13 @@ export default function Header() {
                 <User className="w-4 h-4 shrink-0" />
                 Sign In
               </Link>
+            ) : (
+              /* While the /api/users/me check is in flight, render a neutral
+                 placeholder so authenticated users never see a "Sign In" flash. */
+              <span
+                className="w-8 h-8 rounded-full bg-white/10 border-2 border-[#C5A15B]/40 animate-pulse"
+                aria-hidden="true"
+              />
             )}
             <Link
               href="/contact"
@@ -169,15 +186,28 @@ export default function Header() {
 
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
-            {currentUser ? (
+            {status === 'authenticated' && currentUser ? (
               <>
-                {(currentUser as { role?: string } | null)?.role && ['super-admin','editor','admin'].includes((currentUser as { role?: string }).role as string) && (
+                <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
+                  <span className="w-10 h-10 rounded-full bg-[#10243D] border-2 border-[#C5A15B] flex items-center justify-center shrink-0">
+                    <span className="text-sm font-bold text-white">{userInitials}</span>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-white truncate">
+                      {currentUser.name || currentUser.email || 'My Account'}
+                    </p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#C5A15B]">
+                      {role === 'super-admin' ? 'Admin' : role === 'editor' ? 'Editor' : 'Member'}
+                    </p>
+                  </div>
+                </div>
+                {canAccessAdmin && (
                   <a
                     href="/admin"
                     onClick={() => setOpen(false)}
                     className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
                   >
-                    <User className="w-4 h-4 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
                     Admin Dashboard
                   </a>
                 )}
@@ -186,14 +216,19 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
                 >
-                  <User className="w-4 h-4 shrink-0" />
+                  <UserRound className="w-4 h-4 shrink-0" />
                   Settings
                 </Link>
-                <div onClick={() => setOpen(false)}>
-                  <SignOutButton compact />
-                </div>
+                <button
+                  type="button"
+                  onClick={handleMobileLogOut}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
+                >
+                  <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  Log Out
+                </button>
               </>
-            ) : (
+            ) : status === 'anonymous' ? (
               <Link
                 href="/sign-in"
                 onClick={() => setOpen(false)}
@@ -202,7 +237,7 @@ export default function Header() {
                 <User className="w-4 h-4 shrink-0" />
                 Sign In
               </Link>
-            )}
+            ) : null}
             <a
               href={companyProfileUrl()}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
