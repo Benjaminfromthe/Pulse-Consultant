@@ -20,9 +20,9 @@ export default function SignOutButton({
   async function handleSignOut() {
     if (pending) return
     setPending(true)
-    setFeedback('Signing out�')
+    setFeedback('Logging out�')
     const ok = await logout()
-    setFeedback(ok ? 'Signed out.' : 'Signed out on this device; server logout could not be confirmed.')
+    setFeedback(ok ? 'Logged out.' : 'Logged out on this device; server logout could not be confirmed.')
     router.replace(returnTo || '/')
     router.refresh()
     setPending(false)
@@ -38,7 +38,7 @@ export default function SignOutButton({
           className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-          {pending ? 'Signing out�' : 'Sign Out'}
+          {pending ? 'Logging out�' : 'Log Out'}
         </button>
         {feedback && <p className="text-xs text-white/70 text-center" role="status">{feedback}</p>}
       </div>
@@ -54,7 +54,7 @@ export default function SignOutButton({
         className="bg-[#087F75] text-white font-semibold rounded px-6 py-3 hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
       >
         <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-        {pending ? 'Signing out�' : 'Sign Out'}
+        {pending ? 'Logging out�' : 'Log Out'}
       </button>
       {feedback && (
         <p className="text-sm text-[#64748B]" role="status">

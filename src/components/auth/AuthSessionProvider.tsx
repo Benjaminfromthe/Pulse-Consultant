@@ -43,7 +43,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const r = await fetch('/api/users/me', { credentials: 'include' })
+      const r = await fetch('/api/users/me', { credentials: 'include', cache: 'no-store' })
       const data: Record<string, unknown> | null = r.ok ? await r.json() : null
       if (data?.user && typeof data.user === 'object') {
         setUser(data.user as NonNullable<SessionUser>)

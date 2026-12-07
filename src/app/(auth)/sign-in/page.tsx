@@ -13,11 +13,12 @@ export default async function SignInPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-  const user = await getCurrentUser()
-  if (user) redirect('/')
-
   const params = await searchParams
-  const returnTo = sanitizeReturnTo(params.returnTo)
+  const rawReturnTo = params.returnTo || params.next
+  const returnTo = sanitizeReturnTo(typeof rawReturnTo === 'string' ? rawReturnTo : Array.isArray(rawReturnTo) ? rawReturnTo[0] : undefined) || '/'
+
+  const user = await getCurrentUser()
+  if (user) redirect(returnTo)
 
   return <AuthCard defaultMode="signin" returnTo={returnTo} />
 }

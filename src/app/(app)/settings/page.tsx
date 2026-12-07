@@ -4,6 +4,7 @@ import { ShieldCheck } from 'lucide-react'
 import { getCurrentUser } from '@/app/actions/auth'
 import SignOutButton from '@/components/auth/SignOutButton'
 import SettingsPreferences from '@/components/settings/SettingsPreferences'
+import ProfileNameForm from '@/components/settings/ProfileNameForm'
 
 export const metadata: Metadata = { title: 'Settings | Pulse Consultant Ltd' }
 
@@ -16,8 +17,10 @@ const roleLabels: Record<string, string> = { 'super-admin': 'Super Admin', edito
 
 export default async function SettingsPage() {
   const user = await getCurrentUser()
-  if (!user) redirect('/sign-in?returnTo=%2Fsettings')
+  if (!user) redirect('/sign-in?returnTo=%2Fsettings&next=%2Fsettings')
 
+  const userId = typeof user.id === 'string' || typeof user.id === 'number' ? String(user.id) : ''
+  const signInMethod = typeof user.googleId === 'string' && user.googleId ? 'Google OAuth' : 'Email & password'
   const name = typeof user.name === 'string' ? user.name : ''
   const email = typeof user.email === 'string' ? user.email : ''
   const role = typeof user.role === 'string' ? user.role : 'viewer'
@@ -55,7 +58,9 @@ export default async function SettingsPage() {
             <div className="rounded-lg bg-[#F5F7FA] p-4"><dt className="font-semibold text-[#10243D]">Email</dt><dd className="text-[#64748B] mt-1 break-all">{email || 'Not set'}</dd></div>
             <div className="rounded-lg bg-[#F5F7FA] p-4"><dt className="font-semibold text-[#10243D]">Role</dt><dd className="text-[#64748B] mt-1"><span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${roleBadgeClasses[role] ?? 'bg-[#E2E8F0] text-[#10243D]'}`}>{roleLabels[role] ?? role}</span></dd></div>
             <div className="rounded-lg bg-[#F5F7FA] p-4"><dt className="font-semibold text-[#10243D]">Role permissions</dt><dd className="text-[#64748B] mt-1">{role === 'viewer' ? 'Viewer access; cannot self-assign elevated roles.' : 'Role changes are administered only by super admins.'}</dd></div>
+            <div className="rounded-lg bg-[#F5F7FA] p-4"><dt className="font-semibold text-[#10243D]">Sign-in method</dt><dd className="text-[#64748B] mt-1">{signInMethod}</dd></div>
           </dl>
+          {userId && <ProfileNameForm userId={userId} initialName={name} />}
         </section>
 
         <SettingsPreferences />
