@@ -15,6 +15,7 @@ export const Users: CollectionConfig = {
     // Allow unauthenticated public self-registration.
     // The beforeChange hook enforces role = 'viewer' for all unauthenticated creates.
     create: () => true,
+    update: ({ req }) => Boolean(req.user),
   },
   hooks: {
     beforeChange: [
@@ -42,6 +43,11 @@ export const Users: CollectionConfig = {
     {
       name: 'role',
       type: 'select',
+      // Field-level access prevents viewer/editor self-escalation. Only super-admin can assign roles.
+      access: {
+        create: ({ req }) => !req.user || (req.user as { role?: string }).role === 'super-admin',
+        update: ({ req }) => (req.user as { role?: string } | null)?.role === 'super-admin',
+      },
       options: [
         { label: 'Super Admin', value: 'super-admin' },
         { label: 'Editor',      value: 'editor' },

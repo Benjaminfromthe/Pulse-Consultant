@@ -431,3 +431,23 @@ body { line-height: 1.55; letter-spacing: 0.002em; }
 }
 
 
+
+
+/* Settings motion preference + density */
+html[data-reduce-motion="true"] .card-hover,
+html[data-reduce-motion="true"] .card-hover:hover,
+html[data-reduce-motion="true"] .card-hover:focus-within,
+html[data-reduce-motion="true"] .card-hover img,
+html[data-reduce-motion="true"] .card-hover:hover img,
+html[data-reduce-motion="true"] .card-hover:focus-within img,
+html[data-reduce-motion="true"] .card-hover [data-card-preview],
+html[data-reduce-motion="true"] .card-hover:hover [data-card-preview],
+html[data-reduce-motion="true"] .card-hover:focus-within [data-card-preview] {
+  transform: none !important;
+  transition: none !important;
+}
+html[data-reduce-motion="true"] { scroll-behavior: auto; }
+html[data-reduce-motion="true"] .interactive-bg { display: none; }
+html[data-density="compact"] .card-hover { transition-duration: 180ms; }
+
+

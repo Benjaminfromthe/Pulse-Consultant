@@ -1,68 +1,88 @@
 'use client'
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from 'react'
 
 export type SessionStatus = 'loading' | 'authenticated' | 'anonymous'
 
-export type SessionUser = { name?: string; email?: string } | null
+export type SessionUser = {
+  name?: string
+  email?: string
+  role?: string
+} | null
 
 type AuthSession = {
   status: SessionStatus
   user: SessionUser
+  refresh: () => Promise<void>
+  logout: () => Promise<boolean>
 }
 
 const AuthSessionContext = createContext<AuthSession>({
   status: 'loading',
   user: null,
+  refresh: async () => {},
+  logout: async () => false,
 })
 
 /**
  * Single source of truth for the client-side session state.
- *
- * Fetches `/api/users/me` exactly once per page view (mounted by the public
- * layout) and exposes a tri-state `status` so consumers can fail open while
- * the check is in flight:
- *   - 'loading'        — session unknown, gated actions run (no false prompts)
- *   - 'authenticated'  — signed in, `user` carries name/email
- *   - 'anonymous'      — signed out
+ * - `refresh()` GET `/api/users/me` `credentials:'include'`.
+ * - `logout()` POST `/api/users/logout` `credentials:'include'`, clears client state immediately,
+ *   then callers can `router.refresh()`. Server components re-read `payload-token`.
  */
 export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>('loading')
   const [user, setUser] = useState<SessionUser>(null)
 
-  useEffect(() => {
-    let cancelled = false
-
-    fetch('/api/users/me', { credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: Record<string, unknown> | null) => {
-        if (cancelled) return
-        if (data?.user && typeof data.user === 'object') {
-          setUser(data.user as SessionUser)
-          setStatus('authenticated')
-        } else {
-          setStatus('anonymous')
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('anonymous')
-      })
-
-    return () => {
-      cancelled = true
+  const refresh = useCallback(async () => {
+    try {
+      const r = await fetch('/api/users/me', { credentials: 'include' })
+      const data: Record<string, unknown> | null = r.ok ? await r.json() : null
+      if (data?.user && typeof data.user === 'object') {
+        setUser(data.user as NonNullable<SessionUser>)
+        setStatus('authenticated')
+      } else {
+        setUser(null)
+        setStatus('anonymous')
+      }
+    } catch {
+      setUser(null)
+      setStatus('anonymous')
     }
   }, [])
 
-  return (
-    <AuthSessionContext.Provider value={{ status, user }}>
-      {children}
-    </AuthSessionContext.Provider>
-  )
+  useEffect(() => {
+    void refresh()
+  }, [refresh])
+
+  const logout = useCallback(async () => {
+    // Clear client state immediately for responsive UI; server POST clears Payload `payload-token`.
+    setUser(null)
+    setStatus('anonymous')
+    let ok = false
+    try {
+      const res = await fetch('/api/users/logout', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+      })
+      ok = res.ok
+    } catch {
+      ok = false
+    }
+    return ok
+  }, [])
+
+  const value = useMemo(() => ({ status, user, refresh, logout }), [status, user, refresh, logout])
+
+  return <AuthSessionContext.Provider value={value}>{children}</AuthSessionContext.Provider>
 }
 
 export function useAuthSession(): AuthSession {

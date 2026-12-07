@@ -48,7 +48,7 @@ export default function InteractiveBackground({ enabled = true }: { enabled?: bo
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const pathname = usePathname()
   const ctx = ctxForPath(pathname)
-  const focusPage = /\/(signin|signup)(\/|$)/i.test(pathname || '')
+  const focusPage = /\/(signin|signup|sign-in|sign-up)(\/|$)/i.test(pathname || '')
   const active = enabled && !focusPage
 
   useEffect(() => {

@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { ArrowLeft } from 'lucide-react'
+import AuthShowcase from '@/components/auth/AuthShowcase'
 import '../globals.css'
 
 const jakarta = Plus_Jakarta_Sans({
@@ -39,8 +40,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </Link>
         </header>
 
-        <main className="flex-1 flex items-center justify-center px-4 py-10">
-          {children}
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 lg:py-10 grid lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center">
+          <AuthShowcase />
+          <div className="flex items-center justify-center">
+            {children}
+          </div>
         </main>
 
         <footer className="py-4 text-center text-xs text-[#94A3B8]">

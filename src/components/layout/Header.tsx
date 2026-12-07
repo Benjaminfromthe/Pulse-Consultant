@@ -9,6 +9,8 @@ import { companyProfileUrl } from '@/lib/companyProfileUrl'
 import AuthGateModal from '@/components/auth/AuthGateModal'
 import { useAuthGate } from '@/hooks/useAuthGate'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
+import UserMenu from '@/components/auth/UserMenu'
+import SignOutButton from '@/components/auth/SignOutButton'
 
 const navLinks = [
   { label: 'Home',       href: '/' },
@@ -89,13 +91,7 @@ export default function Header() {
           {/* Desktop CTA + auth */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
             {currentUser ? (
-              <Link
-                href="/account"
-                title={currentUser.name || currentUser.email || 'My Account'}
-                className="w-9 h-9 rounded-full bg-[#10243D] border-2 border-[#C5A15B] flex items-center justify-center hover:bg-[#1a3554] transition-colors"
-              >
-                <span className="text-xs font-bold text-white">{userInitials}</span>
-              </Link>
+              <UserMenu initials={userInitials} />
             ) : (
               <Link
                 href="/sign-in"
@@ -174,14 +170,19 @@ export default function Header() {
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
             {currentUser ? (
-              <Link
-                href="/account"
-                onClick={() => setOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
-              >
-                <User className="w-4 h-4 shrink-0" />
-                My Account
-              </Link>
+              <>
+                <Link
+                  href="/settings"
+                  onClick={() => setOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
+                >
+                  <User className="w-4 h-4 shrink-0" />
+                  Settings
+                </Link>
+                <div onClick={() => setOpen(false)}>
+                  <SignOutButton compact />
+                </div>
+              </>
             ) : (
               <Link
                 href="/sign-in"

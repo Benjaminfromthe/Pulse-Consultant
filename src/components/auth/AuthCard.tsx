@@ -1,6 +1,7 @@
 'use client'
 import { useActionState, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { CheckCircle, Eye, EyeOff, Lock, Mail, ShieldCheck, User as UserIcon } from 'lucide-react'
 import { signIn, signUp, type AuthState } from '@/app/actions/auth'
 
 const initialState: AuthState = { success: false, message: '' }
@@ -14,198 +15,127 @@ const GoogleGIcon = () => (
   </svg>
 )
 
+function PasswordInput({
+  id, name, autoComplete, minLength, placeholder, label, valueToggle,
+}: {
+  id: string; name: string; autoComplete: string; minLength?: number; placeholder: string; label: string; valueToggle: [boolean, (v: boolean) => void]
+}) {
+  const [show, setShow] = valueToggle
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-semibold text-[#10243D] mb-1.5">{label}</label>
+      <div className="relative">
+        <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+        <input
+          id={id} name={name} type={show ? 'text' : 'password'} autoComplete={autoComplete} required minLength={minLength}
+          placeholder={placeholder}
+          className="border border-[#E2E8F0] rounded-lg pl-10 pr-12 py-3 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15"
+        />
+        <button type="button" onClick={() => setShow(!show)} aria-label={show ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-[#64748B] hover:text-[#10243D] hover:bg-[#F5F7FA] transition-colors flex items-center justify-center">
+          {show ? <EyeOff className="w-4 h-4 shrink-0" /> : <Eye className="w-4 h-4 shrink-0" />}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 type AuthMode = 'signin' | 'signup'
 
-export default function AuthCard({
-  defaultMode = 'signin',
-  returnTo = '/',
-}: {
-  defaultMode?: AuthMode
-  returnTo?: string
-}) {
+export default function AuthCard({ defaultMode = 'signin', returnTo = '/' }: { defaultMode?: AuthMode; returnTo?: string }) {
   const router = useRouter()
   const [mode, setMode] = useState<AuthMode>(defaultMode)
+  const [showSignInPassword, setShowSignInPassword] = useState(false)
+  const [showSignUpPassword, setShowSignUpPassword] = useState(false)
+  const [localError, setLocalError] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
 
   const [signInState, signInAction, signInPending] = useActionState(signIn, initialState)
   const [signUpState, signUpAction, signUpPending] = useActionState(signUp, initialState)
 
   const state = mode === 'signin' ? signInState : signUpState
   const isPending = mode === 'signin' ? signInPending : signUpPending
+  const errorMessage = localError || (state.message && !state.success ? state.message : '')
+  const destination = returnTo || '/'
 
   useEffect(() => {
     if (state.success) {
-      router.push(returnTo || '/')
-      router.refresh()
+      setLocalError('')
+      setSuccessMessage(state.message || (mode === 'signin' ? 'Signed in successfully.' : 'Account created.'))
+      const t = window.setTimeout(() => { router.push(destination); router.refresh() }, 350)
+      return () => window.clearTimeout(t)
     }
-  }, [state.success, router, returnTo])
+  }, [state.success, state.message, router, destination, mode])
 
-  const googleHref = returnTo && returnTo !== '/'
-    ? `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`
-    : '/api/auth/google'
+  function checkSignUp(e: React.FormEvent<HTMLFormElement>) {
+    setLocalError(''); setSuccessMessage('')
+    const fd = new FormData(e.currentTarget)
+    const name = String(fd.get('name') || '').trim()
+    const email = String(fd.get('email') || '').trim()
+    const password = String(fd.get('password') || '')
+    if (!name) { e.preventDefault(); setLocalError('Full name is required.'); return }
+    if (!email) { e.preventDefault(); setLocalError('Email is required.'); return }
+    if (password.length < 8) { e.preventDefault(); setLocalError('Password must be at least 8 characters.'); return }
+    if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) { e.preventDefault(); setLocalError('Use at least one letter and one number.'); return }
+  }
 
-  const inputClass =
-    'border border-[#E2E8F0] rounded px-4 py-3 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15'
+  const googleHref = returnTo && returnTo !== '/' ? `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}` : '/api/auth/google'
+  const inputClass = 'border border-[#E2E8F0] rounded-lg px-4 py-3 pl-10 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15'
   const labelClass = 'block text-sm font-semibold text-[#10243D] mb-1.5'
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-8 w-full max-w-md">
-      {/* Tabs */}
-      <div className="flex border-b border-[#E2E8F0] mb-6" role="tablist" aria-label="Authentication mode">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'signin'}
-          onClick={() => setMode('signin')}
-          className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${
-            mode === 'signin'
-              ? 'text-[#10243D] font-bold border-[#C5A15B]'
-              : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'
-          }`}
-        >
-          Sign In
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'signup'}
-          onClick={() => setMode('signup')}
-          className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${
-            mode === 'signup'
-              ? 'text-[#10243D] font-bold border-[#C5A15B]'
-              : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'
-          }`}
-        >
-          Create Account
-        </button>
+    <div className="w-full max-w-md">
+      <div className="bg-white rounded-2xl shadow-[0_24px_70px_-30px_rgba(16,36,61,0.45)] border border-[#E2E8F0] p-7 md:p-8">
+        <div className="flex border-b border-[#E2E8F0] mb-6" role="tablist" aria-label="Authentication mode">
+          <button type="button" role="tab" aria-selected={mode === 'signin'} onClick={() => { setMode('signin'); setLocalError(''); setSuccessMessage('') }}
+            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signin' ? 'text-[#10243D] font-bold border-[#C5A15B]' : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'}`}>Sign In</button>
+          <button type="button" role="tab" aria-selected={mode === 'signup'} onClick={() => { setMode('signup'); setLocalError(''); setSuccessMessage('') }}
+            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signup' ? 'text-[#10243D] font-bold border-[#C5A15B]' : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'}`}>Create Account</button>
+        </div>
+
+        <h1 className="text-2xl font-bold text-[#10243D] mb-1 tracking-tight">{mode === 'signin' ? 'Welcome back' : 'Join Pulse Consultant'}</h1>
+        <p className="text-sm text-[#64748B] mb-6">{mode === 'signin' ? 'Sign in to continue to your account.' : 'Create a free account. New accounts use safe viewer access.'}</p>
+
+        <a href={googleHref} className="w-full flex items-center justify-center gap-3 border border-[#E2E8F0] bg-white rounded-lg px-6 py-3 text-sm font-semibold text-[#10243D] hover:bg-[#F5F7FA] transition-colors mb-4">
+          <GoogleGIcon /> Continue with Google
+        </a>
+        <div className="flex items-center gap-3 mb-4"><div className="flex-1 h-px bg-[#E2E8F0]" /><span className="text-xs text-[#94A3B8] font-medium">or</span><div className="flex-1 h-px bg-[#E2E8F0]" /></div>
+
+        {mode === 'signin' ? (
+          <form action={signInAction} className="flex flex-col gap-4" key="signin" onSubmit={() => { setLocalError(''); setSuccessMessage('') }}>
+            <div className="relative">
+              <label htmlFor="signin-email" className={labelClass}>Email</label>
+              <div className="relative"><Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                <input id="signin-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={inputClass} /></div>
+            </div>
+            <PasswordInput id="signin-password" name="password" autoComplete="current-password" placeholder="Enter your password" label="Password" valueToggle={[showSignInPassword, setShowSignInPassword]} />
+            {errorMessage && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2" role="alert">{errorMessage}</p>}
+            {successMessage && <p className="text-sm text-[#087F75] bg-[#087F75]/10 border border-[#087F75]/20 rounded px-3 py-2 flex items-center gap-2" role="status"><CheckCircle className="w-4 h-4 shrink-0" />{successMessage}</p>}
+            <button type="submit" disabled={isPending} className="bg-[#087F75] text-white font-semibold rounded-lg px-6 py-3 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px]">{isPending ? 'Signing in�' : 'Sign In'}</button>
+          </form>
+        ) : (
+          <form action={signUpAction} className="flex flex-col gap-4" key="signup" onSubmit={checkSignUp}>
+            <div>
+              <label htmlFor="signup-name" className={labelClass}>Full Name</label>
+              <div className="relative"><UserIcon className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                <input id="signup-name" name="name" type="text" autoComplete="name" required minLength={2} placeholder="Jane Smith" className={inputClass} /></div>
+            </div>
+            <div>
+              <label htmlFor="signup-email" className={labelClass}>Email</label>
+              <div className="relative"><Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                <input id="signup-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={inputClass} /></div>
+            </div>
+            <PasswordInput id="signup-password" name="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters + a number" label="Password" valueToggle={[showSignUpPassword, setShowSignUpPassword]} />
+            {errorMessage && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2" role="alert">{errorMessage}</p>}
+            {successMessage && <p className="text-sm text-[#087F75] bg-[#087F75]/10 border border-[#087F75]/20 rounded px-3 py-2 flex items-center gap-2" role="status"><CheckCircle className="w-4 h-4 shrink-0" />{successMessage}</p>}
+            <button type="submit" disabled={isPending} className="bg-[#087F75] text-white font-semibold rounded-lg px-6 py-3 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px]">{isPending ? 'Creating account�' : 'Create Account'}</button>
+          </form>
+        )}
+
+        <div className="flex items-center justify-center gap-2 text-xs text-[#64748B] mt-5"><ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#087F75]" aria-hidden="true" />Secure session; safe viewer access for new accounts.</div>
+        <p className="text-sm text-[#64748B] text-center mt-5">{mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
+          <button type="button" onClick={() => setMode(mode === 'signin' ? 'signup' : 'signin')} className="text-[#087F75] font-semibold hover:underline">{mode === 'signin' ? 'Create one' : 'Sign in instead'}</button></p>
       </div>
-
-      <h1 className="text-2xl font-bold text-[#10243D] mb-1">
-        {mode === 'signin' ? 'Welcome back' : 'Join Pulse Consultant'}
-      </h1>
-      <p className="text-sm text-[#64748B] mb-6">
-        {mode === 'signin'
-          ? 'Sign in to continue to your account.'
-          : 'Create a free account to get started. New accounts use the safe default role (viewer).'}
-      </p>
-
-      {/* Google OAuth — same in both modes */}
-      <a
-        href={googleHref}
-        className="w-full flex items-center justify-center gap-3 border border-[#E2E8F0] bg-white rounded px-6 py-3 text-sm font-semibold text-[#10243D] hover:bg-[#F5F7FA] transition-colors mb-4"
-      >
-        <GoogleGIcon />
-        Continue with Google
-      </a>
-
-      <div className="flex items-center gap-3 mb-4">
-        <div className="flex-1 h-px bg-[#E2E8F0]" />
-        <span className="text-xs text-[#94A3B8] font-medium">or</span>
-        <div className="flex-1 h-px bg-[#E2E8F0]" />
-      </div>
-
-      {mode === 'signin' ? (
-        <form action={signInAction} className="flex flex-col gap-4" key="signin">
-          <div>
-            <label htmlFor="signin-email" className={labelClass}>Email</label>
-            <input
-              id="signin-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@example.com"
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="signin-password" className={labelClass}>Password</label>
-            <input
-              id="signin-password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              placeholder="••••••••"
-              className={inputClass}
-            />
-          </div>
-          {state.message && !state.success && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2" role="alert">
-              {state.message}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={isPending}
-            className="bg-[#087F75] text-white font-semibold rounded px-6 py-3 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {isPending ? 'Signing in…' : 'Sign In'}
-          </button>
-        </form>
-      ) : (
-        <form action={signUpAction} className="flex flex-col gap-4" key="signup">
-          <div>
-            <label htmlFor="signup-name" className={labelClass}>Full Name</label>
-            <input
-              id="signup-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              required
-              placeholder="Jane Smith"
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="signup-email" className={labelClass}>Email</label>
-            <input
-              id="signup-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@example.com"
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="signup-password" className={labelClass}>Password</label>
-            <input
-              id="signup-password"
-              name="password"
-              type="password"
-              autoComplete="new-password"
-              required
-              minLength={8}
-              placeholder="At least 8 characters"
-              className={inputClass}
-            />
-          </div>
-          {state.message && !state.success && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2" role="alert">
-              {state.message}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={isPending}
-            className="bg-[#087F75] text-white font-semibold rounded px-6 py-3 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {isPending ? 'Creating account…' : 'Create Account'}
-          </button>
-        </form>
-      )}
-
-      <p className="text-sm text-[#64748B] text-center mt-6">
-        {mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
-        <button
-          type="button"
-          onClick={() => setMode(mode === 'signin' ? 'signup' : 'signin')}
-          className="text-[#087F75] font-semibold hover:underline"
-        >
-          {mode === 'signin' ? 'Create one' : 'Sign in instead'}
-        </button>
-      </p>
     </div>
   )
 }
