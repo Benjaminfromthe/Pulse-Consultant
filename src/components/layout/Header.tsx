@@ -29,18 +29,21 @@ export default function Header() {
   const { status, user: currentUser, clearUser } = useAuthSession()
   const router = useRouter()
   const pathname = usePathname()
-  // Fail open while the session check is in flight — an authenticated user
-  // clicking the CTA right after load must not see the auth modal.
-  const { gateState, requireAuth, closeGate } = useAuthGate(status !== 'anonymous')
+  // Status-driven gate: authenticated runs the action immediately, anonymous
+  // opens the modal, and 'loading' holds the click until the me-check
+  // resolves — no anonymous slip-through, no modal for signed-in users.
+  const { gateState, requireAuth, closeGate } = useAuthGate(status)
 
   const scheduleConsultation = (e: MouseEvent) => {
+    // Always preventDefault: while authenticated the action navigates via
+    // router.push, while loading the click is held for the me-check.
+    e.preventDefault()
     requireAuth(() => {
-      /* Signed-in (or still loading): let the Link navigate to /contact */
+      router.push('/contact')
     }, {
       reason: 'To schedule a consultation, please sign in or create a free account.',
       returnTo: '/contact',
     })
-    if (status === 'anonymous') e.preventDefault()
   }
 
   const isActive = (href: string) =>

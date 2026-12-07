@@ -16,11 +16,14 @@ import {
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const { status } = useAuthSession();
-  // Fail open while the session check is in flight — an authenticated user
-  // clicking the CTA right after load must not see the auth modal.
-  const { gateState, requireAuth, closeGate } = useAuthGate(status !== 'anonymous');
+  // Status-driven gate: authenticated runs the action immediately, anonymous
+  // opens the modal, and 'loading' holds the click until the me-check resolves.
+  const { gateState, requireAuth, closeGate } = useAuthGate(status);
 
   const bookConsultation = (e: React.MouseEvent) => {
+    // Always preventDefault: authenticated scrolls via the held action,
+    // while loading the click waits for the /api/users/me check.
+    e.preventDefault();
     requireAuth(() => {
       const form = document.getElementById('consultation-form');
       if (form) {
@@ -32,7 +35,6 @@ export default function HomePage() {
       reason: 'To book a consultation, please sign in or create a free account.',
       returnTo: '/contact',
     });
-    if (status === 'anonymous') e.preventDefault();
   };
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

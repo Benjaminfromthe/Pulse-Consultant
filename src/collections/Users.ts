@@ -15,7 +15,15 @@ export const Users: CollectionConfig = {
     // Allow unauthenticated public self-registration.
     // The beforeChange hook enforces role = 'viewer' for all unauthenticated creates.
     create: () => true,
-    update: ({ req }) => Boolean(req.user),
+    // Self-or-super-admin only: an authenticated user may update their own
+    // document (settings display-name save), but never another user's —
+    // otherwise any viewer could reset a super-admin's password/email.
+    update: ({ req, id }) =>
+      Boolean(
+        req.user &&
+          (String(req.user.id) === String(id) ||
+            (req.user as { role?: string }).role === 'super-admin'),
+      ),
   },
   hooks: {
     beforeChange: [

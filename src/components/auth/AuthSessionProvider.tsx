@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -46,11 +47,17 @@ const AuthSessionContext = createContext<AuthSession>({
 export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>('loading')
   const [user, setUser] = useState<SessionUser>(null)
+  // Monotonic epoch for me-checks: only the newest check may apply its
+  // result. clearUser() bumps the epoch so a refresh that was in flight
+  // during logout can never resurrect the cleared session.
+  const epochRef = useRef(0)
 
   const refresh = useCallback(async () => {
+    const epoch = ++epochRef.current
     try {
       const r = await fetch('/api/users/me', { credentials: 'include', cache: 'no-store' })
       const data: Record<string, unknown> | null = r.ok ? await r.json() : null
+      if (epoch !== epochRef.current) return
       if (data?.user && typeof data.user === 'object') {
         setUser(data.user as NonNullable<SessionUser>)
         setStatus('authenticated')
@@ -59,6 +66,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
         setStatus('anonymous')
       }
     } catch {
+      if (epoch !== epochRef.current) return
       setUser(null)
       setStatus('anonymous')
     }
@@ -71,12 +79,15 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   }, [refresh, pathname])
 
   const clearUser = useCallback(() => {
+    // Invalidate any in-flight me-check before dropping the state.
+    epochRef.current += 1
     setUser(null)
     setStatus('anonymous')
   }, [])
 
   const logout = useCallback(async () => {
     // Clear client state immediately for responsive UI; server POST clears Payload `payload-token`.
+    epochRef.current += 1
     setUser(null)
     setStatus('anonymous')
     let ok = false

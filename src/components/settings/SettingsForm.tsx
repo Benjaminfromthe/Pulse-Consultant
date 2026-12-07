@@ -26,7 +26,7 @@ export default function SettingsForm({
   user: Record<string, unknown>
 }) {
   const router = useRouter()
-  const { clearUser } = useAuthSession()
+  const { refresh: refreshSession, clearUser } = useAuthSession()
 
   const name = typeof user.name === 'string' ? user.name : ''
   const email = typeof user.email === 'string' ? user.email : ''
@@ -96,6 +96,9 @@ export default function SettingsForm({
         return
       }
       setMessage('Display name saved.')
+      // Refresh the session context first so the header pill (client state)
+      // picks up the new name, then the router so this page re-renders.
+      void refreshSession()
       router.refresh()
     } catch {
       setError('Network error. Please try again.')
