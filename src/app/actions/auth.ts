@@ -102,7 +102,7 @@ export async function signIn(prevState: AuthState, formData: FormData): Promise<
   const cookieStore = await cookies()
   cookieStore.set('payload-token', token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: true,
     sameSite: 'lax',
     path: '/',
   })

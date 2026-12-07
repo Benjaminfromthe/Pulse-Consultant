@@ -24,8 +24,9 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     )
   }
 
-  const serverURL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
-  const redirectUri = `${serverURL}/api/auth/google/callback`
+  // Build the redirect URI from the incoming request so it always matches the
+  // exact origin the browser hit — consistent with the callback's own derivation.
+  const redirectUri = new URL('/api/auth/google/callback', req.url).toString()
 
   // Optional destination to return the user to after successful auth
   const returnTo = req.nextUrl.searchParams.get('returnTo')
@@ -57,7 +58,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     Buffer.from(statePayload, 'utf8').toString('base64url'),
     {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: true,
       sameSite: 'lax',
       path: '/',
       maxAge: 600,

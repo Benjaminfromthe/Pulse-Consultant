@@ -15,10 +15,20 @@ export default async function SignInPage({
 }) {
   const params = await searchParams
   const rawReturnTo = params.returnTo || params.next
-  const returnTo = sanitizeReturnTo(typeof rawReturnTo === 'string' ? rawReturnTo : Array.isArray(rawReturnTo) ? rawReturnTo[0] : undefined) || '/'
+  const returnTo =
+    sanitizeReturnTo(
+      typeof rawReturnTo === 'string'
+        ? rawReturnTo
+        : Array.isArray(rawReturnTo)
+          ? rawReturnTo[0]
+          : undefined,
+    ) || '/'
 
   const user = await getCurrentUser()
   if (user) redirect(returnTo)
 
-  return <AuthCard defaultMode="signin" returnTo={returnTo} />
+  const rawError = params.error
+  const oauthError = typeof rawError === 'string' ? rawError : null
+
+  return <AuthCard defaultMode="signin" returnTo={returnTo} oauthError={oauthError} />
 }

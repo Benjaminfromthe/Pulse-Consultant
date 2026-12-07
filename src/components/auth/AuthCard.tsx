@@ -40,9 +40,29 @@ function PasswordInput({
   )
 }
 
+const oauthErrorMessages: Record<string, string> = {
+  invalid_state: 'The sign-in request expired or was invalid. Please try again.',
+  token_exchange_failed: 'Could not complete Google sign-in. Please try again.',
+  no_id_token: 'Google did not return a valid identity token.',
+  missing_email: 'Your Google account did not share an email address.',
+  user_lookup_failed: 'Could not find or create your account. Please try again.',
+  token_mint_failed: 'Session creation failed. Please try again.',
+  oauth_not_configured: 'Google sign-in is not configured on this server.',
+  db_unavailable: 'Database is temporarily unavailable. Please try again.',
+  network_error: 'Network error during sign-in. Please try again.',
+}
+
 type AuthMode = 'signin' | 'signup'
 
-export default function AuthCard({ defaultMode = 'signin', returnTo = '/' }: { defaultMode?: AuthMode; returnTo?: string }) {
+export default function AuthCard({
+  defaultMode = 'signin',
+  returnTo = '/',
+  oauthError = null,
+}: {
+  defaultMode?: AuthMode
+  returnTo?: string
+  oauthError?: string | null
+}) {
   const router = useRouter()
   const [mode, setMode] = useState<AuthMode>(defaultMode)
   const [showSignInPassword, setShowSignInPassword] = useState(false)
@@ -96,6 +116,11 @@ export default function AuthCard({ defaultMode = 'signin', returnTo = '/' }: { d
         <h1 className="text-2xl font-bold text-[#10243D] mb-1 tracking-tight">{mode === 'signin' ? 'Welcome back' : 'Join Pulse Consultant'}</h1>
         <p className="text-sm text-[#64748B] mb-4">{mode === 'signin' ? 'Sign in to continue to your account.' : 'Create a free account. New accounts use safe viewer access.'}</p>
 
+        {oauthError && (
+          <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2 mb-4" role="alert">
+            {oauthErrorMessages[oauthError] ?? 'Google sign-in failed. Please try again.'}
+          </p>
+        )}
         <a href={googleHref} className="w-full flex items-center justify-center gap-3 border border-[#E2E8F0] bg-white rounded-lg px-6 py-3 text-sm font-semibold text-[#10243D] hover:bg-[#F5F7FA] transition-colors mb-4">
           <GoogleGIcon /> Continue with Google
         </a>

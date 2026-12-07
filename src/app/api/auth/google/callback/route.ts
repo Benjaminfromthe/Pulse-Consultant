@@ -13,10 +13,10 @@
  *   GOOGLE_CLIENT_ID       — Google Cloud Console → Credentials
  *   GOOGLE_CLIENT_SECRET   — Google Cloud Console → Credentials
  *   PAYLOAD_SECRET         — same value as in Payload config
- *   NEXT_PUBLIC_SERVER_URL — production URL (e.g. https://pulse-consultant.vercel.app)
  */
 import { type NextRequest, NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
+import { sanitizeReturnTo } from '@/lib/returnTo'
 import { SignJWT } from 'jose'
 
 /** JWT_AUTH_VERSION must match Payload's internal value (1 as of Payload 3.x). */
@@ -66,8 +66,16 @@ function decodeJwtPayload(token: string): Record<string, unknown> | null {
 }
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
-  const serverURL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
-  const redirectUri = `${serverURL}/api/auth/google/callback`
+  // Build the redirect URI from the incoming request so it always matches the
+  // registered URI regardless of which domain handled the request (production,
+  // preview, localhost).  Using req.url as the base means protocol + host are
+  // always consistent with what the browser actually hit.
+  const redirectUri = new URL('/api/auth/google/callback', req.url).toString()
+
+  // Helper: redirect to sign-in with an error code using a relative URL so the
+  // domain always matches the incoming request.
+  const signInError = (code: string) =>
+    NextResponse.redirect(new URL(`/sign-in?error=${encodeURIComponent(code)}`, req.url))
 
   // ── 1. Verify CSRF state ──────────────────────────────────────────────────
   const urlState = req.nextUrl.searchParams.get('state')
@@ -76,7 +84,9 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const error = req.nextUrl.searchParams.get('error')
 
   if (error) {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=${encodeURIComponent(error)}`)
+    return NextResponse.redirect(
+      new URL(`/sign-in?error=${encodeURIComponent(error)}`, req.url),
+    )
   }
 
   // Parse the state payload sent to Google: { nonce, returnTo? }
@@ -111,14 +121,14 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   }
 
   if (!urlNonce || !cookieNonce || urlNonce !== cookieNonce || !code) {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=invalid_state`)
+    return signInError('invalid_state')
   }
 
   const clientId = process.env.GOOGLE_CLIENT_ID
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET
 
   if (!clientId || !clientSecret) {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=oauth_not_configured`)
+    return signInError('oauth_not_configured')
   }
 
   // ── 2. Exchange code for tokens ───────────────────────────────────────────
@@ -136,21 +146,21 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       }),
     })
     if (!tokenRes.ok) {
-      return NextResponse.redirect(`${serverURL}/sign-in?error=token_exchange_failed`)
+      return signInError('token_exchange_failed')
     }
     const tokenJson = (await tokenRes.json()) as Record<string, unknown>
     if (typeof tokenJson.id_token !== 'string') {
-      return NextResponse.redirect(`${serverURL}/sign-in?error=no_id_token`)
+      return signInError('no_id_token')
     }
     idToken = tokenJson.id_token
   } catch {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=network_error`)
+    return signInError('network_error')
   }
 
   // ── 3. Decode ID token (trusted — received directly from Google) ──────────
   const claims = decodeJwtPayload(idToken)
   if (!claims) {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=invalid_id_token`)
+    return signInError('invalid_id_token')
   }
 
   const googleSub = typeof claims.sub === 'string' ? claims.sub : ''
@@ -158,7 +168,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const name = typeof claims.name === 'string' ? claims.name : email.split('@')[0] || 'User'
 
   if (!email || !googleSub) {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=missing_email`)
+    return signInError('missing_email')
   }
 
   // ── 4. Find or create Payload user ────────────────────────────────────────
@@ -166,7 +176,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   try {
     payload = await getPayloadClient()
   } catch {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=db_unavailable`)
+    return signInError('db_unavailable')
   }
 
   let userId: string | number
@@ -217,7 +227,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       userRole = 'viewer'
     }
   } catch {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=user_lookup_failed`)
+    return signInError('user_lookup_failed')
   }
 
   // ── 5. Mint Payload JWT ───────────────────────────────────────────────────
@@ -233,27 +243,31 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     token = minted.token
     exp = minted.exp
   } catch {
-    return NextResponse.redirect(`${serverURL}/sign-in?error=token_mint_failed`)
+    return signInError('token_mint_failed')
   }
 
   // ── 6. Set cookie and redirect ────────────────────────────────────────────
-  const response = NextResponse.redirect(
-    returnTo ? `${serverURL}${returnTo}` : `${serverURL}/account`,
-  )
+  // Use a relative URL so the redirect always stays on the same domain/protocol
+  // as the incoming request — prevents hardcoded production URLs from being used
+  // when the callback fires on a preview deployment or localhost.
+  const destination = sanitizeReturnTo(returnTo ?? undefined) || '/account'
+  const response = NextResponse.redirect(new URL(destination, req.url))
 
   // Clear the state cookie
   response.cookies.set('google_oauth_state', '', {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: true,
     sameSite: 'lax',
     path: '/',
     maxAge: 0,
   })
 
-  // Set Payload auth cookie — matches the name and flags Payload expects
+  // Set Payload auth cookie — matches the name and flags Payload expects.
+  // secure:true is always set; Vercel is always HTTPS and local dev browsers
+  // accept Secure cookies on localhost in modern versions.
   response.cookies.set('payload-token', token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: true,
     sameSite: 'lax',
     path: '/',
     expires: new Date(exp * 1000),
