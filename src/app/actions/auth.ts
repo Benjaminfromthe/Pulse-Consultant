@@ -1,8 +1,8 @@
 'use server'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-
-const BASE_URL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
+import { jwtVerify } from 'jose'
+import { getPayloadClient } from '@/lib/payload'
 
 export type AuthState = {
   success: boolean
@@ -11,8 +11,8 @@ export type AuthState = {
 }
 
 /**
- * signUp: creates a user via POST /api/users (role forced to viewer by beforeOperation hook),
- * then immediately logs them in via POST /api/users/login.
+ * signUp: creates a user via the Payload Local API (role forced to 'viewer' by beforeChange hook),
+ * then immediately logs them in.
  */
 export async function signUp(prevState: AuthState, formData: FormData): Promise<AuthState> {
   const name = (formData.get('name') as string | null)?.trim() || ''
@@ -24,39 +24,56 @@ export async function signUp(prevState: AuthState, formData: FormData): Promise<
   if (!password || password.length < 8)
     return { success: false, message: 'Password must be at least 8 characters.' }
 
-  // Create the user — role is forced to 'viewer' by the beforeOperation hook
-  let createRes: Response
+  let payload: Awaited<ReturnType<typeof getPayloadClient>>
   try {
-    createRes = await fetch(`${BASE_URL}/api/users`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password }),
-    })
+    payload = await getPayloadClient()
   } catch {
-    return { success: false, message: 'Network error. Please try again.' }
+    return { success: false, message: 'Service unavailable. Please try again.' }
   }
 
-  if (!createRes.ok) {
-    let msg = 'Sign up failed.'
-    try {
-      const json = (await createRes.json()) as Record<string, unknown>
-      if (typeof json?.errors === 'object' && json.errors !== null) {
-        const errs = json.errors as Record<string, unknown>[]
-        msg = errs.map((e) => String(e?.message || '')).filter(Boolean).join(' ') || msg
-      } else if (typeof json?.message === 'string') {
-        msg = json.message
+  // Check for duplicate email first so we can give a clear error message
+  try {
+    const existing = await payload.find({
+      collection: 'users',
+      where: { email: { equals: email } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    if (existing.docs.length > 0) {
+      return {
+        success: false,
+        message: 'An account with this email already exists. Please sign in.',
       }
-    } catch { /* ignore */ }
+    }
+  } catch {
+    return { success: false, message: 'Sign up failed. Please try again.' }
+  }
+
+  // Create the user — overrideAccess: false so the beforeChange hook runs and forces role='viewer'
+  try {
+    await payload.create({
+      collection: 'users',
+      data: { name, email, password, role: 'viewer' },
+      overrideAccess: false,
+    })
+  } catch (err: unknown) {
+    const msg =
+      err instanceof Error
+        ? err.message.toLowerCase().includes('duplicate') ||
+          err.message.toLowerCase().includes('already exists')
+          ? 'An account with this email already exists. Please sign in.'
+          : err.message
+        : 'Sign up failed. Please try again.'
     return { success: false, message: msg }
   }
 
-  // Now sign them in to get the token
+  // Log the new user in immediately
   return signIn(prevState, formData)
 }
 
 /**
- * signIn: POST /api/users/login with { email, password }.
- * Sets the returned token as an HTTP-only cookie.
+ * signIn: authenticates via the Payload Local API login operation and sets the
+ * payload-token HTTP-only cookie.
  */
 export async function signIn(prevState: AuthState, formData: FormData): Promise<AuthState> {
   const email = (formData.get('email') as string | null)?.trim() || ''
@@ -65,39 +82,45 @@ export async function signIn(prevState: AuthState, formData: FormData): Promise<
   if (!email) return { success: false, message: 'Email is required.' }
   if (!password) return { success: false, message: 'Password is required.' }
 
-  let res: Response
+  let payload: Awaited<ReturnType<typeof getPayloadClient>>
   try {
-    res = await fetch(`${BASE_URL}/api/users/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+    payload = await getPayloadClient()
+  } catch {
+    return { success: false, message: 'Service unavailable. Please try again.' }
+  }
+
+  // Verify the user exists before attempting login (gives a cleaner error than Payload's throw)
+  try {
+    const existing = await payload.find({
+      collection: 'users',
+      where: { email: { equals: email } },
+      limit: 1,
+      overrideAccess: true,
     })
+    if (existing.docs.length === 0) {
+      return { success: false, message: 'Invalid email or password.' }
+    }
   } catch {
-    return { success: false, message: 'Network error. Please try again.' }
+    return { success: false, message: 'Sign in failed. Please try again.' }
   }
 
-  if (!res.ok) {
-    let msg = 'Invalid email or password.'
-    try {
-      const json = (await res.json()) as Record<string, unknown>
-      if (typeof json?.message === 'string') msg = json.message
-      else if (typeof json?.errors === 'object' && json.errors !== null) {
-        const errs = json.errors as Record<string, unknown>[]
-        msg = errs.map((e) => String(e?.message || '')).filter(Boolean).join(' ') || msg
-      }
-    } catch { /* ignore */ }
-    return { success: false, message: msg }
-  }
-
+  // Authenticate using the Payload Local API login — throws on wrong password
   let token: string | undefined
+  let exp: number | undefined
   try {
-    const json = (await res.json()) as Record<string, unknown>
-    token = typeof json?.token === 'string' ? json.token : undefined
+    const result = await payload.login({
+      collection: 'users',
+      data: { email, password },
+    })
+    token = result.token
+    exp = result.exp
   } catch {
-    return { success: false, message: 'Unexpected response from server.' }
+    return { success: false, message: 'Invalid email or password.' }
   }
 
-  if (!token) return { success: false, message: 'Sign in failed — no token returned.' }
+  if (!token) {
+    return { success: false, message: 'Sign in failed — no token returned.' }
+  }
 
   const cookieStore = await cookies()
   cookieStore.set('payload-token', token, {
@@ -105,36 +128,25 @@ export async function signIn(prevState: AuthState, formData: FormData): Promise<
     secure: true,
     sameSite: 'lax',
     path: '/',
+    ...(exp ? { expires: new Date(exp * 1000) } : {}),
   })
 
   return { success: true, message: 'Signed in successfully.' }
 }
 
 /**
- * signOut: POST /api/users/logout, then clears the payload-token cookie.
+ * signOut: clears the payload-token cookie and redirects to home.
+ * Deleting the cookie is sufficient to end the session — no self-referential HTTP call needed.
  */
 export async function signOut(): Promise<void> {
   const cookieStore = await cookies()
-  const token = cookieStore.get('payload-token')?.value
-
-  if (token) {
-    try {
-      await fetch(`${BASE_URL}/api/users/logout`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${token}`,
-        },
-      })
-    } catch { /* ignore logout network errors */ }
-  }
-
   cookieStore.delete('payload-token')
   redirect('/')
 }
 
 /**
- * getCurrentUser: reads payload-token cookie, calls GET /api/users/me, returns user or null.
+ * getCurrentUser: verifies the payload-token JWT locally and returns the claims.
+ * Avoids any HTTP call, which would fail in Vercel serverless self-referential requests.
  */
 export async function getCurrentUser(): Promise<Record<string, unknown> | null> {
   const cookieStore = await cookies()
@@ -142,13 +154,10 @@ export async function getCurrentUser(): Promise<Record<string, unknown> | null> 
   if (!token) return null
 
   try {
-    const res = await fetch(`${BASE_URL}/api/users/me`, {
-      headers: { Authorization: `JWT ${token}` },
-      cache: 'no-store',
-    })
-    if (!res.ok) return null
-    const json = (await res.json()) as Record<string, unknown>
-    return (json?.user as Record<string, unknown>) || null
+    const secret = process.env.PAYLOAD_SECRET || 'fallback-secret-change-me'
+    const secretKey = new TextEncoder().encode(secret)
+    const { payload: claims } = await jwtVerify(token, secretKey)
+    return claims as Record<string, unknown>
   } catch {
     return null
   }
