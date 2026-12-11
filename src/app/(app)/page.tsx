@@ -7,6 +7,8 @@ import { companyProfileUrl } from '@/lib/companyProfileUrl';
 import { useAuthGate } from '@/hooks/useAuthGate';
 import { useAuthSession } from '@/components/auth/AuthSessionProvider';
 import AuthGateModal from '@/components/auth/AuthGateModal';
+import BankingAdvisoryBlueprint from '@/components/sections/BankingAdvisoryBlueprint';
+import ShowcaseVideo from '@/components/ui/ShowcaseVideo';
 import {
   Calendar, ArrowRight, FileText, CheckCircle,
   Award, Lock, ShieldCheck, FileDown, TrendingUp, Handshake,
@@ -57,14 +59,11 @@ export default function HomePage() {
           </div>
 
           <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] leading-tight font-semibold tracking-tight">
-            Banking Strategy. Corporate Finance.{' '}
-            <span className="italic text-primary">Sustainable Capital.</span>
+            Strategy. Capital. Growth.
           </h1>
 
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            Independent advisory across banking strategy, corporate finance transactions,
-            capital mobilization, and strategic partnerships — delivered by practitioners
-            with deep institutional experience.
+            Connecting Strategy, Capital and Growth.
           </p>
 
           {/* CTAs */}
@@ -569,6 +568,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <BankingAdvisoryBlueprint />
+
+      <section className="w-full px-margin-mobile py-space-xl bg-surface-container-lowest"><ShowcaseVideo /></section>
 
       {/* ── SECTION 8: CONSULTATION FORM ── */}
       <section

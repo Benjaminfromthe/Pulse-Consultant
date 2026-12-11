@@ -21,7 +21,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const siteTitle =
-  'Pulse Consultant Ltd | Banking Strategy. Corporate Finance. Sustainable Capital.';
+  'Pulse Consultant Ltd | Strategy. Capital. Growth.';
 const siteDescription =
   'Independent Banking & Corporate Finance Strategy Advisor. Advisory across bank strategy transformation, corporate finance transactions, capital mobilization, and business development for institutional clients.';
 
