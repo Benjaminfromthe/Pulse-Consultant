@@ -6,7 +6,7 @@ import { Expand, Maximize, Pause, Play, Video, Volume2, VolumeX } from 'lucide-r
 export default function ShowcaseVideo({ src, poster }: { src?: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement | null>(null)
   const shellRef = useRef<HTMLDivElement | null>(null)
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState(true)
   const [muted, setMuted] = useState(true)
   const [expanded, setExpanded] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -25,12 +25,11 @@ export default function ShowcaseVideo({ src, poster }: { src?: string; poster?: 
 
   return (
     <div className="w-full max-w-5xl mx-auto">
-      <div className="flex items-center justify-between gap-3 mb-3"><span className="text-xs font-semibold uppercase tracking-widest text-[#087F75]">10-second platform showcase</span><span className="text-xs text-[#59636E]">Google Flow ready</span></div>
       <div ref={shellRef} className="card-hover group relative aspect-video overflow-hidden rounded-2xl border border-[#D9D7D0] bg-[#102337] shadow-xl" onMouseEnter={() => { /* hover spotlight via CSS; no autoplay */ }}>
         {hasSource ? (
-          <video ref={ref} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] group-focus-within:scale-[1.035]" src={videoSrc} poster={poster} muted={muted} playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false) }} aria-label="10-second platform showcase video" />
+          <video ref={ref} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] group-focus-within:scale-[1.035]" src={videoSrc} poster={poster} autoPlay muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false) }} aria-label="10-second platform showcase video" />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#102337] px-6 text-center text-white"><Video className="w-9 h-9 text-[#C9AD76] shrink-0" aria-hidden="true" /><p className="text-lg font-semibold">10-second platform showcase</p><p className="max-w-md text-sm text-white/65">Add a Google Flow export or Cloudinary `video/mp4` URL to <code className="text-[#C9AD76]">NEXT_PUBLIC_SHOWCASE_VIDEO_URL</code> or Payload Media `showcase-video`. The player controls remain ready; no placeholder video is claimed.</p></div>
+          <div className="absolute inset-0 flex items-center justify-center bg-[#102337]" aria-hidden="true"><div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(201,173,118,0.22),transparent_35%),linear-gradient(135deg,rgba(245,243,238,0.08),rgba(16,35,55,0.95))]" /><Video className="relative w-10 h-10 text-[#C9AD76] opacity-45 shrink-0" /></div>
         )}
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" style={{ background: 'radial-gradient(circle at var(--px,50%) var(--py,50%), rgba(197,161,91,0.22), transparent 38%), linear-gradient(to top, rgba(16,36,61,.35), transparent 45%)' }} aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-[#102337]/90 to-transparent p-4">
