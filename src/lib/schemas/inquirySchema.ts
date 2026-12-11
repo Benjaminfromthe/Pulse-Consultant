@@ -1,23 +1,18 @@
 import { z } from 'zod'
 
 export const CONSULTING_SERVICES = [
-  { value: 'financial-advisory', label: 'Financial Advisory' },
-  { value: 'strategic-consulting', label: 'Strategic Consulting' },
-  { value: 'investment-management', label: 'Investment Management' },
-  { value: 'tax-compliance', label: 'Tax & Compliance' },
-  { value: 'risk-assessment', label: 'Risk Assessment' },
-  { value: 'corporate-governance', label: 'Corporate Governance' },
-  { value: 'business-restructuring', label: 'Business Restructuring' },
-  { value: 'capital-markets', label: 'Capital Markets' },
-  { value: 'esg-sustainability', label: 'ESG & Sustainability' },
+  { value: 'banking-strategy', label: 'Banking Strategy & Transformation' },
+  { value: 'corporate-finance', label: 'Corporate Finance & Transaction Advisory' },
+  { value: 'capital-mobilization', label: 'Capital Mobilization & Investment Advisory' },
+  { value: 'business-development', label: 'Business Development & Strategic Partnerships' },
 ] as const
 
 export const SECTORS = [
-  { value: 'financial-services', label: 'Financial Services' },
-  { value: 'real-estate', label: 'Real Estate & Construction' },
-  { value: 'energy', label: 'Energy & Natural Resources' },
-  { value: 'manufacturing', label: 'Manufacturing & Industry' },
-  { value: 'healthcare', label: 'Healthcare & Life Sciences' },
+  { value: 'banking-financial-institutions', label: 'Banking & Financial Institutions' },
+  { value: 'capital-markets', label: 'Capital Markets & Securities' },
+  { value: 'sovereign-public-sector', label: 'Sovereign & Public Sector' },
+  { value: 'infrastructure-project-finance', label: 'Infrastructure & Project Finance' },
+  { value: 'private-equity-asset-management', label: 'Private Equity & Asset Management' },
 ] as const
 
 export const inquirySchema = z.object({

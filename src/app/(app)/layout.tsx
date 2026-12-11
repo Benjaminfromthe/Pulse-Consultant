@@ -21,9 +21,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const siteTitle =
-  'Pulse Consultant Ltd | Strategic Insights. Financial Solutions. Sustainable Growth.';
+  'Pulse Consultant Ltd | Banking Strategy. Corporate Finance. Sustainable Capital.';
 const siteDescription =
-  'Pulse Consultant Ltd is a leading strategic consulting and financial advisory firm delivering evidence-based solutions for sustainable business growth.';
+  'Independent Banking & Corporate Finance Strategy Advisor. Advisory across bank strategy transformation, corporate finance transactions, capital mobilization, and business development for institutional clients.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -33,13 +33,14 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: [
-    'financial advisory',
-    'strategic consulting',
-    'investment management',
-    'tax planning',
-    'corporate governance',
-    'risk assessment',
-    'business consulting Nigeria',
+    'banking strategy advisory',
+    'corporate finance advisor',
+    'transaction advisory',
+    'capital mobilization',
+    'DFI advisory',
+    'independent banking advisor',
+    'investment advisory Africa',
+    'corporate finance Nigeria',
   ],
   authors: [{ name: 'Pulse Consultant Ltd' }],
   openGraph: {

@@ -1,23 +1,58 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import {
-  Landmark, Leaf, Wheat, Heart, Cpu,
+  Landmark, BarChart2, Globe, Building2, Briefcase,
   ArrowRight, Calendar, ShieldCheck, ChevronRight
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Industries We Serve',
+  title: 'Sector Focus',
   description:
-    'Strategic advisory across Banking & Financial Services, Energy & Renewables, Agribusiness, Healthcare & Life Sciences, and Technology & Telecom across Africa.',
+    'Independent banking & corporate finance advisory across Banking & Financial Institutions, Capital Markets & Securities, Sovereign & Public Sector, Infrastructure & Project Finance, and Private Equity & Asset Management.',
   alternates: { canonical: '/industries' },
 }
 
 const industries = [
-  { slug: 'banking-financial-services', Icon: Landmark, title: 'Banking & Financial Services',  description: 'Tier-1 balance sheet recapitalisation, prudential compliance, cross-border bank integrations, and capital markets advisory for commercial banks and development finance institutions.', stat: 'Specialist Focus', tags: ['Commercial Banking', 'DFIs', 'Capital Markets', 'Prudential Compliance'] },
-  { slug: 'energy-renewables',          Icon: Leaf,     title: 'Energy & Renewables',           description: 'Utility-scale solar, hydro IPP financing, transmission infrastructure concession frameworks, and off-grid energy solutions across the African energy transition.', stat: 'Pan-African Coverage', tags: ['Solar IPPs', 'Hydro', 'Off-Grid', 'PPAs'] },
-  { slug: 'agribusiness',               Icon: Wheat,    title: 'Agribusiness Value Chains',     description: 'Commercial processing hubs, export logistics syndication, sustainable crop monetisation, and agri-finance structuring from smallholder to large-scale operations.', stat: 'Value Chain Advisory', tags: ['Value Chains', 'Agri-Finance', 'Export Logistics', 'Processing'] },
-  { slug: 'healthcare-life-sciences',   Icon: Heart,    title: 'Healthcare & Life Sciences',    description: 'Regional hospital network mergers, pharmaceutical supply chain funding, cold-storage REITs, and health system financing across public and private sectors.', stat: 'Pan-Regional', tags: ['Hospital Networks', 'Pharma', 'Health REITs', 'PPP Structures'] },
-  { slug: 'technology-telecom',         Icon: Cpu,      title: 'Technology & Telecom (TMT)',    description: 'Fibre consortium debt restructuring, sovereign spectrum acquisitions, data centre developments, and digital infrastructure concession frameworks.', stat: 'Digital Infrastructure', tags: ['Fibre Networks', 'Spectrum', 'Data Centres', 'Digital Infra'] },
+  {
+    slug: 'banking-financial-institutions',
+    Icon: Landmark,
+    title: 'Banking & Financial Institutions',
+    description: 'Commercial banks, development finance institutions, microfinance institutions, and deposit-taking SACCOs navigating strategy, transformation, and capital requirements.',
+    stat: 'Core Sector',
+    tags: ['Commercial Banks', 'DFIs', 'MFIs', 'SACCOs'],
+  },
+  {
+    slug: 'capital-markets',
+    Icon: BarChart2,
+    title: 'Capital Markets & Securities',
+    description: 'Exchanges, broker-dealers, investment banks, and capital market intermediaries seeking strategic and regulatory advisory.',
+    stat: 'Transaction Focus',
+    tags: ['Exchanges', 'Investment Banks', 'Broker-Dealers', 'Intermediaries'],
+  },
+  {
+    slug: 'sovereign-public-sector',
+    Icon: Globe,
+    title: 'Sovereign & Public Sector',
+    description: 'Ministries of Finance, central banks, sovereign wealth funds, and state-owned enterprises engaged in capital mobilization, PPP structuring, and financial sector reform.',
+    stat: 'Sovereign Advisory',
+    tags: ['Ministries of Finance', 'Central Banks', 'SWFs', 'SOEs'],
+  },
+  {
+    slug: 'infrastructure-project-finance',
+    Icon: Building2,
+    title: 'Infrastructure & Project Finance',
+    description: 'Infrastructure developers, project sponsors, and multilateral lenders requiring financial structuring, feasibility analysis, and transaction advisory for large capital projects.',
+    stat: 'Project Finance',
+    tags: ['Project Sponsors', 'Multilateral Lenders', 'PPP', 'Feasibility'],
+  },
+  {
+    slug: 'private-equity-asset-management',
+    Icon: Briefcase,
+    title: 'Private Equity & Asset Management',
+    description: 'PE funds, family offices, and asset managers seeking portfolio company advisory, deal origination, capital structuring, and exit strategy support.',
+    stat: 'PE Advisory',
+    tags: ['PE Funds', 'Family Offices', 'Asset Managers', 'Exit Strategy'],
+  },
 ]
 
 export default function IndustriesPage() {
@@ -33,14 +68,14 @@ export default function IndustriesPage() {
         </div>
         <div className="flex items-center gap-1 mb-3">
           <Landmark className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Deep Domain Focus</span>
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Institutional Sector Focus</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
-          Sectors We Empower
+          Sector Focus
         </h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">
-          Five priority industries where our advisory expertise runs deepest —
-          backed by real mandates, verified outcomes, and pan-African market intelligence.
+          Five institutional sectors where our independent advisory expertise runs deepest —
+          backed by real mandates across banking strategy, corporate finance, and capital mobilization.
         </p>
       </section>
 
@@ -119,7 +154,7 @@ export default function IndustriesPage() {
             className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm border border-[#C5A15B] text-[#C5A15B] font-label-lg text-label-lg rounded hover:bg-[#C5A15B]/10 transition-all"
           >
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            View Our Services
+            View Advisory Practices
           </Link>
         </div>
       </section>

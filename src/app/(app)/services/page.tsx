@@ -1,27 +1,46 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import {
-  Landmark, TrendingUp, Handshake, ShieldCheck, Cpu,
-  Leaf, Calculator, RefreshCw, Globe, ArrowRight, Calendar, Lock, ChevronRight
+  Landmark, TrendingUp, Handshake, DollarSign,
+  ArrowRight, Calendar, Lock, Globe, ChevronRight
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Advisory Services',
+  title: 'Advisory Practices',
   description:
-    'Nine specialist advisory practices: financial advisory, strategy consulting, M&A, risk management, digital transformation, ESG, tax structuring, turnaround, and PPP advisory.',
+    'Four integrated advisory practices: banking strategy & transformation, corporate finance & transaction advisory, capital mobilization & investment advisory, and business development & strategic partnerships.',
   alternates: { canonical: '/services' },
 }
 
 const services = [
-  { num: '01', slug: 'financial-advisory',    Icon: Landmark,   title: 'Financial Advisory & Capital Raising',         description: 'Debt syndication, private equity placement, and institutional balance sheet restructuring to fuel sustainable growth and mitigate FX exposure.' },
-  { num: '02', slug: 'strategic-consulting',  Icon: TrendingUp,  title: 'Strategic Management & Corporate Growth',      description: 'Formulating defensible corporate trajectories, market entry blueprints, and board-level strategic oversight tailored for African economic cycles.' },
-  { num: '03', slug: 'transaction-advisory',  Icon: Handshake,   title: 'Mergers & Acquisitions (M&A)',                 description: 'Buy-side and sell-side transaction advisory, discrete target screening, valuation modelling, and comprehensive post-merger integration.' },
-  { num: '04', slug: 'risk-management',       Icon: ShieldCheck, title: 'Risk Management & Regulatory Compliance',     description: 'Enterprise risk governance, statutory compliance audits, and sovereign regulatory dispute mitigation across central banking jurisdictions.' },
-  { num: '05', slug: 'digital-transformation',Icon: Cpu,         title: 'Digital Transformation & FinTech Advisory',   description: 'Modernising core banking infrastructure, cross-border digital payments architecture, and proprietary tech stack evaluation.' },
-  { num: '06', slug: 'esg-sustainability',    Icon: Leaf,        title: 'ESG & Sustainable Investment Advisory',        description: 'Aligning institutional portfolios with global climate standards, green bond certification, and sovereign sustainability taxonomies.' },
-  { num: '07', slug: 'tax-compliance',        Icon: Calculator,  title: 'Tax Optimisation & Cross-Border Structuring',  description: 'International treaty utilisation, transfer pricing governance, and double-taxation defence across regional trade zones (AfCFTA).' },
-  { num: '08', slug: 'business-restructuring',Icon: RefreshCw,   title: 'Operational Restructuring & Turnaround',       description: 'Emergency cash preservation, operational cost rationalisation, and creditor standstill agreements for distressed institutional assets.' },
-  { num: '09', slug: 'corporate-governance',  Icon: Globe,       title: 'Sovereign & Public-Private Partnerships (PPP)', description: 'Advising ministerial authorities and concessionaires on bankable framework design, risk-sharing matrices, and multilateral funding.' },
+  {
+    num: '01',
+    slug: 'banking-strategy',
+    Icon: Landmark,
+    title: 'Banking Strategy & Transformation',
+    description: 'End-to-end advisory on bank strategy, operating model transformation, digital banking architecture, regulatory positioning, and performance improvement for commercial banks, development finance institutions, and microfinance institutions.',
+  },
+  {
+    num: '02',
+    slug: 'corporate-finance',
+    Icon: TrendingUp,
+    title: 'Corporate Finance & Transaction Advisory',
+    description: 'M&A advisory, valuation, buy-side and sell-side mandates, structured finance, project finance feasibility, and financial due diligence for corporates, PE sponsors, and development institutions.',
+  },
+  {
+    num: '03',
+    slug: 'capital-mobilization',
+    Icon: DollarSign,
+    title: 'Capital Mobilization & Investment Advisory',
+    description: 'Debt and equity capital raising, investor relations structuring, DFI and multilateral engagement, blended finance design, and investment memorandum development for growth-stage and established enterprises.',
+  },
+  {
+    num: '04',
+    slug: 'business-development',
+    Icon: Handshake,
+    title: 'Business Development & Strategic Partnerships',
+    description: 'Market entry strategy, partnership origination, business development frameworks, government and institutional stakeholder engagement, and commercial due diligence for organizations expanding across markets.',
+  },
 ]
 
 export default function ServicesPage() {
@@ -36,15 +55,15 @@ export default function ServicesPage() {
           <span className="text-[#C5A15B]">Services</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <ShieldCheck className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Specialised Advisory Practices</span>
+          <Landmark className="w-4 h-4 shrink-0 text-[#C5A15B]" />
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Advisory Practices</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
-          Engineered for<br />Complex Environments
+          Advisory Practices
         </h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">
-          Nine partner-led advisory practices designed to resolve operational complexity,
-          de-risk cross-border growth, and unlock enterprise equity across Africa.
+          Four integrated practices delivering independent strategy, transaction, and capital advisory
+          to banking institutions, corporates, and sovereigns.
         </p>
       </section>
 
@@ -107,7 +126,7 @@ export default function ServicesPage() {
             className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm border border-[#C5A15B] text-[#C5A15B] font-label-lg text-label-lg rounded hover:bg-[#C5A15B]/10 transition-all"
           >
             <Globe className="w-4 h-4 shrink-0" />
-            View Industries
+            View Sector Focus
           </Link>
         </div>
       </section>

@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: 'Pan-African', label: 'Advisory Reach' },
-  { value: 'Senior-Led', label: 'Partner Engagement' },
-  { value: 'Evidence-Based', label: 'Recommendations' },
-  { value: 'Partner-Led', label: 'Every Engagement' },
+  { value: '4', label: 'Advisory Pillars' },
+  { value: 'Institutional', label: 'Client Focus' },
+  { value: '5', label: 'Sector Specialisms' },
+  { value: 'Independent', label: 'Advisory Model' },
 ]
 
 const values = [
@@ -41,12 +41,12 @@ const methodology = [
 ]
 
 const advantages = [
-  { Icon: Network, title: 'Deep Sector Expertise', desc: 'Sector-specific knowledge across priority industries built on pan-African advisory mandates.' },
-  { Icon: Users, title: 'Senior-Led Engagements', desc: 'Every mandate is led by a senior partner — not delegated to junior staff. You get our best people, always.' },
-  { Icon: BarChart3, title: 'Proprietary Frameworks', desc: 'Internally developed analytical models refined across transactions and strategic engagements.' },
-  { Icon: Building2, title: 'Integrated Advisory', desc: 'Financial, strategic, transactional, and operational expertise under one roof for seamless end-to-end support.' },
-  { Icon: Globe, title: 'Pan-African Intelligence', desc: 'Deep understanding of African market dynamics, regulatory environments, and cross-border structuring nuances.' },
-  { Icon: CheckCircle, title: 'Measurable Outcomes', desc: 'Engagements defined by agreed KPIs and clearly documented outcomes — we are accountable to your results.' },
+  { Icon: Network, title: 'Independent Advisory Model', desc: 'No conflicting mandates, proprietary products, or institutional affiliations. Pure advisory focused solely on client outcomes.' },
+  { Icon: Users, title: 'Deep Banking Sector Expertise', desc: 'Practitioners with direct experience in bank strategy, transformation, and financial institution advisory — not generalist consultants.' },
+  { Icon: BarChart3, title: 'Transaction-Proven Methodology', desc: 'Frameworks refined across live M&A, capital raising, and restructuring mandates rather than theoretical models.' },
+  { Icon: Building2, title: 'DFI & Multilateral Network', desc: 'Established relationships with development finance institutions and multilateral lenders critical for capital mobilization mandates.' },
+  { Icon: Globe, title: 'End-to-End Transaction Support', desc: 'From strategy through deal execution, capital raising close, and post-transaction integration — one team, complete mandate.' },
+  { Icon: CheckCircle, title: 'Institutional-Grade Confidentiality', desc: 'Banking mandate-level discretion with formal NDA protocols, secure data rooms, and information barrier practices.' },
 ]
 
 export default function AboutPage() {
@@ -65,13 +65,13 @@ export default function AboutPage() {
           <span className="text-[#C5A15B]">About Us</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
-          Turning Complexity into<br />
-          <span className="italic text-primary-fixed-dim">Measurable Growth</span>
+          Built on Institutional Expertise.<br />
+          <span className="italic text-primary-fixed-dim">Independent Advisory.</span>
         </h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">
-          Pulse Consultant Ltd is a premier pan-African strategic advisory and financial solutions firm,
-          delivering evidence-based counsel to corporations, sovereigns, and institutional investors
-          navigating complex market environments.
+          Pulse Consultant Ltd is an independent banking and corporate finance strategy advisor,
+          delivering partner-led counsel to banking institutions, corporates, and sovereigns
+          across complex financial mandates.
         </p>
       </section>
 
@@ -100,14 +100,14 @@ export default function AboutPage() {
               Built on Expertise.<br />Driven by Results.
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-              Founded with the conviction that African enterprises deserve world-class strategic advisory,
-              Pulse Consultant Ltd has grown into a trusted partner for institutions seeking rigorous,
-              partner-led counsel on their most consequential decisions.
+              Founded on the principle that institutional clients deserve truly independent counsel,
+              Pulse Consultant Ltd has built a practice at the intersection of banking strategy,
+              corporate finance, and capital mobilization.
             </p>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-              From capital structuring and M&A to regulatory navigation and digital transformation,
-              our integrated approach ensures that every recommendation is grounded in evidence,
-              calibrated to the African context, and built to deliver lasting competitive advantage.
+              Our practitioners bring direct experience from banking institutions, development finance,
+              and corporate transactions — ensuring every mandate is led by advisors who have operated
+              at the same level as our clients.
             </p>
           </div>
           <div className="relative rounded-xl overflow-hidden bg-surface-container-high min-h-[280px]">
@@ -138,8 +138,8 @@ export default function AboutPage() {
               </div>
               <h3 className="font-headline-sm text-headline-sm text-[#10243D] mb-space-xs">Our Vision</h3>
               <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                To be Africa&apos;s most trusted strategic advisory partner — the firm that institutions
-                call when the stakes are highest and precision matters most.
+                To be the trusted independent advisor to banking institutions, corporates, and sovereigns
+                navigating complex financial and strategic challenges.
               </p>
             </div>
           </div>
@@ -151,8 +151,9 @@ export default function AboutPage() {
               </div>
               <h3 className="font-headline-sm text-headline-sm text-[#10243D] mb-space-xs">Our Mission</h3>
               <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                To deliver expert-driven, evidence-based advisory that solves complex business challenges,
-                unlocks new value, and builds lasting competitive advantage for our clients across Africa.
+                To deliver partner-led, independent advisory across banking strategy, corporate finance,
+                and capital mobilization — combining deep practitioner expertise with unwavering
+                client confidentiality.
               </p>
             </div>
           </div>

@@ -52,19 +52,19 @@ export default function HomePage() {
           <div className="inline-flex items-center gap-space-xs self-start px-space-sm py-1 rounded-full bg-tertiary-fixed/20 text-[#876828]">
             <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
             <span className="font-label-sm text-label-sm uppercase tracking-wider font-semibold">
-              Premier Pan-African Strategic Advisory
+              Independent Banking &amp; Corporate Finance Advisor
             </span>
           </div>
 
           <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] leading-tight font-semibold tracking-tight">
-            Turning Opportunities into{' '}
-            <span className="italic text-primary">Sustainable Growth</span>
+            Banking Strategy. Corporate Finance.{' '}
+            <span className="italic text-primary">Sustainable Capital.</span>
           </h1>
 
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            Delivering high-stakes financial advisory, capital structuring, and strategic
-            transformation for ambitious enterprises, sovereigns, and institutional investors
-            across Africa.
+            Independent advisory across banking strategy, corporate finance transactions,
+            capital mobilization, and strategic partnerships — delivered by practitioners
+            with deep institutional experience.
           </p>
 
           {/* CTAs */}
@@ -107,7 +107,7 @@ export default function HomePage() {
             <div className="absolute top-space-sm right-space-sm px-space-sm py-1 rounded-full bg-[#10243D]/80 backdrop-blur-md text-surface-container-lowest flex items-center gap-1.5 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-ping"></span>
               <span className="font-label-sm text-label-sm text-tertiary-fixed-dim tracking-wide font-medium">
-                Pan-African Mandate
+                Pan-African Strategic Advisory
               </span>
             </div>
 
@@ -118,10 +118,10 @@ export default function HomePage() {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-headline-sm text-headline-sm text-tertiary-fixed-dim font-bold leading-tight truncate">
-                  Pan-African Strategic Advisory
+                  Independent Banking Advisor
                 </span>
                 <span className="font-label-sm text-label-sm text-secondary-fixed-dim leading-snug">
-                  Partner-Led · Evidence-Based · Results-Driven
+                  Banking Strategy · Corporate Finance · Capital Mobilization
                 </span>
               </div>
             </div>
@@ -144,9 +144,9 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-2 gap-space-sm">
           {[
-            { value: '9', label: 'Advisory Practices' },
-            { value: 'Pan-African', label: 'Mandate Coverage' },
-            { value: '5', label: 'Priority Sectors' },
+            { value: '4', label: 'Advisory Pillars' },
+            { value: 'Institutional', label: 'Client Focus' },
+            { value: '5', label: 'Sector Specialisms' },
             { value: 'Partner-Led', label: 'Every Engagement' },
           ].map((metric) => (
             <div
@@ -178,11 +178,11 @@ export default function HomePage() {
             </span>
           </div>
           <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
-            Engineered for Complex Environments
+            Advisory Practices
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            Comprehensive, partner-led solutions engineered to resolve operational complexity,
-            de-risk cross-border growth, and unlock enterprise equity.
+            Four integrated practices delivering independent strategy, transaction, and capital
+            advisory to banking institutions, corporates, and sovereigns.
           </p>
         </div>
 
@@ -279,7 +279,7 @@ export default function HomePage() {
               Deep Domain Focus
             </span>
             <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
-              Sectors We Empower
+              Sector Focus
             </h2>
           </div>
           <span className="font-label-sm text-label-sm text-secondary px-2.5 py-1 rounded-full bg-surface-container font-medium">
@@ -351,11 +351,11 @@ export default function HomePage() {
             </span>
           </div>
           <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
-            Measurable Impact Delivered
+            Transaction Track Record
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            High-stakes African corporate transactions resolved through strategic precision and
-            sovereign diplomacy.
+            Selected mandates demonstrating our advisory capabilities across banking strategy,
+            corporate finance transactions, and capital mobilization engagements.
           </p>
         </div>
 
@@ -586,11 +586,11 @@ export default function HomePage() {
             </span>
           </div>
           <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-surface-container-lowest font-semibold">
-            Ready to Accelerate Your Strategic Agenda?
+            Engage Our Advisory Team
           </h2>
           <p className="font-body-md text-body-md text-secondary-fixed-dim leading-relaxed">
-            Engage our senior partners for an executive-level consultation on debt restructuring,
-            capital syndication, or Pan-African market expansion.
+            Our partners bring institutional-grade expertise to banking strategy, corporate finance
+            mandates, and capital mobilization assignments. All engagements are confidential.
           </p>
         </div>
 

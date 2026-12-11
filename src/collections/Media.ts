@@ -33,6 +33,7 @@ export const Media: CollectionConfig = {
         { label: 'Case Study',     value: 'case-study' },
         { label: 'Insight Cover',  value: 'insight-cover' },
         { label: 'Document',       value: 'document' },
+        { label: 'Showcase Video', value: 'showcase-video' },
       ],
     },
   ],
@@ -50,6 +51,10 @@ export const Media: CollectionConfig = {
       'image/avif',
       // Documents / PDFs
       'application/pdf',
+      // Videos
+      'video/mp4',
+      'video/webm',
+      'video/quicktime',
     ],
   },
   hooks: {

@@ -12,7 +12,7 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp'
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with Pulse Consultant Ltd. Schedule a strategy call or send an inquiry.',
+    'Engage the Pulse Consultant advisory team. Schedule a strategy call or submit a mandate enquiry.',
   alternates: { canonical: '/contact' },
 }
 
@@ -41,10 +41,10 @@ export default function ContactPage() {
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Get In Touch</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
-          Start a Confidential<br />Conversation
+          Engage Our<br />Advisory Team
         </h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">
-          Our senior partners respond to all inquiries within one business day.
+          Our partners respond to all mandate enquiries within one business day.
           For urgent matters, reach us directly on WhatsApp.
         </p>
       </section>

@@ -30,12 +30,12 @@ export default function Footer() {
                 Pulse Consultant Ltd
               </span>
               <span className="text-xs font-semibold text-[#C5A15B] uppercase tracking-widest">
-                Strategic Advisory
+                Independent Banking & Corporate Finance Advisor
               </span>
             </div>
             <p className="text-xs text-white/60 leading-relaxed">
-              Partner-led strategic advisory, financial solutions, and sovereign counsel
-              for ambitious enterprises across Pan-African markets.
+              Independent advisory across banking strategy, corporate finance transactions,
+              and capital mobilization for institutional clients.
             </p>
             <a
               href={companyProfileUrl()}
@@ -113,8 +113,7 @@ export default function Footer() {
         {/* Copyright bar */}
         <div className="border-t border-white/10 pt-6 flex flex-wrap gap-3 items-center justify-between">
           <p className="text-xs text-white/40">
-            Investment and fund advisory services are subject to regulatory oversight.
-            This website is for informational purposes only.
+            Pulse Consultant Ltd provides independent strategy advisory services. This website is for informational purposes only and does not constitute financial, investment, or regulated advice. All client engagements are subject to formal mandate letters and confidentiality agreements.
           </p>
           <p className="text-xs text-white/40">
             © 2025 Pulse Consultant Ltd. All rights reserved.
