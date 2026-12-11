@@ -9,6 +9,10 @@ export const Users: CollectionConfig = {
       secure: true,
       sameSite: 'Lax',
     },
+    // Disable sessions so the JWT is self-contained and no sid lookup
+    // is required. This means our manually-minted Google OAuth tokens
+    // are accepted by Payload's JWT strategy without a DB session check.
+    useSessions: false,
   },
   access: {
     // Allow unauthenticated public self-registration (email/password + Google OAuth).
