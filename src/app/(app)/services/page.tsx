@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { getPayloadClient } from '@/lib/payload'
 import {
   Landmark, TrendingUp, Handshake, DollarSign,
   ArrowRight, Calendar, Lock, Globe, ChevronRight
@@ -12,38 +13,43 @@ export const metadata: Metadata = {
   alternates: { canonical: '/services' },
 }
 
-const services = [
-  {
-    num: '01',
-    slug: 'banking-strategy',
-    Icon: Landmark,
-    title: 'Banking Strategy & Transformation',
-    description: 'End-to-end advisory on bank strategy, operating model transformation, digital banking architecture, regulatory positioning, and performance improvement for commercial banks, development finance institutions, and microfinance institutions.',
-  },
-  {
-    num: '02',
-    slug: 'corporate-finance',
-    Icon: TrendingUp,
-    title: 'Corporate Finance & Transaction Advisory',
-    description: 'M&A advisory, valuation, buy-side and sell-side mandates, structured finance, project finance feasibility, and financial due diligence for corporates, PE sponsors, and development institutions.',
-  },
-  {
-    num: '03',
-    slug: 'capital-mobilization',
-    Icon: DollarSign,
-    title: 'Capital Mobilization & Investment Advisory',
-    description: 'Debt and equity capital raising, investor relations structuring, DFI and multilateral engagement, blended finance design, and investment memorandum development for growth-stage and established enterprises.',
-  },
-  {
-    num: '04',
-    slug: 'business-development',
-    Icon: Handshake,
-    title: 'Business Development & Strategic Partnerships',
-    description: 'Market entry strategy, partnership origination, business development frameworks, government and institutional stakeholder engagement, and commercial due diligence for organizations expanding across markets.',
-  },
+const pillarIcons: Record<string, typeof Landmark> = {
+  'banking-strategy': Landmark,
+  'corporate-finance': TrendingUp,
+  'capital-mobilization': DollarSign,
+  'business-development': Handshake,
+}
+
+const fallbackServices = [
+  { slug:'banking-strategy', title:'Banking Strategy & Transformation', shortDescription:'Bank strategy, operating model transformation, digital banking, regulatory positioning, performance.' },
+  { slug:'corporate-finance', title:'Corporate Finance & Transaction Advisory', shortDescription:'M&A, valuation, structured finance, due diligence, project finance, transactions.' },
+  { slug:'capital-mobilization', title:'Capital Mobilization & Investment Advisory', shortDescription:'Debt, equity, DFI, multilateral, blended finance, investor materials.' },
+  { slug:'business-development', title:'Business Development & Strategic Partnerships', shortDescription:'Market entry, partnerships, commercial due diligence, institutional engagement.' },
 ]
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  let seeded: Array<{ slug?: string; title?: string; shortDescription?: string }> = []
+  try {
+    const payload = await getPayloadClient()
+    const { docs } = await payload.find({
+      collection: 'services',
+      where: { status: { equals: 'published' } },
+      sort: 'sortOrder',
+      limit: 4,
+      depth: 0,
+    })
+    seeded = docs as Array<{ slug?: string; title?: string; shortDescription?: string }>
+  } catch { seeded = [] }
+
+  const source = seeded.length ? seeded : fallbackServices
+  const services = source.slice(0, 4).map((s, i) => ({
+    num: String(i + 1).padStart(2, '0'),
+    slug: s.slug || `practice-${i + 1}`,
+    Icon: pillarIcons[s.slug || ''] || Landmark,
+    title: s.title || 'Advisory Practice',
+    description: s.shortDescription || 'Independent strategic advisory.',
+  }))
+
   return (
     <div className="flex flex-col w-full">
 
