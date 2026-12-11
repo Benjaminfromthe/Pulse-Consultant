@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description:
         typeof seo.metaDescription === 'string' && seo.metaDescription
           ? seo.metaDescription
-          : tagline || `Pulse Consultant Ltd's expertise in the ${name} sector.`,
+          : tagline || `Pulse Consultant's expertise in the ${name} sector.`,
       alternates: { canonical: `/industries/${slug}` },
     }
   } catch {

@@ -5,7 +5,7 @@ import TeamMemberCard from '@/components/cards/TeamMemberCard'
 
 export const metadata = {
   title: 'Our Team',
-  description: 'Meet the senior consultants and specialists at Pulse Consultant Ltd.',
+  description: 'Meet the senior consultants and specialists at Pulse Consultant.',
   alternates: { canonical: '/team' },
 }
 
@@ -56,15 +56,15 @@ export default async function TeamPage() {
     <div className="flex flex-col w-full">
 
       {/* ── HERO ── */}
-      <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
+      <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#C5A15B]">Our Team</span>
+          <span className="text-[#C9AD76]">Our Team</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <Users className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Leadership &amp; Expertise</span>
+          <Users className="w-4 h-4 shrink-0 text-[#C9AD76]" />
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Leadership &amp; Expertise</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
           Meet Our Team
@@ -79,14 +79,14 @@ export default async function TeamPage() {
       <section className="w-full bg-surface px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="mb-space-lg">
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Senior Leadership</span>
-          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold mt-1">Leadership Team</h2>
-          <div className="w-12 h-[2px] bg-[#C5A15B] mt-2" />
+          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold mt-1">Leadership Team</h2>
+          <div className="w-12 h-[2px] bg-[#C9AD76] mt-2" />
         </div>
 
         {leadership.length === 0 ? (
           <div className="p-space-xl rounded-xl bg-surface-container-low text-center">
             <UserCog className="w-10 h-10 shrink-0 text-on-surface-variant" />
-            <p className="font-headline-sm text-headline-sm text-[#10243D] mb-2">Profiles Coming Soon</p>
+            <p className="font-headline-sm text-headline-sm text-[#102337] mb-2">Profiles Coming Soon</p>
             <p className="font-body-sm text-body-sm text-on-surface-variant">
               Leadership profiles are being updated. Check back soon or{' '}
               <Link href="/contact" className="text-primary hover:underline">get in touch</Link>.
@@ -117,8 +117,8 @@ export default async function TeamPage() {
         <section className="w-full bg-surface-container-low px-margin-mobile py-space-2xl md:px-margin-desktop">
           <div className="mb-space-lg">
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Advisory Professionals</span>
-            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold mt-1">Our Consultants</h2>
-            <div className="w-12 h-[2px] bg-[#C5A15B] mt-2" />
+            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold mt-1">Our Consultants</h2>
+            <div className="w-12 h-[2px] bg-[#C9AD76] mt-2" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
             {consultants.map((m, i) => (
@@ -138,7 +138,7 @@ export default async function TeamPage() {
       )}
 
       {/* ── CTA ── */}
-      <section className="w-full bg-[#10243D] px-margin-mobile py-space-2xl md:px-margin-desktop text-center">
+      <section className="w-full bg-[#102337] px-margin-mobile py-space-2xl md:px-margin-desktop text-center">
         <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold mb-space-sm">
           Work With Our Experts
         </h2>

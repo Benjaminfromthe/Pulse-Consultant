@@ -18,7 +18,7 @@ export default function CaseStudyCard({
   metrics = [],
 }: CaseStudyCardProps) {
   return (
-    <div className="group relative card-hover bg-white rounded-lg border border-[#E2E8F0] shadow-card-1 hover:shadow-card-2 transition-all duration-200 overflow-hidden flex flex-col">
+    <div className="group relative card-hover bg-white rounded-lg border border-[#D9D7D0] shadow-card-1 hover:shadow-card-2 transition-all duration-200 overflow-hidden flex flex-col">
       <div className="h-1 w-full bg-transparent group-hover:bg-gold transition-colors duration-200" />
       <div className="p-6 flex flex-col flex-1">
         {sectorName && (

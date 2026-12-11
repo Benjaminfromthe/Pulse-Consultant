@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Pulse Consultant Ltd'
+export const alt = 'Pulse Consultant'
 export const size = {
   width: 1200,
   height: 630,
@@ -18,8 +18,8 @@ export default async function Image() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '80px',
-          background: 'linear-gradient(135deg, #10243D, #1B3659)',
-          color: '#F5F7FA',
+          background: 'linear-gradient(135deg, #102337, #1B3659)',
+          color: '#F5F3EE',
           fontFamily: 'sans-serif',
         }}
       >
@@ -37,11 +37,11 @@ export default async function Image() {
               width: '16px',
               height: '16px',
               borderRadius: '50%',
-              background: '#C5A15B',
+              background: '#C9AD76',
               marginRight: '16px',
             }}
           />
-          <div>Pulse Consultant Ltd</div>
+          <div>Pulse Consultant</div>
         </div>
         <div
           style={{

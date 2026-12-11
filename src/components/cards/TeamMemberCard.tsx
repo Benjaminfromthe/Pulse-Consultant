@@ -18,7 +18,7 @@ export default function TeamMemberCard({
 }: TeamMemberCardProps) {
   const isLarge = size === 'large'
   return (
-    <div className={`card-hover bg-white rounded-lg border border-[#E2E8F0] shadow-card-1 hover:shadow-card-2 transition-all overflow-hidden ${isLarge ? '' : 'flex gap-4 p-4'}`}>
+    <div className={`card-hover bg-white rounded-lg border border-[#D9D7D0] shadow-card-1 hover:shadow-card-2 transition-all overflow-hidden ${isLarge ? '' : 'flex gap-4 p-4'}`}>
       {/* Photo */}
       <div className={`relative flex-shrink-0 ${isLarge ? 'w-full h-56' : 'w-16 h-16 rounded-full overflow-hidden'}`}>
         <Image

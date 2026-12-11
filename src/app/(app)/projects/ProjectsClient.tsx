@@ -68,7 +68,7 @@ export default function ProjectsClient({
   return (
     <div>
       {/* Sticky filter bar */}
-      <div className="sticky top-[72px] z-30 bg-white border-b border-[#E2E8F0] py-4 shadow-card-1">
+      <div className="sticky top-[72px] z-30 bg-white border-b border-[#D9D7D0] py-4 shadow-card-1">
         <div className="section-container">
           <div className="flex flex-wrap items-center gap-3">
             {/* Sector select */}
@@ -80,7 +80,7 @@ export default function ProjectsClient({
                 id="sector-filter"
                 value={selectedSector}
                 onChange={(e) => updateParam('sector', e.target.value)}
-                className="border border-[#E2E8F0] rounded px-3 py-2 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-teal"
+                className="border border-[#D9D7D0] rounded px-3 py-2 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-teal"
               >
                 <option value="">All Sectors</option>
                 {industries.map((ind) => (
@@ -100,7 +100,7 @@ export default function ProjectsClient({
                 id="service-filter"
                 value={selectedService}
                 onChange={(e) => updateParam('service', e.target.value)}
-                className="border border-[#E2E8F0] rounded px-3 py-2 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-teal"
+                className="border border-[#D9D7D0] rounded px-3 py-2 text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-teal"
               >
                 <option value="">All Services</option>
                 {services.map((svc) => (

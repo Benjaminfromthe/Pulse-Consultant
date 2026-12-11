@@ -7,20 +7,20 @@ export default function HeroSection() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       style={{background:
-          'linear-gradient(135deg, #0A1826 0%, #10243D 50%, #0D2F2A 100%)',}}
+          'linear-gradient(135deg, #0A1826 0%, #102337 50%, #0D2F2A 100%)',}}
     >
       {/* Decorative background elements */}
       <div
         className="absolute inset-0 opacity-5"
         style={{backgroundImage:
-            'radial-gradient(circle at 20% 50%, #087F75 0%, transparent 50%), radial-gradient(circle at 80% 20%, #C5A15B 0%, transparent 40%)',}}
+            'radial-gradient(circle at 20% 50%, #087F75 0%, transparent 50%), radial-gradient(circle at 80% 20%, #C9AD76 0%, transparent 40%)',}}
         aria-hidden="true"
       />
       {/* Grid pattern overlay */}
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{backgroundImage:
-            'linear-gradient(#E2E8F0 1px, transparent 1px), linear-gradient(90deg, #E2E8F0 1px, transparent 1px)',
+            'linear-gradient(#D9D7D0 1px, transparent 1px), linear-gradient(90deg, #D9D7D0 1px, transparent 1px)',
           backgroundSize: '60px 60px',}}
         aria-hidden="true"
       />
@@ -43,7 +43,7 @@ export default function HeroSection() {
 
         {/* Subheadline */}
         <p className="font-jakarta text-white/75 max-w-2xl mx-auto mb-10 leading-relaxed" style={{fontSize: 'clamp(1rem, 2vw, 1.125rem)'}}>
-          Pulse Consultant Ltd delivers expert financial advisory, strategic consulting, and
+          Pulse Consultant delivers expert financial advisory, strategic consulting, and
           investment management services. We partner with corporations and high-net-worth
           individuals to build lasting financial success.
         </p>
@@ -67,7 +67,7 @@ export default function HeroSection() {
         <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-3xl mx-auto">
           {[
             { value: 'Partner-Led', label: 'Every Engagement' },
-            { value: 'Pan-African', label: 'Advisory Reach' },
+            { value: 'Cross-Border', label: 'Advisory Reach' },
             { value: 'Evidence-Based', label: 'Recommendations' },
             { value: 'Confidential', label: 'Strict Discretion' },
           ].map((stat) => (

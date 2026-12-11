@@ -1,5 +1,5 @@
 /**
- * Idempotent seed script for Pulse Consultant Ltd.
+ * Idempotent seed script for Pulse Consultant.
  *
  * Uses the Payload Local API. For every record it first looks up by a unique key (slug)
  * and skips creation if the record already exists, so re-running never duplicates.
@@ -572,10 +572,10 @@ async function main(): Promise<void> {
       status: 'published',
     },
     {
-      projectTitle: 'Supply-Chain Resilience for a Pan-African Manufacturer',
+      projectTitle: 'Supply-Chain Resilience for a Cross-Border Manufacturer',
       slug: 'supply-chain-resilience-manufacturer',
       sector: id(industriesBySlug.get('manufacturing')!),
-      authorizedClientName: 'A Pan-African Manufacturing Group',
+      authorizedClientName: 'A Cross-Border Manufacturing Group',
       engagement: {
         businessChallenge: lexicalParagraph(
           'Concentrated sourcing and limited inventory visibility left the manufacturer exposed to import disruption and input inflation, eroding margins and service levels.',

@@ -58,7 +58,7 @@ export default function HomePage() {
             </span>
           </div>
 
-          <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] leading-tight font-semibold tracking-tight">
+          <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] leading-tight font-semibold tracking-tight">
             Strategy. Capital. Growth.
           </h1>
 
@@ -70,19 +70,26 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-space-xs pt-space-xs">
             <a
               className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-primary-container text-on-primary font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all active:scale-[0.99] min-h-[48px]"
+              href="/services"
+            >
+              <Calendar className="w-5 h-5 shrink-0" />
+              <span>Explore Capabilities</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </a>
+            <a
+              className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-primary-container text-on-primary font-label-lg text-label-lg rounded shadow-sm hover:bg-primary transition-all active:scale-[0.99] min-h-[48px]"
               href="#consultation-form"
               onClick={bookConsultation}
             >
               <Calendar className="w-5 h-5 shrink-0" />
-              <span>Book Consultation</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <span>Discuss a Mandate</span>
             </a>
             <a
-              className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-surface-container-lowest text-[#10243D] font-label-lg text-label-lg rounded shadow-sm hover:bg-surface-container transition-all active:scale-[0.99] min-h-[48px]"
+              className="flex items-center justify-center gap-space-xs w-full py-space-sm px-space-lg bg-surface-container-lowest text-[#102337] font-label-lg text-label-lg rounded shadow-sm hover:bg-surface-container transition-all active:scale-[0.99] min-h-[48px]"
               href="#profile-download"
             >
-              <FileText className="w-5 h-5 shrink-0 text-[#C5A15B]" />
-              <span>Download Firm Profile</span>
+              <FileText className="w-5 h-5 shrink-0 text-[#C9AD76]" />
+              <span>Executive Capability Profile</span>
             </a>
           </div>
         </div>
@@ -92,7 +99,7 @@ export default function HomePage() {
           <div className="h-1 w-full bg-gradient-to-r from-tertiary-fixed-dim via-tertiary to-primary-container"></div>
           <div className="relative w-full aspect-[4/3] bg-surface-container-high">
             <Image
-              src="/images/hero-pan-african-advisory.svg"
+              src="/images/hero-Cross-Border-advisory.svg"
               alt="Senior advisors in a modern boardroom reviewing growth, capital, and regional strategy"
               fill
               priority
@@ -100,20 +107,20 @@ export default function HomePage() {
               className="object-cover object-center"
             />
             {/* Gradient scrim */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#10243D]/90 via-[#10243D]/30 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102337]/90 via-[#102337]/30 to-transparent"></div>
 
-            {/* Pan-African Mandate pill */}
-            <div className="absolute top-space-sm right-space-sm px-space-sm py-1 rounded-full bg-[#10243D]/80 backdrop-blur-md text-surface-container-lowest flex items-center gap-1.5 shadow-sm">
+            {/* Cross-Border Mandate pill */}
+            <div className="absolute top-space-sm right-space-sm px-space-sm py-1 rounded-full bg-[#102337]/80 backdrop-blur-md text-surface-container-lowest flex items-center gap-1.5 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-ping"></span>
               <span className="font-label-sm text-label-sm text-tertiary-fixed-dim tracking-wide font-medium">
-                Pan-African Strategic Advisory
+                Cross-Border Strategic Advisory
               </span>
             </div>
 
             {/* Bottom metric pill */}
-            <div className="absolute bottom-space-sm inset-x-space-sm p-space-sm rounded-lg bg-[#10243D]/95 backdrop-blur-lg shadow-lg flex items-center gap-space-sm">
+            <div className="absolute bottom-space-sm inset-x-space-sm p-space-sm rounded-lg bg-[#102337]/95 backdrop-blur-lg shadow-lg flex items-center gap-space-sm">
               <div className="w-10 h-10 rounded bg-tertiary/20 flex items-center justify-center shrink-0">
-                <Landmark className="w-6 h-6 shrink-0 text-[#C5A15B]" />
+                <Landmark className="w-6 h-6 shrink-0 text-[#C9AD76]" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-headline-sm text-headline-sm text-tertiary-fixed-dim font-bold leading-tight truncate">
@@ -129,7 +136,7 @@ export default function HomePage() {
       </section>
 
       {/* ── SECTION 3: METRICS RIBBON ── */}
-      <section className="w-full bg-[#10243D] text-surface-container-lowest px-margin-mobile py-space-xl">
+      <section className="w-full bg-[#102337] text-surface-container-lowest px-margin-mobile py-space-xl">
         <div className="flex flex-col gap-space-xs mb-space-md">
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-tertiary-fixed-dim font-semibold">
             Institutional Standing
@@ -176,7 +183,7 @@ export default function HomePage() {
               Specialized Advisory Practices
             </span>
           </div>
-          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
+          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold">
             Advisory Practices
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -254,12 +261,12 @@ export default function HomePage() {
                   PRACTICE {service.num}
                 </span>
               </div>
-              <h3 className="font-headline-sm text-headline-sm text-[#10243D]">{service.title}</h3>
+              <h3 className="font-headline-sm text-headline-sm text-[#102337]">{service.title}</h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
                 {service.desc}
               </p>
               <a
-                className="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:text-[#10243D] pt-space-2xs"
+                className="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:text-[#102337] pt-space-2xs"
                 href="#consultation-form"
               >
                 <span>Engage Practice</span>
@@ -277,7 +284,7 @@ export default function HomePage() {
             <span className="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">
               Deep Domain Focus
             </span>
-            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
+            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold">
               Sector Focus
             </h2>
           </div>
@@ -298,7 +305,7 @@ export default function HomePage() {
               Icon: Leaf,
               title: 'Energy & Renewables',
               desc: 'Utility-scale solar, hydro IPP financing, and transmission infrastructure concession frameworks.',
-              stat: 'Pan-African Coverage',
+              stat: 'Cross-Border Coverage',
             },
             {
               Icon: Globe,
@@ -324,10 +331,10 @@ export default function HomePage() {
               className="w-64 shrink-0 p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-space-md"
             >
               <div className="flex flex-col gap-space-xs">
-                <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-[#10243D]">
+                <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-[#102337]">
                   <sector.Icon className="w-5 h-5 shrink-0" />
                 </div>
-                <h4 className="font-headline-sm text-headline-sm text-[#10243D]">{sector.title}</h4>
+                <h4 className="font-headline-sm text-headline-sm text-[#102337]">{sector.title}</h4>
                 <p className="font-body-sm text-body-sm text-on-surface-variant leading-normal">
                   {sector.desc}
                 </p>
@@ -344,12 +351,12 @@ export default function HomePage() {
       <section className="w-full px-margin-mobile py-space-2xl bg-surface-container flex flex-col gap-space-lg">
         <div className="flex flex-col gap-1">
           <div className="inline-flex items-center gap-1 text-tertiary">
-            <Award className="w-4 h-4 shrink-0 text-[#C5A15B]" />
+            <Award className="w-4 h-4 shrink-0 text-[#C9AD76]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest font-bold">
               Proven Track Record
             </span>
           </div>
-          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
+          <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold">
             Transaction Track Record
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -369,8 +376,8 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover object-center"
                 />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#10243D] via-[#10243D]/40 to-transparent"></div>
-              <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#10243D]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102337] via-[#102337]/40 to-transparent"></div>
+              <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#102337]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
                 Telecommunications • East Africa
               </div>
               <div className="absolute bottom-space-sm right-space-sm px-2.5 py-1 rounded-full bg-tertiary-fixed text-[#5c4202] font-label-sm text-label-sm font-bold shadow-sm">
@@ -378,8 +385,8 @@ export default function HomePage() {
               </div>
             </div>
             <div className="p-space-md flex flex-col gap-space-xs">
-              <h3 className="font-headline-sm text-headline-sm text-[#10243D]">
-                Pan-African Telecommunications Debt Restructuring
+              <h3 className="font-headline-sm text-headline-sm text-[#102337]">
+                Cross-Border Telecommunications Debt Restructuring
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
                 Consortium advisory for syndicated multilateral credit facilities covering
@@ -406,8 +413,8 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover object-center"
                 />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#10243D] via-[#10243D]/40 to-transparent"></div>
-              <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#10243D]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102337] via-[#102337]/40 to-transparent"></div>
+              <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#102337]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
                 Banking M&A • West & Central Africa
               </div>
               <div className="absolute bottom-space-sm right-space-sm px-2.5 py-1 rounded-full bg-tertiary-fixed text-[#5c4202] font-label-sm text-label-sm font-bold shadow-sm">
@@ -415,7 +422,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="p-space-md flex flex-col gap-space-xs">
-              <h3 className="font-headline-sm text-headline-sm text-[#10243D]">
+              <h3 className="font-headline-sm text-headline-sm text-[#102337]">
                 Commercial Bank Cross-Border Acquisition
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
@@ -443,8 +450,8 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover object-center"
                 />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#10243D] via-[#10243D]/40 to-transparent"></div>
-              <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#10243D]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102337] via-[#102337]/40 to-transparent"></div>
+              <div className="absolute top-space-sm left-space-sm px-2.5 py-1 rounded bg-[#102337]/90 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm">
                 Renewable Energy PPP • Southern Africa
               </div>
               <div className="absolute bottom-space-sm right-space-sm px-2.5 py-1 rounded-full bg-tertiary-fixed text-[#5c4202] font-label-sm text-label-sm font-bold shadow-sm">
@@ -452,7 +459,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="p-space-md flex flex-col gap-space-xs">
-              <h3 className="font-headline-sm text-headline-sm text-[#10243D]">
+              <h3 className="font-headline-sm text-headline-sm text-[#102337]">
                 Renewable Energy Grid PPP Financial Close
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
@@ -490,7 +497,7 @@ export default function HomePage() {
                 key={badge}
                 className="p-space-sm rounded bg-surface-container flex items-center justify-center text-center"
               >
-                <span className="font-label-md text-label-md font-semibold text-[#10243D]">
+                <span className="font-label-md text-label-md font-semibold text-[#102337]">
                   {badge}
                 </span>
               </div>
@@ -504,22 +511,22 @@ export default function HomePage() {
             <span className="font-label-sm text-label-sm text-tertiary uppercase tracking-widest font-bold">
               Client Confidence
             </span>
-            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#10243D] font-semibold">
+            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold">
               Executive Perspectives
             </h2>
           </div>
 
           {/* Testimonial 1 */}
           <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-space-sm relative">
-            <div className="flex items-center gap-0.5 text-[#C5A15B]">
+            <div className="flex items-center gap-0.5 text-[#C9AD76]">
               {[1, 2, 3, 4, 5].map((i) => (
                 <svg key={i} className="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
             </div>
-            <p className="font-body-md text-body-md text-[#10243D] italic leading-relaxed">
-              &ldquo;Pulse Consultant Ltd demonstrated peerless financial acumen and deep local
+            <p className="font-body-md text-body-md text-[#102337] italic leading-relaxed">
+              &ldquo;Pulse Consultant demonstrated peerless financial acumen and deep local
               regulatory navigation during our cross-border syndicated financing across West Africa.
               They are indispensable counselors.&rdquo;
             </p>
@@ -528,11 +535,11 @@ export default function HomePage() {
                 LC
               </div>
               <div className="flex flex-col">
-                <span className="font-label-md text-label-md font-bold text-[#10243D]">
+                <span className="font-label-md text-label-md font-bold text-[#102337]">
                   Group Chief Executive Officer
                 </span>
                 <span className="font-label-sm text-label-sm text-secondary">
-                  Pan-African Logistics Holding Corp
+                  Cross-Border Logistics Holding Corp
                 </span>
               </div>
             </div>
@@ -540,14 +547,14 @@ export default function HomePage() {
 
           {/* Testimonial 2 */}
           <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-space-sm relative">
-            <div className="flex items-center gap-0.5 text-[#C5A15B]">
+            <div className="flex items-center gap-0.5 text-[#C9AD76]">
               {[1, 2, 3, 4, 5].map((i) => (
                 <svg key={i} className="w-4 h-4 fill-current shrink-0" viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
             </div>
-            <p className="font-body-md text-body-md text-[#10243D] italic leading-relaxed">
+            <p className="font-body-md text-body-md text-[#102337] italic leading-relaxed">
               &ldquo;Their strategic clarity turned an intricate multi-stakeholder turnaround into
               our fund&rsquo;s most resilient asset. Their partner-led model provides unwavering
               discretionary confidence.&rdquo;
@@ -557,7 +564,7 @@ export default function HomePage() {
                 MD
               </div>
               <div className="flex flex-col">
-                <span className="font-label-md text-label-md font-bold text-[#10243D]">
+                <span className="font-label-md text-label-md font-bold text-[#102337]">
                   Managing Director
                 </span>
                 <span className="font-label-sm text-label-sm text-secondary">
@@ -575,7 +582,7 @@ export default function HomePage() {
 
       {/* ── SECTION 8: CONSULTATION FORM ── */}
       <section
-        className="w-full px-margin-mobile py-space-2xl bg-[#10243D] text-surface-container-lowest flex flex-col gap-space-xl relative overflow-hidden"
+        className="w-full px-margin-mobile py-space-2xl bg-[#102337] text-surface-container-lowest flex flex-col gap-space-xl relative overflow-hidden"
         id="consultation-form"
       >
         {/* Gold accent bar */}
@@ -583,7 +590,7 @@ export default function HomePage() {
 
         <div className="flex flex-col gap-space-xs">
           <div className="inline-flex items-center gap-1 text-tertiary-fixed">
-            <Lock className="w-4 h-4 shrink-0 text-[#C5A15B]" />
+            <Lock className="w-4 h-4 shrink-0 text-[#C9AD76]" />
             <span className="font-label-sm text-label-sm uppercase tracking-widest font-semibold">
               Strict Discretion Guaranteed
             </span>
@@ -660,17 +667,17 @@ export default function HomePage() {
                 className="font-label-md text-label-md text-secondary-fixed-dim uppercase tracking-wider"
                 htmlFor="jurisdiction"
               >
-                Primary African Jurisdiction
+                Primary Mandate Scope
               </label>
               <select
                 className="w-full h-12 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary"
                 id="jurisdiction"
               >
-                <option value="kenya">Kenya & East Africa Community (EAC)</option>
-                <option value="nigeria">Nigeria & West Africa (ECOWAS)</option>
-                <option value="south-africa">South Africa & SADC</option>
-                <option value="ghana">Ghana & Regional Hubs</option>
-                <option value="multi">Pan-African Multi-Jurisdiction</option>
+                <option value="banking">Banking & Financial Institutions</option>
+                <option value="corporates">Corporates & Large Enterprises</option>
+                <option value="pe">PE & Investment Funds</option>
+                <option value="infrastructure">Infrastructure & Projects</option>
+                <option value="multi">Multi-Jurisdiction / Confidential</option>
               </select>
             </div>
             <div className="pt-space-xs flex flex-col gap-space-xs">
@@ -691,11 +698,11 @@ export default function HomePage() {
             <div className="w-12 h-12 rounded-full bg-primary/20 text-primary flex items-center justify-center">
               <CheckCircle className="w-7 h-7 shrink-0 text-[#087F75]" />
             </div>
-            <h3 className="font-headline-sm text-headline-sm text-[#10243D]">
+            <h3 className="font-headline-sm text-headline-sm text-[#102337]">
               Confidential Dossier Received
             </h3>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              Thank you. A Senior Managing Partner from Pulse Consultant Ltd has been designated to
+              Thank you. A Senior Managing Partner from Pulse Consultant has been designated to
               review your institutional mandate. Our executive office will be in touch.
             </p>
             <button
@@ -716,11 +723,11 @@ export default function HomePage() {
         <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
           <div className="flex items-center gap-space-sm">
             <div className="w-12 h-12 rounded bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0">
-              <FileDown className="w-7 h-7 shrink-0 text-[#C5A15B]" />
+              <FileDown className="w-7 h-7 shrink-0 text-[#C9AD76]" />
             </div>
             <div className="flex flex-col">
-              <h4 className="font-headline-sm text-headline-sm text-[#10243D]">
-                Pulse Consultant Ltd Firm Profile
+              <h4 className="font-headline-sm text-headline-sm text-[#102337]">
+                Executive Capability Profile
               </h4>
               <span className="font-label-sm text-label-sm text-secondary">
                 PDF overview of capabilities; full document coming soon

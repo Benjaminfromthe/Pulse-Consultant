@@ -54,15 +54,15 @@ export default async function ServicesPage() {
     <div className="flex flex-col w-full">
 
       {/* ── HERO ── */}
-      <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
+      <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-          <span className="text-[#C5A15B]">Services</span>
+          <span className="text-[#C9AD76]">Services</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <Landmark className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Advisory Practices</span>
+          <Landmark className="w-4 h-4 shrink-0 text-[#C9AD76]" />
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Advisory Practices</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
           Advisory Practices
@@ -85,17 +85,17 @@ export default async function ServicesPage() {
                 <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">
                   <s.Icon className="w-5 h-5 shrink-0" />
                 </div>
-                <span className="font-label-sm text-label-sm text-[#C5A15B] font-bold tracking-wider">
+                <span className="font-label-sm text-label-sm text-[#C9AD76] font-bold tracking-wider">
                   PRACTICE {s.num}
                 </span>
               </div>
-              <h3 className="font-headline-sm text-headline-sm text-[#10243D]">{s.title}</h3>
+              <h3 className="font-headline-sm text-headline-sm text-[#102337]">{s.title}</h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
                 {s.description}
               </p>
               <Link
                 href={`/services/${s.slug}`}
-                className="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:text-[#10243D] pt-space-2xs transition-colors"
+                className="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:text-[#102337] pt-space-2xs transition-colors"
               >
                 <span>Engage Practice</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -106,11 +106,11 @@ export default async function ServicesPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="w-full bg-[#10243D] px-margin-mobile py-space-2xl md:px-margin-desktop text-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#C5A15B] via-[#e8c178] to-transparent" />
+      <section className="w-full bg-[#102337] px-margin-mobile py-space-2xl md:px-margin-desktop text-center relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#C9AD76] via-[#e8c178] to-transparent" />
         <div className="flex items-center justify-center gap-1 mb-3">
-          <Lock className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Strict Discretion Guaranteed</span>
+          <Lock className="w-4 h-4 shrink-0 text-[#C9AD76]" />
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Strict Discretion Guaranteed</span>
         </div>
         <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold mb-space-sm">
           Ready to Engage a Practice?
@@ -129,7 +129,7 @@ export default async function ServicesPage() {
           </Link>
           <Link
             href="/industries"
-            className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm border border-[#C5A15B] text-[#C5A15B] font-label-lg text-label-lg rounded hover:bg-[#C5A15B]/10 transition-all"
+            className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm border border-[#C9AD76] text-[#C9AD76] font-label-lg text-label-lg rounded hover:bg-[#C9AD76]/10 transition-all"
           >
             <Globe className="w-4 h-4 shrink-0" />
             View Sector Focus

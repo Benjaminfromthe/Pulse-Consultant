@@ -21,7 +21,7 @@ export default function WhatsAppButton() {
         </svg>
       </a>
       {/* Tooltip */}
-      <span className="absolute right-14 top-1/2 -translate-y-1/2 bg-[#10243D] text-white text-xs font-semibold px-3 py-1.5 rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+      <span className="absolute right-14 top-1/2 -translate-y-1/2 bg-[#102337] text-white text-xs font-semibold px-3 py-1.5 rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
         Chat on WhatsApp
       </span>
     </div>

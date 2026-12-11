@@ -4,7 +4,7 @@ import { getCurrentUser } from '@/app/actions/auth'
 import SettingsForm from '@/components/settings/SettingsForm'
 
 export const metadata: Metadata = {
-  title: 'Settings | Pulse Consultant Ltd',
+  title: 'Settings | Pulse Consultant',
 }
 
 export default async function SettingsPage() {
@@ -12,7 +12,7 @@ export default async function SettingsPage() {
   if (!user) redirect('/sign-in?returnTo=/settings')
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] py-12 px-4">
+    <div className="min-h-screen bg-[#F5F3EE] py-12 px-4">
       <SettingsForm user={user} />
     </div>
   )

@@ -22,7 +22,7 @@ export default function ArticleJsonLd({
     url: `${baseUrl}${url}`,
     publisher: {
       '@type': 'Organization',
-      name: 'Pulse Consultant Ltd',
+      name: 'Pulse Consultant',
       logo: {
         '@type': 'ImageObject',
         url: `${baseUrl}/opengraph-image`,

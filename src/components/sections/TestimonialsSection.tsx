@@ -37,7 +37,7 @@ function StarRating() {
         <svg
           key={i}
           viewBox="0 0 20 20"
-          fill="#C5A15B"
+          fill="#C9AD76"
           className="w-4 h-4"
           aria-hidden="true"
         >
@@ -77,7 +77,7 @@ export default function TestimonialsSection() {
               <div className="flex items-center gap-3">
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center text-white   font-semibold text-sm flex-shrink-0"
-                  style={{background: 'linear-gradient(135deg, #10243D, #087F75)'}}
+                  style={{background: 'linear-gradient(135deg, #102337, #087F75)'}}
                   aria-hidden="true"
                 >
                   {t.name.split(' ').slice(-1)[0][0]}

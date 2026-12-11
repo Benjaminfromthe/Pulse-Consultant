@@ -33,20 +33,20 @@ export default function AuthGateModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-[#64748B] hover:text-[#10243D] rounded transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-[#59636E] hover:text-[#102337] rounded transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <h2 className="text-xl font-bold text-[#10243D] mb-2 pr-8">Sign in to continue</h2>
-        <p className="text-sm text-[#64748B] mb-6">
+        <h2 className="text-xl font-bold text-[#102337] mb-2 pr-8">Sign in to continue</h2>
+        <p className="text-sm text-[#59636E] mb-6">
           {reason || 'To continue, please sign in or create a free account.'}
         </p>
 
         <div className="flex flex-col gap-3">
           <a
             href={`/api/auth/google${returnQuery}`}
-            className="w-full flex items-center justify-center gap-3 border border-[#E2E8F0] bg-white rounded px-6 py-3 text-sm font-semibold text-[#10243D] hover:bg-[#F5F7FA] transition-colors"
+            className="w-full flex items-center justify-center gap-3 border border-[#D9D7D0] bg-white rounded px-6 py-3 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
               <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z" fill="#4285F4"/>

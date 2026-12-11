@@ -1,5 +1,5 @@
 const stats = [
-  { value: 'Pan-African', label: 'Advisory Reach', description: 'Across diverse industries' },
+  { value: 'Cross-Border', label: 'Advisory Reach', description: 'Across diverse industries' },
   { value: 'Senior-Led', label: 'Partner Engagement', description: 'Expert financial guidance' },
   { value: 'Evidence-Based', label: 'Recommendations', description: 'Rigorous, data-driven analysis' },
   { value: 'Confidential', label: 'Strict Discretion', description: 'Trusted, transparent counsel' },
@@ -53,7 +53,7 @@ export default function AboutSection() {
             <h3 className="  text-navy font-semibold text-2xl mb-5">Our Story</h3>
             <div className="space-y-4 font-jakarta text-slate-600 leading-relaxed">
               <p>
-                Established in Lagos, Pulse Consultant Ltd was born from a vision to bridge the gap
+                Established in Lagos, Pulse Consultant was born from a vision to bridge the gap
                 between world-class financial expertise and the ambitious businesses driving Africa&apos;s
                 economic transformation.
               </p>
@@ -122,7 +122,7 @@ export default function AboutSection() {
                 {/* Avatar placeholder */}
                 <div
                   className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-white   text-xl font-semibold"
-                  style={{background: 'linear-gradient(135deg, #10243D, #087F75)'}}
+                  style={{background: 'linear-gradient(135deg, #102337, #087F75)'}}
                   aria-label={`Photo of ${person.name}`}
                 >
                   {person.name.split(' ').slice(-1)[0][0]}

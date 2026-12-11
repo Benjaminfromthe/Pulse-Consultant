@@ -4,7 +4,7 @@ export const Services: CollectionConfig = {
   slug: 'services',
   admin: {
     useAsTitle: 'title',
-    description: 'Advisory services offered by Pulse Consultant Ltd.',
+    description: 'Advisory services offered by Pulse Consultant.',
     defaultColumns: ['title', 'category', 'status', 'updatedAt'],
   },
   access: { read: () => true },

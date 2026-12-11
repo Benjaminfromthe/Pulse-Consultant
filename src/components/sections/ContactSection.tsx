@@ -33,7 +33,7 @@ export default function ContactSection() {
         <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <button
             onClick={openBook}
-            className="bg-white rounded-xl border-t-2 border-t-transparent border border-[#E2E8F0] shadow-card-1 hover:shadow-card-2 hover:border-t-gold p-8 text-center transition-all group"
+            className="bg-white rounded-xl border-t-2 border-t-transparent border border-[#D9D7D0] shadow-card-1 hover:shadow-card-2 hover:border-t-gold p-8 text-center transition-all group"
           >
             <span className="text-4xl mb-4 block">📅</span>
             <h3 className="  text-lg font-semibold text-navy mb-2">
@@ -49,7 +49,7 @@ export default function ContactSection() {
 
           <button
             onClick={openInquiry}
-            className="bg-white rounded-xl border-t-2 border-t-transparent border border-[#E2E8F0] shadow-card-1 hover:shadow-card-2 hover:border-t-gold p-8 text-center transition-all group"
+            className="bg-white rounded-xl border-t-2 border-t-transparent border border-[#D9D7D0] shadow-card-1 hover:shadow-card-2 hover:border-t-gold p-8 text-center transition-all group"
           >
             <span className="text-4xl mb-4 block">✉️</span>
             <h3 className="  text-lg font-semibold text-navy mb-2">Send an Inquiry</h3>

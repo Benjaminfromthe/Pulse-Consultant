@@ -22,7 +22,7 @@ export default function InsightsClient({ insights }: { insights: Insight[] }) {
       <div className="flex gap-2 flex-wrap mb-8">
         {TYPES.map(t => (
           <button key={t.value} onClick={() => setActiveType(t.value)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${activeType === t.value ? 'bg-teal text-white border-teal' : 'bg-white text-slate-600 border-[#E2E8F0] hover:border-teal'}`}>
+            className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${activeType === t.value ? 'bg-teal text-white border-teal' : 'bg-white text-slate-600 border-[#D9D7D0] hover:border-teal'}`}>
             {t.label}
           </button>
         ))}

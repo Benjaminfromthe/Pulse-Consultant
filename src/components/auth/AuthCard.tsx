@@ -23,16 +23,16 @@ function PasswordInput({
   const [show, setShow] = valueToggle
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-[#10243D] mb-1.5">{label}</label>
+      <label htmlFor={id} className="block text-sm font-semibold text-[#102337] mb-1.5">{label}</label>
       <div className="relative">
-        <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+        <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#59636E]" aria-hidden="true" />
         <input
           id={id} name={name} type={show ? 'text' : 'password'} autoComplete={autoComplete} required minLength={minLength}
           placeholder={placeholder}
-          className="border border-[#E2E8F0] rounded-lg pl-10 pr-12 py-3 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15"
+          className="border border-[#D9D7D0] rounded-lg pl-10 pr-12 py-3 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15"
         />
         <button type="button" onClick={() => setShow(!show)} aria-label={show ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-[#64748B] hover:text-[#10243D] hover:bg-[#F5F7FA] transition-colors flex items-center justify-center">
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-[#59636E] hover:text-[#102337] hover:bg-[#F5F3EE] transition-colors flex items-center justify-center">
           {show ? <EyeOff className="w-4 h-4 shrink-0" /> : <Eye className="w-4 h-4 shrink-0" />}
         </button>
       </div>
@@ -100,37 +100,37 @@ export default function AuthCard({
   }
 
   const googleHref = returnTo && returnTo !== '/' ? `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}` : '/api/auth/google'
-  const inputClass = 'border border-[#E2E8F0] rounded-lg px-4 py-3 pl-10 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15'
-  const labelClass = 'block text-sm font-semibold text-[#10243D] mb-1.5'
+  const inputClass = 'border border-[#D9D7D0] rounded-lg px-4 py-3 pl-10 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15'
+  const labelClass = 'block text-sm font-semibold text-[#102337] mb-1.5'
 
   return (
     <div className="w-full max-w-md">
-      <div className="bg-white rounded-2xl shadow-[0_24px_70px_-30px_rgba(16,36,61,0.45)] border border-[#E2E8F0] p-5 md:p-6">
-        <div className="flex border-b border-[#E2E8F0] mb-4" role="tablist" aria-label="Authentication mode">
+      <div className="bg-white rounded-2xl shadow-[0_24px_70px_-30px_rgba(16,36,61,0.45)] border border-[#D9D7D0] p-5 md:p-6">
+        <div className="flex border-b border-[#D9D7D0] mb-4" role="tablist" aria-label="Authentication mode">
           <button type="button" role="tab" aria-selected={mode === 'signin'} onClick={() => { setMode('signin'); setLocalError(''); setSuccessMessage('') }}
-            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signin' ? 'text-[#10243D] font-bold border-[#C5A15B]' : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'}`}>Sign In</button>
+            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signin' ? 'text-[#102337] font-bold border-[#C9AD76]' : 'text-[#59636E] border-transparent hover:text-[#102337]'}`}>Sign In</button>
           <button type="button" role="tab" aria-selected={mode === 'signup'} onClick={() => { setMode('signup'); setLocalError(''); setSuccessMessage('') }}
-            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signup' ? 'text-[#10243D] font-bold border-[#C5A15B]' : 'text-[#94A3B8] border-transparent hover:text-[#10243D]'}`}>Create Account</button>
+            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px ${mode === 'signup' ? 'text-[#102337] font-bold border-[#C9AD76]' : 'text-[#59636E] border-transparent hover:text-[#102337]'}`}>Create Account</button>
         </div>
 
-        <h1 className="text-2xl font-bold text-[#10243D] mb-1 tracking-tight">{mode === 'signin' ? 'Welcome back' : 'Join Pulse Consultant'}</h1>
-        <p className="text-sm text-[#64748B] mb-4">{mode === 'signin' ? 'Sign in to continue to your account.' : 'Create a free account. New accounts use safe viewer access.'}</p>
+        <h1 className="text-2xl font-bold text-[#102337] mb-1 tracking-tight">{mode === 'signin' ? 'Welcome back' : 'Join Pulse Consultant'}</h1>
+        <p className="text-sm text-[#59636E] mb-4">{mode === 'signin' ? 'Sign in to continue to your account.' : 'Create a free account. New accounts use safe viewer access.'}</p>
 
         {oauthError && (
           <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2 mb-4" role="alert">
             {oauthErrorMessages[oauthError] ?? 'Google sign-in failed. Please try again.'}
           </p>
         )}
-        <a href={googleHref} className="w-full flex items-center justify-center gap-3 border border-[#E2E8F0] bg-white rounded-lg px-6 py-3 text-sm font-semibold text-[#10243D] hover:bg-[#F5F7FA] transition-colors mb-4">
+        <a href={googleHref} className="w-full flex items-center justify-center gap-3 border border-[#D9D7D0] bg-white rounded-lg px-6 py-3 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] transition-colors mb-4">
           <GoogleGIcon /> Continue with Google
         </a>
-        <div className="flex items-center gap-3 mb-4"><div className="flex-1 h-px bg-[#E2E8F0]" /><span className="text-xs text-[#94A3B8] font-medium">or</span><div className="flex-1 h-px bg-[#E2E8F0]" /></div>
+        <div className="flex items-center gap-3 mb-4"><div className="flex-1 h-px bg-[#D9D7D0]" /><span className="text-xs text-[#59636E] font-medium">or</span><div className="flex-1 h-px bg-[#D9D7D0]" /></div>
 
         {mode === 'signin' ? (
           <form action={signInAction} className="flex flex-col gap-4" key="signin" onSubmit={() => { setLocalError(''); setSuccessMessage('') }}>
             <div className="relative">
               <label htmlFor="signin-email" className={labelClass}>Email</label>
-              <div className="relative"><Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+              <div className="relative"><Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#59636E]" aria-hidden="true" />
                 <input id="signin-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={inputClass} /></div>
             </div>
             <PasswordInput id="signin-password" name="password" autoComplete="current-password" placeholder="Enter your password" label="Password" valueToggle={[showSignInPassword, setShowSignInPassword]} />
@@ -142,12 +142,12 @@ export default function AuthCard({
           <form action={signUpAction} className="flex flex-col gap-4" key="signup" onSubmit={checkSignUp}>
             <div>
               <label htmlFor="signup-name" className={labelClass}>Full Name</label>
-              <div className="relative"><UserIcon className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+              <div className="relative"><UserIcon className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#59636E]" aria-hidden="true" />
                 <input id="signup-name" name="name" type="text" autoComplete="name" required minLength={2} placeholder="Jane Smith" className={inputClass} /></div>
             </div>
             <div>
               <label htmlFor="signup-email" className={labelClass}>Email</label>
-              <div className="relative"><Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+              <div className="relative"><Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#59636E]" aria-hidden="true" />
                 <input id="signup-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={inputClass} /></div>
             </div>
             <PasswordInput id="signup-password" name="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters + a number" label="Password" valueToggle={[showSignUpPassword, setShowSignUpPassword]} />
@@ -157,8 +157,8 @@ export default function AuthCard({
           </form>
         )}
 
-        <div className="flex items-center justify-center gap-2 text-xs text-[#64748B] mt-5"><ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#087F75]" aria-hidden="true" />Secure session; safe viewer access for new accounts.</div>
-        <p className="text-sm text-[#64748B] text-center mt-5">{mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
+        <div className="flex items-center justify-center gap-2 text-xs text-[#59636E] mt-5"><ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#087F75]" aria-hidden="true" />Secure session; safe viewer access for new accounts.</div>
+        <p className="text-sm text-[#59636E] text-center mt-5">{mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
           <button type="button" onClick={() => setMode(mode === 'signin' ? 'signup' : 'signin')} className="text-[#087F75] font-semibold hover:underline">{mode === 'signin' ? 'Create one' : 'Sign in instead'}</button></p>
       </div>
     </div>

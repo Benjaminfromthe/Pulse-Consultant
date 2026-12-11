@@ -7,9 +7,9 @@ import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import { logout } from '@/lib/logout'
 
 const roleBadgeClasses: Record<string, string> = {
-  'super-admin': 'bg-[#10243D] text-white',
+  'super-admin': 'bg-[#102337] text-white',
   editor: 'bg-[#087F75] text-white',
-  viewer: 'bg-[#F1F5F9] text-[#475569]',
+  viewer: 'bg-[#F1F5F9] text-[#59636E]',
 }
 
 const roleLabels: Record<string, string> = {
@@ -119,14 +119,14 @@ export default function SettingsForm({
       {/* Account info (read-only) */}
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-[#10243D] border-2 border-[#C5A15B] flex items-center justify-center shrink-0">
+          <div className="w-16 h-16 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0">
             <span className="text-xl font-bold text-white">{initials}</span>
           </div>
           <div className="min-w-0">
             {name && (
-              <h1 className="text-lg font-bold text-[#10243D] truncate">{name}</h1>
+              <h1 className="text-lg font-bold text-[#102337] truncate">{name}</h1>
             )}
-            <p className="text-sm text-[#64748B] truncate">{email}</p>
+            <p className="text-sm text-[#59636E] truncate">{email}</p>
             <span
               className={`inline-flex items-center gap-1 mt-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${roleBadgeClasses[role] ?? roleBadgeClasses.viewer}`}
             >
@@ -137,16 +137,16 @@ export default function SettingsForm({
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-sm">
-          <div className="rounded-lg bg-[#F5F7FA] p-4">
-            <dt className="font-semibold text-[#10243D]">Email</dt>
-            <dd className="text-[#64748B] mt-1 break-all">{email}</dd>
+          <div className="rounded-lg bg-[#F5F3EE] p-4">
+            <dt className="font-semibold text-[#102337]">Email</dt>
+            <dd className="text-[#59636E] mt-1 break-all">{email}</dd>
           </div>
-          <div className="rounded-lg bg-[#F5F7FA] p-4">
-            <dt className="font-semibold text-[#10243D]">Sign-in method</dt>
-            <dd className="text-[#64748B] mt-1">{signInMethod}</dd>
+          <div className="rounded-lg bg-[#F5F3EE] p-4">
+            <dt className="font-semibold text-[#102337]">Sign-in method</dt>
+            <dd className="text-[#59636E] mt-1">{signInMethod}</dd>
           </div>
         </dl>
-        <p className="text-xs text-[#94A3B8] mt-4">
+        <p className="text-xs text-[#59636E] mt-4">
           Email, role, and sign-in method are managed by the firm and cannot be
           changed here.
         </p>
@@ -154,8 +154,8 @@ export default function SettingsForm({
 
       {/* Update display name */}
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
-        <h2 className="text-lg font-bold text-[#10243D] mb-1">Display name</h2>
-        <p className="text-sm text-[#64748B] mb-5">
+        <h2 className="text-lg font-bold text-[#102337] mb-1">Display name</h2>
+        <p className="text-sm text-[#59636E] mb-5">
           The name shown in your account menu and comments.
         </p>
         <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3">
@@ -171,7 +171,7 @@ export default function SettingsForm({
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             autoComplete="name"
-            className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2.5 text-sm text-[#10243D] focus:outline-none focus:ring-2 focus:ring-[#087F75]/20 focus:border-[#087F75]"
+            className="flex-1 rounded-lg border border-[#D9D7D0] bg-white px-3 py-2.5 text-sm text-[#102337] focus:outline-none focus:ring-2 focus:ring-[#087F75]/20 focus:border-[#087F75]"
           />
           <button
             type="submit"
@@ -196,8 +196,8 @@ export default function SettingsForm({
 
       {/* Log out */}
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
-        <h2 className="text-lg font-bold text-[#10243D] mb-1">Session</h2>
-        <p className="text-sm text-[#64748B] mb-5">
+        <h2 className="text-lg font-bold text-[#102337] mb-1">Session</h2>
+        <p className="text-sm text-[#59636E] mb-5">
           Sign out of Pulse Consultant on this browser.
         </p>
         <button

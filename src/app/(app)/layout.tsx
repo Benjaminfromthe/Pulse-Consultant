@@ -21,7 +21,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const siteTitle =
-  'Pulse Consultant Ltd | Strategy. Capital. Growth.';
+  'Pulse Consultant | Strategy. Capital. Growth.';
 const siteDescription =
   'Independent Banking & Corporate Finance Strategy Advisor. Advisory across bank strategy transformation, corporate finance transactions, capital mobilization, and business development for institutional clients.';
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
     default: siteTitle,
-    template: '%s | Pulse Consultant Ltd',
+    template: '%s | Pulse Consultant',
   },
   description: siteDescription,
   keywords: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'investment advisory Africa',
     'corporate finance Nigeria',
   ],
-  authors: [{ name: 'Pulse Consultant Ltd' }],
+  authors: [{ name: 'Pulse Consultant' }],
   openGraph: {
     title: siteTitle,
     description: siteDescription,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     alternateLocale: ['fr_FR'],
     url: baseUrl,
-    siteName: 'Pulse Consultant Ltd',
+    siteName: 'Pulse Consultant',
   },
   twitter: {
     card: 'summary_large_image',

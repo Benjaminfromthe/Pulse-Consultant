@@ -20,7 +20,7 @@ export default function ConsultingServiceJsonLd({
     url: `${baseUrl}${url}`,
     provider: {
       '@type': 'Organization',
-      name: 'Pulse Consultant Ltd',
+      name: 'Pulse Consultant',
       url: baseUrl,
     },
     areaServed: {

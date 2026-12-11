@@ -14,14 +14,16 @@ import { logout } from '@/lib/logout'
 import { LogOut, ShieldCheck, UserRound } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Home',       href: '/' },
-  { label: 'About',      href: '/about' },
-  { label: 'Services',   href: '/services' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'Projects',   href: '/projects' },
-  { label: 'Team',       href: '/team' },
-  { label: 'Insights',   href: '/insights' },
-  { label: 'Contact',    href: '/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About the Advisor', href: '/about' },
+  { label: 'Advisory Services', href: '/services' },
+  { label: 'Clients & Sectors', href: '/industries' },
+  { label: 'Selected Experience', href: '/projects' },
+  { label: 'Advisory Approach', href: '/advisory-approach' },
+  { label: 'Insights & Perspectives', href: '/insights' },
+  { label: 'Professional Credentials', href: '/credentials' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Legal', href: '/legal' },
 ]
 
 export default function Header() {
@@ -65,7 +67,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#10243D] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#102337] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
         {/* ── Main nav row ── */}
         <div className="h-16 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
 
@@ -75,7 +77,7 @@ export default function Header() {
               <span className="text-lg font-bold text-white tracking-tight">
                 Pulse Consultant
               </span>
-              <span className="text-[10px] font-semibold text-[#C5A15B] uppercase tracking-widest hidden sm:block">
+              <span className="text-[10px] font-semibold text-[#C9AD76] uppercase tracking-widest hidden sm:block">
                 Strategic Advisory
               </span>
             </div>
@@ -89,13 +91,13 @@ export default function Header() {
                 href={link.href}
                 className={`px-3 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${
                   isActive(link.href)
-                    ? 'text-[#C5A15B]'
+                    ? 'text-[#C9AD76]'
                     : 'text-white/80 hover:text-white'
                 }`}
               >
                 {link.label}
                 {isActive(link.href) && (
-                  <span className="block h-0.5 bg-[#C5A15B] rounded-full mt-0.5" />
+                  <span className="block h-0.5 bg-[#C9AD76] rounded-full mt-0.5" />
                 )}
               </Link>
             ))}
@@ -117,7 +119,7 @@ export default function Header() {
               /* While the /api/users/me check is in flight, render a neutral
                  placeholder so authenticated users never see a "Sign In" flash. */
               <span
-                className="w-8 h-8 rounded-full bg-white/10 border-2 border-[#C5A15B]/40 animate-pulse"
+                className="w-8 h-8 rounded-full bg-white/10 border-2 border-[#C9AD76]/40 animate-pulse"
                 aria-hidden="true"
               />
             )}
@@ -127,7 +129,7 @@ export default function Header() {
               className="inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
               <Calendar className="w-4 h-4 shrink-0" />
-              Schedule Consultation
+              Discuss a Mandate
             </Link>
           </div>
 
@@ -144,7 +146,7 @@ export default function Header() {
             <button
               onClick={() => setOpen(!open)}
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="w-9 h-9 flex items-center justify-center text-white hover:text-[#C5A15B] transition-colors rounded"
+              className="w-9 h-9 flex items-center justify-center text-white hover:text-[#C9AD76] transition-colors rounded"
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -155,7 +157,7 @@ export default function Header() {
 
       {/* ── Mobile full-screen drawer ── */}
       {open && (
-        <div className="fixed inset-0 z-50 bg-[#10243D] flex flex-col">
+        <div className="fixed inset-0 z-50 bg-[#102337] flex flex-col">
           {/* Drawer header */}
           <div className="h-16 flex items-center justify-between px-6 border-b border-white/10">
             <span className="text-white font-bold text-base">Pulse Consultant</span>
@@ -177,7 +179,7 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className={`flex items-center justify-between py-3.5 px-3 text-base font-semibold rounded-lg mb-0.5 transition-colors ${
                   isActive(link.href)
-                    ? 'text-[#C5A15B] bg-white/5'
+                    ? 'text-[#C9AD76] bg-white/5'
                     : 'text-white/85 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -192,14 +194,14 @@ export default function Header() {
             {status === 'authenticated' && currentUser ? (
               <>
                 <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
-                  <span className="w-10 h-10 rounded-full bg-[#10243D] border-2 border-[#C5A15B] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0">
                     <span className="text-sm font-bold text-white">{userInitials}</span>
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-white truncate">
-                      {currentUser.name || currentUser.email || 'My Account'}
+                      {currentUser.name || currentUser.email || 'Settings'}
                     </p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#C5A15B]">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#C9AD76]">
                       {role === 'super-admin' ? 'Admin' : role === 'editor' ? 'Editor' : 'Member'}
                     </p>
                   </div>
@@ -208,7 +210,7 @@ export default function Header() {
                   <a
                     href="/admin"
                     onClick={() => setOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
                   >
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     Admin Dashboard
@@ -217,7 +219,7 @@ export default function Header() {
                 <Link
                   href="/settings"
                   onClick={() => setOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
                 >
                   <UserRound className="w-4 h-4 shrink-0" />
                   Settings
@@ -243,10 +245,10 @@ export default function Header() {
             ) : null}
             <a
               href={companyProfileUrl()}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
             >
               <Download className="w-4 h-4 shrink-0" />
-              Download Firm Profile
+              Executive Capability Profile
             </a>
             <Link
               href="/contact"
@@ -257,7 +259,7 @@ export default function Header() {
               className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
             >
               <Calendar className="w-4 h-4 shrink-0" />
-              Book Consultation
+              Discuss a Mandate
             </Link>
           </div>
         </div>

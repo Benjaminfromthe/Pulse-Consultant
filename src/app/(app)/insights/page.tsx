@@ -5,7 +5,7 @@ import InsightsClient from './InsightsClient'
 
 export const metadata = {
   title: 'Insights & Publications',
-  description: 'Articles, market analysis, and publications from Pulse Consultant Ltd.',
+  description: 'Articles, market analysis, and publications from Pulse Consultant.',
   alternates: { canonical: '/insights' },
 }
 
@@ -42,15 +42,15 @@ export default async function InsightsPage() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero */}
-      <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
+      <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <span>Home</span>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#C5A15B]">Insights</span>
+          <span className="text-[#C9AD76]">Insights</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <BookOpen className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Research &amp; Publications</span>
+          <BookOpen className="w-4 h-4 shrink-0 text-[#C9AD76]" />
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Research &amp; Publications</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">Insights &amp; Publications</h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">Strategic perspectives, market analysis, and publications from our consulting team.</p>
@@ -60,8 +60,8 @@ export default async function InsightsPage() {
       {featured.length > 0 && (
         <section className="w-full bg-surface px-margin-mobile py-space-xl md:px-margin-desktop">
           <div className="flex items-center gap-1 mb-space-md">
-            <Star className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Featured</span>
+            <Star className="w-4 h-4 shrink-0 text-[#C9AD76]" />
+            <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Featured</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
             {featured.map(ins => <InsightCard key={ins.slug} {...ins} />)}

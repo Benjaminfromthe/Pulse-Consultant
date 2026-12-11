@@ -5,7 +5,7 @@ export default function CTABannerSection() {
   return (
     <section
       className="py-20 md:py-24"
-      style={{background: 'linear-gradient(135deg, #10243D 0%, #0D3330 50%, #087F75 100%)',}}
+      style={{background: 'linear-gradient(135deg, #102337 0%, #0D3330 50%, #087F75 100%)',}}
     >
       <div className="section-container text-center">
         <div className="inline-block w-12 h-0.5 bg-gold mb-6" aria-hidden="true" />

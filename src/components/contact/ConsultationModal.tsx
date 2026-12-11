@@ -80,7 +80,7 @@ export default function ConsultationModal({
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-[#E2E8F0] flex-shrink-0 bg-white">
+        <div className="flex border-b border-[#D9D7D0] flex-shrink-0 bg-white">
           <button
             onClick={() => setActiveTab('book')}
             className={`flex-1 py-3.5 text-sm font-semibold transition-colors border-b-2 ${
@@ -117,7 +117,7 @@ export default function ConsultationModal({
         </div>
 
         {/* WhatsApp footer */}
-        <div className="border-t border-[#E2E8F0] px-6 py-4 bg-offwhite flex items-center gap-3 flex-shrink-0">
+        <div className="border-t border-[#D9D7D0] px-6 py-4 bg-offwhite flex items-center gap-3 flex-shrink-0">
           <span className="text-sm text-slate-500 flex-1">Prefer WhatsApp?</span>
           <a
             href={whatsappUrl}

@@ -156,15 +156,15 @@ export default async function ProjectsPage() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero section */}
-      <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
+      <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-          <span className="text-[#C5A15B]">Projects</span>
+          <span className="text-[#C9AD76]">Projects</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
-          <Award className="w-4 h-4 shrink-0 text-[#C5A15B]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C5A15B] font-semibold">Proven Track Record</span>
+          <Award className="w-4 h-4 shrink-0 text-[#C9AD76]" />
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Proven Track Record</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
           Projects &amp; Portfolio

@@ -5,7 +5,7 @@ import { sanitizeReturnTo } from '@/lib/returnTo'
 import AuthCard from '@/components/auth/AuthCard'
 
 export const metadata: Metadata = {
-  title: 'Sign Up | Pulse Consultant Ltd',
+  title: 'Sign Up | Pulse Consultant',
 }
 
 export default async function SignUpPage({

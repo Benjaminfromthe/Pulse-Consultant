@@ -47,7 +47,7 @@ export default function ProcessSection() {
           <div
             className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5"
             style={{background:
-                'repeating-linear-gradient(90deg, #C5A15B 0px, #C5A15B 12px, transparent 12px, transparent 24px)',}}
+                'repeating-linear-gradient(90deg, #C9AD76 0px, #C9AD76 12px, transparent 12px, transparent 24px)',}}
             aria-hidden="true"
           />
 
@@ -59,7 +59,7 @@ export default function ProcessSection() {
                   <div
                     className="lg:hidden absolute top-20 left-1/2 -translate-x-1/2 w-0.5 h-8"
                     style={{background:
-                        'repeating-linear-gradient(180deg, #C5A15B 0px, #C5A15B 6px, transparent 6px, transparent 12px)',}}
+                        'repeating-linear-gradient(180deg, #C9AD76 0px, #C9AD76 6px, transparent 6px, transparent 12px)',}}
                     aria-hidden="true"
                   />
                 )}

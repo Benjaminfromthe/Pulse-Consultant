@@ -85,7 +85,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA'
 
   const inputClass =
-    'border border-[#E2E8F0] rounded px-4 py-3 text-sm font-jakarta text-slate-800 w-full focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/15 transition-colors'
+    'border border-[#D9D7D0] rounded px-4 py-3 text-sm font-jakarta text-slate-800 w-full focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/15 transition-colors'
   const labelClass = 'block text-sm font-semibold text-navy mb-1.5 font-jakarta'
   const errorClass = 'text-red-500 text-xs mt-1'
 
@@ -165,7 +165,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
           <input
             id="phone"
             type="tel"
-            placeholder="+234 800 000 0000"
+            placeholder="Confidential inquiry"
             className={inputClass}
             {...register('phone')}
           />

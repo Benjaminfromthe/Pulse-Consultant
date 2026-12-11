@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function CaseStudiesLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
-      <body className="bg-[#F5F7FA] text-on-surface">{children}</body>
+      <body className="bg-[#F5F3EE] text-on-surface">{children}</body>
     </html>
   );
 }

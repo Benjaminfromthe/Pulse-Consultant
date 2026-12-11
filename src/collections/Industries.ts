@@ -4,7 +4,7 @@ export const Industries: CollectionConfig = {
   slug: 'industries',
   admin: {
     useAsTitle: 'name',
-    description: '5 priority industry sectors served by Pulse Consultant Ltd.',
+    description: '5 priority industry sectors served by Pulse Consultant.',
     defaultColumns: ['name', 'slug', 'status', 'updatedAt'],
   },
   access: { read: () => true },

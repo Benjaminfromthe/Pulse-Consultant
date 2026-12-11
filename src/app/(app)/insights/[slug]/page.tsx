@@ -95,13 +95,13 @@ export default async function InsightDetailPage({ params }: Props) {
       />
 
       {/* ── HERO ── */}
-      <section className="w-full bg-[#10243D] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
+      <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <Link href="/insights" className="hover:text-white transition-colors">Insights</Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <span className="text-[#C5A15B] line-clamp-1">{String(doc.title ?? '')}</span>
+          <span className="text-[#C9AD76] line-clamp-1">{String(doc.title ?? '')}</span>
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/20 text-primary-fixed font-label-sm text-label-sm uppercase tracking-wide mb-3">
           {String(doc.type || 'article').replace(/-/g, ' ')}
@@ -134,7 +134,7 @@ export default async function InsightDetailPage({ params }: Props) {
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
           <article className="lg:col-span-2">
             <div className="rounded-xl bg-surface-container-lowest shadow-sm p-space-lg">
-              <p className="font-body-lg text-body-lg text-[#10243D] font-semibold mb-space-md pb-space-md border-b border-surface-container">
+              <p className="font-body-lg text-body-lg text-[#102337] font-semibold mb-space-md pb-space-md border-b border-surface-container">
                 {String(doc.excerpt ?? '')}
               </p>
               <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -150,7 +150,7 @@ export default async function InsightDetailPage({ params }: Props) {
                   <User className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Author</span>
                 </div>
-                <p className="font-headline-sm text-headline-sm text-[#10243D]">{String(author.fullName || '')}</p>
+                <p className="font-headline-sm text-headline-sm text-[#102337]">{String(author.fullName || '')}</p>
                 <p className="font-body-sm text-body-sm text-primary mb-space-xs">{String(author.title || '')}</p>
                 {author.shortBio != null && (
                   <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{String(author.shortBio)}</p>
@@ -158,7 +158,7 @@ export default async function InsightDetailPage({ params }: Props) {
               </div>
             )}
             <Link href="/insights"
-              className="flex items-center justify-center gap-2 bg-[#10243D] text-white font-label-md text-label-md py-space-sm px-space-md rounded hover:bg-[#10243D]/90 transition-colors">
+              className="flex items-center justify-center gap-2 bg-[#102337] text-white font-label-md text-label-md py-space-sm px-space-md rounded hover:bg-[#102337]/90 transition-colors">
               <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               Back to Insights
             </Link>

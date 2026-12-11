@@ -35,7 +35,7 @@ export default function SignOutButton({
           type="button"
           onClick={handleSignOut}
           disabled={pending}
-          className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C5A15B] text-[#C5A15B] font-semibold rounded-lg hover:bg-[#C5A15B]/10 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
           {pending ? 'Logging out�' : 'Log Out'}
@@ -57,7 +57,7 @@ export default function SignOutButton({
         {pending ? 'Logging out�' : 'Log Out'}
       </button>
       {feedback && (
-        <p className="text-sm text-[#64748B]" role="status">
+        <p className="text-sm text-[#59636E]" role="status">
           {feedback}
         </p>
       )}

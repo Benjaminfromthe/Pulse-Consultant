@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-export const metadata = { title: 'My Account | Pulse Consultant Ltd' }
+export const metadata = { title: 'My Account | Pulse Consultant' }
 
 // Account settings now live at /settings — /account redirects there so
 // existing links keep working (and unauthenticated users get bounced to

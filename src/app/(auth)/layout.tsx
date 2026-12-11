@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={jakarta.variable}>
-      <body className="bg-[#F5F7FA] min-h-dvh flex flex-col">
+      <body className="bg-[#F5F3EE] min-h-dvh flex flex-col">
         {/* Slim brand bar */}
-        <header className="h-12 bg-[#10243D] flex items-center justify-between px-6 shrink-0">
+        <header className="h-12 bg-[#102337] flex items-center justify-between px-6 shrink-0">
           <Link href="/" className="flex flex-col leading-tight">
             <span className="text-sm font-bold text-white tracking-tight">
               Pulse Consultant
             </span>
-            <span className="text-[9px] font-semibold text-[#C5A15B] uppercase tracking-widest">
+            <span className="text-[9px] font-semibold text-[#C9AD76] uppercase tracking-widest">
               Strategic Advisory
             </span>
           </Link>
@@ -47,8 +47,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </main>
 
-        <footer className="py-2 text-center text-xs text-[#94A3B8]">
-          © 2026 Pulse Consultant Ltd ·{' '}
+        <footer className="py-2 text-center text-xs text-[#59636E]">
+          © 2026 Pulse Consultant ·{' '}
           <Link href="/contact" className="hover:text-[#087F75] transition-colors">
             Contact
           </Link>
