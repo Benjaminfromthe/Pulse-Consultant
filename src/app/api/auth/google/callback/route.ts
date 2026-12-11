@@ -152,14 +152,14 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     userId    = doc.id as string | number
     userRole  = typeof doc.role === 'string' ? doc.role : 'viewer'
     userEmail = typeof doc.email === 'string' ? doc.email : email
-    // Link Google ID if not already set (non-fatal)
+    // Link Google ID if not already set (non-fatal, skipped if column missing)
     if (!doc.googleId) {
       payloadClient.update({
         collection: 'users',
         id: userId,
         data: { googleId: googleSub } as Record<string, unknown>,
         overrideAccess: true,
-      }).catch((e: unknown) => console.warn('[google-oauth] googleId update failed:', e))
+      }).catch(() => { /* googleId column may not exist — non-fatal */ })
     }
   } else {
     // 4c. New user — create with role 'viewer'
@@ -167,7 +167,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     try {
       const created = await payloadClient.create({
         collection: 'users',
-        data: { name, email, password, role: 'viewer', googleId: googleSub } as Record<string, unknown>,
+        data: { name, email, password, role: 'viewer' } as Record<string, unknown>,
         overrideAccess: true,
         depth: 0,
       }) as Record<string, unknown>
