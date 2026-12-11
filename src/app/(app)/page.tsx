@@ -94,45 +94,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Boardroom image */}
-        <div className="relative w-full rounded-xl overflow-hidden shadow-xl bg-surface-container-high">
-          <div className="h-1 w-full bg-gradient-to-r from-tertiary-fixed-dim via-tertiary to-primary-container"></div>
-          <div className="relative w-full aspect-[4/3] bg-surface-container-high">
-            <Image
-              src="/images/hero-Cross-Border-advisory.svg"
-              alt="Senior advisors in a modern boardroom reviewing growth, capital, and regional strategy"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 720px"
-              className="object-cover object-center"
-            />
-            {/* Gradient scrim */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102337]/90 via-[#102337]/30 to-transparent"></div>
-
-            {/* Cross-Border Mandate pill */}
-            <div className="absolute top-space-sm right-space-sm px-space-sm py-1 rounded-full bg-[#102337]/80 backdrop-blur-md text-surface-container-lowest flex items-center gap-1.5 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-ping"></span>
-              <span className="font-label-sm text-label-sm text-tertiary-fixed-dim tracking-wide font-medium">
-                Cross-Border Strategic Advisory
-              </span>
-            </div>
-
-            {/* Bottom metric pill */}
-            <div className="absolute bottom-space-sm inset-x-space-sm p-space-sm rounded-lg bg-[#102337]/95 backdrop-blur-lg shadow-lg flex items-center gap-space-sm">
-              <div className="w-10 h-10 rounded bg-tertiary/20 flex items-center justify-center shrink-0">
-                <Landmark className="w-6 h-6 shrink-0 text-[#C9AD76]" />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-headline-sm text-headline-sm text-tertiary-fixed-dim font-bold leading-tight truncate">
-                  Independent Banking Advisor
-                </span>
-                <span className="font-label-sm text-label-sm text-secondary-fixed-dim leading-snug">
-                  Banking Strategy · Corporate Finance · Capital Mobilization
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* 10-second platform showcase */}
+        <ShowcaseVideo poster="/images/hero-pan-african-advisory.svg" />
       </section>
 
       {/* ── SECTION 3: METRICS RIBBON ── */}
@@ -578,7 +541,6 @@ export default function HomePage() {
 
       <BankingAdvisoryBlueprint />
 
-      <section className="w-full px-margin-mobile py-space-xl bg-surface-container-lowest"><ShowcaseVideo /></section>
 
       {/* ── SECTION 8: CONSULTATION FORM ── */}
       <section

@@ -112,7 +112,7 @@ export default function AboutPage() {
           </div>
           <div className="relative rounded-xl overflow-hidden bg-surface-container-high min-h-[280px]">
             <Image
-              src="/images/hero-Cross-Border-advisory.svg"
+              src="/images/hero-pan-african-advisory.svg"
               alt="Senior advisors in a modern boardroom reviewing strategic plans"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

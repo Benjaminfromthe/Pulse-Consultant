@@ -15,6 +15,14 @@ import { LogOut, ShieldCheck, UserRound } from 'lucide-react'
 
 const navLinks = [
   { label: 'Home', href: '/' },
+  { label: 'Advisory', href: '/services' },
+  { label: 'Experience', href: '/projects' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'Contact', href: '/contact' },
+]
+
+const blueprintLinks = [
+  { label: 'Home', href: '/' },
   { label: 'About the Advisor', href: '/about' },
   { label: 'Advisory Services', href: '/services' },
   { label: 'Clients & Sectors', href: '/industries' },
@@ -28,6 +36,7 @@ const navLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const { status, user: currentUser, clearUser } = useAuthSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -84,23 +93,21 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-0.5">
+          <nav className="hidden md:flex items-center gap-0.5 flex-1 min-w-0 max-w-[56vw] overflow-visible" aria-label="Primary">
             {navLinks.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${
-                  isActive(link.href)
-                    ? 'text-[#C9AD76]'
-                    : 'text-white/80 hover:text-white'
-                }`}
-              >
+              <Link key={link.href} href={link.href} className={`px-2.5 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${isActive(link.href) ? 'text-[#C9AD76]' : 'text-white/80 hover:text-white'}`}>
                 {link.label}
-                {isActive(link.href) && (
-                  <span className="block h-0.5 bg-[#C9AD76] rounded-full mt-0.5" />
-                )}
+                {isActive(link.href) && (<span className="block h-0.5 bg-[#C9AD76] rounded-full mt-0.5" />)}
               </Link>
             ))}
+            <div className="relative">
+              <button type="button" onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen} className="px-2.5 py-2 text-sm font-semibold rounded text-white/80 hover:text-white whitespace-nowrap">More</button>
+              {moreOpen && (
+                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-[#D9D7D0] bg-white shadow-xl p-1.5 z-50" role="menu">
+                  {blueprintLinks.map(link=><Link key={link.href} href={link.href} onClick={() => setMoreOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-[#102337] hover:bg-[#F5F3EE]" role="menuitem">{link.label}</Link>)}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Desktop CTA + auth */}
@@ -172,7 +179,7 @@ export default function Header() {
 
           {/* Nav links */}
           <nav className="flex flex-col px-4 py-4 flex-1 overflow-y-auto">
-            {navLinks.map(link => (
+            {blueprintLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
