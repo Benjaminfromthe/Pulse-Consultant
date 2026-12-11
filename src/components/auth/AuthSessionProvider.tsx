@@ -55,7 +55,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     const epoch = ++epochRef.current
     try {
-      const r = await fetch('/api/users/me', { credentials: 'include', cache: 'no-store' })
+      const r = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' })
       const data: Record<string, unknown> | null = r.ok ? await r.json() : null
       if (epoch !== epochRef.current) return
       if (data?.user && typeof data.user === 'object') {
