@@ -12,6 +12,7 @@ import { Insights } from './collections/Insights'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { Inquiries } from './collections/Inquiries'
+import { Bookings } from './collections/Bookings'
 import { cloudinaryMediaStorage } from './lib/storage'
 
 const filename = fileURLToPath(import.meta.url)
@@ -84,7 +85,7 @@ export default buildConfig({
       titleSuffix: '— Pulse Consultant CMS',
     },
   },
-  collections: [Users, Media, Services, Industries, CaseStudies, TeamMembers, Insights, Inquiries],
+  collections: [Users, Media, Services, Industries, CaseStudies, TeamMembers, Insights, Inquiries, Bookings],
   editor: lexicalEditor(),
   // Keep the fallback so `next build` (which runs NODE_ENV=production without .env.local) succeeds
   // without Supabase credentials. Override PAYLOAD_SECRET in .env.local and on Vercel.

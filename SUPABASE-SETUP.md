@@ -45,8 +45,7 @@ CLOUDINARY_API_SECRET=<cloudinary-api-secret>
 # PAYLOAD_DB_PUSH=true
 ```
 
-Keep the existing Resend / Turnstile / Cal.com / WhatsApp values. Turnstile ships with Cloudflare's always-pass test keys so it works without setup.
-
+Keep the existing Resend / Cal.com / WhatsApp values. No Cloudflare Turnstile is required.
 ---
 
 ## 3. Create the database schema + seed — choose your Node path

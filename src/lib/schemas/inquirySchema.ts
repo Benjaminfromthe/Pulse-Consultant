@@ -29,7 +29,6 @@ export const inquirySchema = z.object({
     { error: () => 'Please select your industry sector' }
   ),
   message: z.string().min(20, 'Please describe your business challenge (min 20 characters)'),
-  turnstileToken: z.string().min(1, 'Please complete the security check'),
 })
 
 export type InquiryFormData = z.infer<typeof inquirySchema>

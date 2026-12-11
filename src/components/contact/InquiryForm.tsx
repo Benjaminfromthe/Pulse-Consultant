@@ -16,52 +16,6 @@ const initialState: import('@/app/actions/submitInquiry').SubmitInquiryState = {
   message: '',
 }
 
-function TurnstileWidget({
-  siteKey,
-  onToken,
-}: {
-  siteKey: string
-  onToken: (token: string) => void
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const rendered = useRef(false)
-
-  useEffect(() => {
-    if (rendered.current || !ref.current) return
-    rendered.current = true
-
-    if (!document.getElementById('cf-turnstile-script')) {
-      const script = document.createElement('script')
-      script.id = 'cf-turnstile-script'
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-      script.async = true
-      script.defer = true
-      document.head.appendChild(script)
-    }
-
-    const render = () => {
-      const w = window as unknown as Record<string, unknown>
-      if (w.turnstile && ref.current) {
-        ;(
-          w.turnstile as {
-            render: (el: HTMLElement, opts: Record<string, unknown>) => void
-          }
-        ).render(ref.current, {
-          sitekey: siteKey,
-          callback: onToken,
-          theme: 'light',
-          size: 'normal',
-        })
-      } else {
-        setTimeout(render, 300)
-      }
-    }
-    render()
-  }, [siteKey, onToken])
-
-  return <div ref={ref} />
-}
-
 interface InquiryFormProps {
   prefilledService?: string
 }
@@ -73,7 +27,6 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors },
   } = useForm<InquiryFormData>({
     resolver: zodResolver(inquirySchema),
@@ -81,8 +34,6 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
       service: (prefilledService as InquiryFormData['service']) || undefined,
     },
   })
-
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA'
 
   const inputClass =
     'border border-[#D9D7D0] rounded px-4 py-3 text-sm font-jakarta text-slate-800 w-full focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/15 transition-colors'
@@ -242,16 +193,6 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
         />
         {(errors.message || state.errors?.message) && (
           <p className={errorClass}>{errors.message?.message || state.errors?.message?.[0]}</p>
-        )}
-      </div>
-
-      <div className="mb-6">
-        <TurnstileWidget siteKey={siteKey} onToken={(token) => setValue('turnstileToken', token)} />
-        <input type="hidden" {...register('turnstileToken')} />
-        {(errors.turnstileToken || state.errors?.turnstileToken) && (
-          <p className={errorClass}>
-            {errors.turnstileToken?.message || state.errors?.turnstileToken?.[0]}
-          </p>
         )}
       </div>
 

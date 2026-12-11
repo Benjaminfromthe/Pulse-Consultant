@@ -451,3 +451,20 @@ html[data-reduce-motion="true"] .interactive-bg { display: none; }
 html[data-density="compact"] .card-hover { transition-duration: 180ms; }
 
 
+
+
+/* Stronger scannable hover + keyboard focus + subtle preview */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="menuitem"]:focus-visible {
+  outline: 2px solid #C9AD76;
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.25); }
+.card-hover:hover,.card-hover:focus-within { border-color: rgba(201,173,118,0.55); }
+.card-hover:focus-visible { outline: 2px solid #C9AD76; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  a,button,.card-hover,.card-hover * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .card-hover:hover,.card-hover:focus-within { transform: none; }
+}
+
+

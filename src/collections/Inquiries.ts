@@ -49,12 +49,6 @@ export const Inquiries: CollectionConfig = {
     },
     { name: 'message', type: 'textarea', required: true, label: 'Message' },
     {
-      name: 'turnstileVerified',
-      type: 'checkbox',
-      defaultValue: true,
-      admin: { readOnly: true, description: 'Cloudflare Turnstile token verified at submission.' },
-    },
-    {
       name: 'status',
       type: 'select',
       options: [

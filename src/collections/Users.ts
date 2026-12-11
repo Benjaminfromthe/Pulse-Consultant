@@ -44,6 +44,8 @@ export const Users: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text', required: true },
+    { name: 'photo', type: 'upload', relationTo: 'media', label: 'Profile picture' },
+    { name: 'phone', type: 'text', label: 'Phone number' },
     {
       name: 'role',
       type: 'select',

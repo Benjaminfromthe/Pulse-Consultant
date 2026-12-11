@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { LogOut, Save, ShieldCheck } from 'lucide-react'
+import { Camera, LogOut, Save, ShieldCheck, Trash2 } from 'lucide-react'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import { logout } from '@/lib/logout'
 
@@ -46,66 +46,46 @@ export default function SettingsForm({
     : (email || 'U').slice(0, 2).toUpperCase()
 
   const [displayName, setDisplayName] = useState(name)
+  const [displayEmail, setDisplayEmail] = useState(email)
+  const [phone, setPhone] = useState(typeof user.phone === 'string' ? user.phone : '')
+  const [photoId, setPhotoId] = useState(() => { const ph=user.photo; if(!ph) return ''; if(typeof ph==='string'||typeof ph==='number') return String(ph); if(typeof ph==='object' && 'id' in ph) return String((ph as {id:string|number}).id); return '' })
+  const [photoUploading, setPhotoUploading] = useState(false)
+  const photoObj = user.photo && typeof user.photo==='object' ? user.photo as { url?: string } : null
+  const photoUrl = photoObj?.url || ''
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(displayEmail.trim())
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setError('')
-    setMessage('')
-    const trimmed = displayName.trim()
-    if (!trimmed) {
-      setError('Display name cannot be empty.')
-      return
-    }
-    if (trimmed === name) {
-      setMessage('Display name is already up to date.')
-      return
-    }
-    if (!userId) {
-      setError('User id missing — cannot save.')
-      return
-    }
+    e.preventDefault(); setError(''); setMessage('')
+    const trimmed = displayName.trim(); const emailTrimmed = displayEmail.trim(); const phoneTrimmed = phone.trim()
+    if (!trimmed) { setError('Display name cannot be empty.'); return }
+    if (!emailValid) { setError('Enter a valid email address.'); return }
+    if (!userId) { setError('User id missing; cannot save.'); return }
+    const unchanged = trimmed === name && emailTrimmed === email && phoneTrimmed === (typeof user.phone === 'string' ? user.phone : phoneTrimmed) && !!photoId
+    if (trimmed === name && emailTrimmed === email) { /* still allow photo/phone checks below */ }
+    if (unchanged) { setMessage('Profile is already up to date.'); return }
     setPending(true)
     try {
-      const res = await fetch(`/api/users/${encodeURIComponent(userId)}`, {
-        method: 'PATCH',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        // Only the safe profile field is sent — role, email, password, and
-        // googleId are never editable from this form.
-        body: JSON.stringify({ name: trimmed }),
-      })
-      if (!res.ok) {
-        let msg = 'Could not update display name.'
-        try {
-          const json = (await res.json()) as Record<string, unknown>
-          const errs = Array.isArray(json?.errors)
-            ? (json.errors as Record<string, unknown>[])
-            : []
-          msg =
-            errs
-              .map((err) => String(err?.message || ''))
-              .filter(Boolean)
-              .join(' ') || (typeof json?.message === 'string' ? json.message : msg)
-        } catch {
-          /* keep default message */
-        }
-        setError(msg)
-        return
-      }
-      setMessage('Display name saved.')
-      // Refresh the session context first so the header pill (client state)
-      // picks up the new name, then the router so this page re-renders.
-      void refreshSession()
-      router.refresh()
-    } catch {
-      setError('Network error. Please try again.')
-    } finally {
-      setPending(false)
-    }
+      const res = await fetch(`/api/users/${encodeURIComponent(userId)}`, { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name: trimmed, email: emailTrimmed, phone: phoneTrimmed || null, photo: photoId || null }) }) // never send role/password/googleId/privileged fields
+      if (!res.ok) { let msg='Could not update profile.'; try{const json=await res.json();const errs=Array.isArray(json?.errors)?json.errors:[];msg=errs.map((x:{message?:string})=>String(x?.message||'')).filter(Boolean).join(' ')||json?.message||msg}catch{} setError(String(msg)); return }
+      setMessage('Profile saved.'); void refreshSession(); router.refresh()
+    } catch { setError('Network error. Please try again.') } finally { setPending(false) }
   }
+
+  async function uploadPhoto(file: File | null) {
+    if (!file) return; setError(''); setMessage(''); setPhotoUploading(true)
+    try {
+      const fd=new FormData(); fd.append('file',file); fd.append('alt',`Profile photo for ${name||email||'user'}`); fd.append('category','team-avatar')
+      const res=await fetch('/api/media',{method:'POST',credentials:'include',body:fd}); if(!res.ok){setError('Could not upload profile picture.');return}
+      const json=await res.json(); const doc=json?.doc||json; const id=doc?.id; if(id===undefined||id===null){setError('Upload did not return a media id.');return}
+      const patch=await fetch(`/api/users/${encodeURIComponent(userId)}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({photo:String(id)})}); if(!patch.ok){setError('Photo uploaded but could not attach it.');return}
+      setPhotoId(String(id));setMessage('Profile picture updated.');void refreshSession();router.refresh()
+    } catch{setError('Network error while uploading picture.')} finally{setPhotoUploading(false)}
+  }
+
+  async function removePhoto(){ if(!userId)return; setPhotoId(''); try{await fetch(`/api/users/${encodeURIComponent(userId)}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({photo:null})});setMessage('Profile picture removed.');void refreshSession();router.refresh()}catch{setError('Could not remove picture.')} }
 
   function handleLogOut() {
     if (pending) return
@@ -119,8 +99,8 @@ export default function SettingsForm({
       {/* Account info (read-only) */}
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0">
-            <span className="text-xl font-bold text-white">{initials}</span>
+          <div className="w-16 h-16 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0 overflow-hidden">
+            {photoId && photoUrl ? <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" /> : <span className="text-xl font-bold text-white">{initials}</span>}
           </div>
           <div className="min-w-0">
             {name && (
@@ -154,25 +134,21 @@ export default function SettingsForm({
 
       {/* Update display name */}
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
-        <h2 className="text-lg font-bold text-[#102337] mb-1">Display name</h2>
+        <h2 className="text-lg font-bold text-[#102337] mb-1">Profile details</h2>
+        <div className="flex items-center gap-3 mb-5">
+          <label className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] cursor-pointer"><Camera className="w-4 h-4 shrink-0" aria-hidden="true"/>Upload photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml" className="sr-only" onChange={(e)=>void uploadPhoto(e.target.files?.[0]||null)} disabled={photoUploading}/></label>
+          {photoId && <button type="button" onClick={()=>void removePhoto()} className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"><Trash2 className="w-4 h-4 shrink-0" aria-hidden="true"/>Remove</button>}
+          {photoUploading && <span className="text-sm text-[#59636E]">Uploading�</span>}
+        </div>
         <p className="text-sm text-[#59636E] mb-5">
           The name shown in your account menu and comments.
         </p>
         <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3">
-          <label htmlFor="display-name" className="sr-only">
-            Display name
-          </label>
-          <input
-            id="display-name"
-            name="name"
-            type="text"
-            required
-            minLength={2}
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            autoComplete="name"
-            className="flex-1 rounded-lg border border-[#D9D7D0] bg-white px-3 py-2.5 text-sm text-[#102337] focus:outline-none focus:ring-2 focus:ring-[#087F75]/20 focus:border-[#087F75]"
-          />
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label className="text-sm font-semibold text-[#102337]">Display name<input name="name" type="text" required minLength={2} value={displayName} onChange={(e)=>setDisplayName(e.target.value)} autoComplete="name" className="mt-1.5 w-full rounded-lg border border-[#D9D7D0] bg-white px-3 py-2.5 text-sm text-[#102337] focus:outline-none focus:ring-2 focus:ring-[#087F75]/20" /></label>
+            <label className="text-sm font-semibold text-[#102337]">Email<input name="email" type="email" required value={displayEmail} onChange={(e)=>setDisplayEmail(e.target.value)} autoComplete="email" className="mt-1.5 w-full rounded-lg border border-[#D9D7D0] bg-white px-3 py-2.5 text-sm text-[#102337] focus:outline-none focus:ring-2 focus:ring-[#087F75]/20" /></label>
+            <label className="text-sm font-semibold text-[#102337] md:col-span-2">Phone number<input name="phone" type="tel" value={phone} onChange={(e)=>setPhone(e.target.value)} autoComplete="tel" className="mt-1.5 w-full rounded-lg border border-[#D9D7D0] bg-white px-3 py-2.5 text-sm text-[#102337] focus:outline-none focus:ring-2 focus:ring-[#087F75]/20" /></label>
+          </div>
           <button
             type="submit"
             disabled={pending}

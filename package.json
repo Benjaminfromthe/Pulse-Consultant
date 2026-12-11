@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.8",
-    "@marsidev/react-turnstile": "^1.6.3",
     "@payloadcms/db-postgres": "^3.94.1",
     "@payloadcms/next": "^3.94.1",
     "@payloadcms/plugin-cloud-storage": "^3.94.1",

@@ -9,23 +9,6 @@ export type SubmitInquiryState = {
   errors?: Record<string, string[]>
 }
 
-async function verifyTurnstile(token: string): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY
-  if (!secret) return true
-
-  try {
-    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret, response: token }),
-    })
-    const data = (await res.json()) as { success: boolean }
-    return data.success
-  } catch {
-    return false
-  }
-}
-
 export async function submitInquiry(
   _prevState: SubmitInquiryState,
   formData: FormData
@@ -38,7 +21,6 @@ export async function submitInquiry(
     service: formData.get('service'),
     sector: formData.get('sector'),
     message: formData.get('message'),
-    turnstileToken: formData.get('cf-turnstile-response') || formData.get('turnstileToken'),
   }
 
   const result = inquirySchema.safeParse(raw)
@@ -47,15 +29,6 @@ export async function submitInquiry(
       success: false,
       message: 'Please correct the errors below.',
       errors: result.error.flatten().fieldErrors as Record<string, string[]>,
-    }
-  }
-
-  const turnstileValid = await verifyTurnstile(result.data.turnstileToken)
-  if (!turnstileValid) {
-    return {
-      success: false,
-      message: 'Security check failed. Please try again.',
-      errors: { turnstileToken: ['Security verification failed'] },
     }
   }
 
@@ -73,7 +46,6 @@ export async function submitInquiry(
         service: result.data.service,
         sector: result.data.sector,
         message: result.data.message,
-        turnstileVerified: true,
         status: 'new',
         source: 'contact-page',
       },

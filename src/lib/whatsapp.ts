@@ -1,5 +1,5 @@
 export function buildWhatsAppUrl(service?: string, name?: string): string {
-  const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '2348000000000'
+  const phone = '250785467526'
 
   let message = 'Hello, I would like to schedule a consultation with Pulse Consultant.'
 

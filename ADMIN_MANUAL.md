@@ -199,7 +199,7 @@ The **Contact** page lets visitors send an inquiry. Each submission is delivered
 
 - **Where emails come from:** Resend. Log in at **resend.com** with the company account to see delivery history.
 - **Change the notification email:** the destination is set by `RESEND_TO_EMAIL` and the sender by `RESEND_FROM_EMAIL`. Ask your technical contact to update these in the server environment (the `.env` file). The same applies to `RESEND_API_KEY`.
-- **Spam protection:** Cloudflare Turnstile blocks most automated spam before it reaches you.
+- **Spam protection:** Honeypot + server-side validation; no Cloudflare Turnstile.
 - **Replying:** reply from your normal inbox — the message's "reply-to" is already the visitor's email.
 
 There is no inbox inside the CMS; inquiries arrive in the email inbox you already use.

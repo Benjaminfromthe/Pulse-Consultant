@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Calendar, ChevronRight, Lock, Mail, MessageCircle, ShieldCheck } from 'lucide-react'
 import InquiryForm from '@/components/contact/InquiryForm'
-import CalWidget from '@/components/contact/CalWidget'
+import CalendarBooking from '@/components/contact/CalendarBooking'
 
 export const metadata: Metadata = {
   title: 'Confidential Mandate Inquiry',
@@ -33,7 +33,7 @@ export default function ContactPage() {
 
       <section id="inquiry-form" className="w-full bg-surface px-margin-mobile py-space-2xl md:px-margin-desktop"><div className="max-w-4xl mx-auto rounded-2xl border border-[#D9D7D0] bg-white shadow-md p-space-lg"><div className="flex items-center gap-2 mb-2"><MessageCircle className="w-4 h-4 shrink-0 text-[#102337]" aria-hidden="true" /><h2 className="font-headline-sm text-headline-sm text-[#102337]">Send an Inquiry</h2></div><p className="text-sm text-[#59636E] mb-space-md">Describe the challenge, role, objectives, timeline, and preferred confidentiality terms.</p><Suspense fallback={<div className="animate-pulse h-96 bg-[#F5F3EE] rounded-lg" />}><InquiryForm /></Suspense></div></section>
 
-      <section id="schedule" className="w-full bg-surface-container-low px-margin-mobile py-space-2xl md:px-margin-desktop"><div className="max-w-4xl mx-auto"><div className="text-center mb-space-xl"><Calendar className="w-4 h-4 mx-auto shrink-0 text-[#C9AD76]" aria-hidden="true" /><h2 className="mt-3 font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold">Book a Strategy Call</h2><p className="text-sm text-[#59636E] mt-2">Select a time for a confidential discussion with senior advisory leadership.</p></div><div className="rounded-xl bg-white border border-[#D9D7D0] shadow-md p-space-md"><Suspense fallback={<div className="h-96 animate-pulse bg-[#F5F3EE] rounded-lg" />}><CalWidget /></Suspense></div></div></section>
+      <section id="schedule" className="w-full bg-surface-container-low px-margin-mobile py-space-2xl md:px-margin-desktop"><div className="max-w-4xl mx-auto"><div className="text-center mb-space-xl"><Calendar className="w-4 h-4 mx-auto shrink-0 text-[#C9AD76]" aria-hidden="true" /><h2 className="mt-3 font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold">Book a Strategy Call</h2><p className="text-sm text-[#59636E] mt-2">Select a time for a confidential discussion with senior advisory leadership.</p></div><div className="rounded-xl bg-white border border-[#D9D7D0] shadow-md p-space-md"><Suspense fallback={<div className="h-96 animate-pulse bg-[#F5F3EE] rounded-lg" />}><CalendarBooking /></Suspense></div></div></section>
     </div>
   )
 }

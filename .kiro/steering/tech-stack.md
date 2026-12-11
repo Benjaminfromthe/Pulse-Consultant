@@ -78,7 +78,6 @@
 | Service | Env var prefix | Purpose |
 |---|---|---|
 | **Resend** | `RESEND_*` | Email notifications from contact form |
-| **Cloudflare Turnstile** | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Spam protection on InquiryForm |
 | **Cal.com** | `NEXT_PUBLIC_CAL_LINK` | Embedded scheduling widget |
 | **WhatsApp** | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Click-to-chat FAB |
 | **Google Analytics / Plausible** | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Optional analytics (disabled if unset) |
