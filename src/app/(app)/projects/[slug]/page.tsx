@@ -173,14 +173,14 @@ export default async function ProjectDetailPage({ params }: Props) {
       {/* ── CHALLENGE + SCOPE ── */}
       <section className="w-full bg-surface px-margin-mobile py-space-xl md:px-margin-desktop">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg max-w-4xl mx-auto">
-          <div className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
+          <div className="card-hover p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
             <div className="flex items-center gap-1 mb-space-sm">
               <CircleAlert className="w-4 h-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
               <h2 className="font-headline-sm text-headline-sm text-[#102337]">Challenge</h2>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{renderField(engagement.businessChallenge)}</p>
           </div>
-          <div className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
+          <div className="card-hover p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
             <div className="flex items-center gap-1 mb-space-sm">
               <ClipboardList className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
               <h2 className="font-headline-sm text-headline-sm text-[#102337]">Role</h2>
@@ -233,7 +233,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           {metrics.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-sm mb-space-md">
               {metrics.map((m, i) => (
-                <div key={i} className="relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm text-center overflow-hidden">
+                <div key={i} className="card-hover relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm text-center overflow-hidden">
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C9AD76]" />
                   <span className="font-headline-lg-mobile text-headline-lg-mobile text-[#C9AD76] font-bold block leading-none">{typeof m.value === 'string' ? m.value : ''}</span>
                   <span className="font-label-md text-label-md text-[#102337] font-semibold block mt-1">{typeof m.metric === 'string' ? m.metric : ''}</span>

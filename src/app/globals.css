@@ -376,19 +376,94 @@ html {
 
 .interactive-bg { pointer-events: none; }
 
+@property --pc-spot {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 .card-hover {
-  transform: translateZ(0);
+  position: relative;
+  --pc-spot: 0;
+  /* Ambient gold survey grid plus a cursor-following spotlight
+     (coordinates written by <CardSpotlight />). */
+  background-image:
+    radial-gradient(240px circle at var(--pc-mx, 50%) var(--pc-my, 35%), rgb(201 173 118 / var(--pc-spot)), transparent 62%),
+    linear-gradient(rgba(201, 173, 118, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 173, 118, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  background-position: 0 0;
   transition:
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms ease;
-  will-change: transform;
-  backface-visibility: hidden;
+    border-color 260ms ease,
+    opacity 300ms ease,
+    filter 300ms ease,
+    --pc-spot 320ms ease;
 }
+
+/* Ambient live indicator: a slow gold-to-teal sweep along the card's edge. */
+.card-hover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 173, 118, 0.5) 28%, #C9AD76 50%, #087F75 72%, transparent 100%);
+  background-size: 200% 100%;
+  background-position: 180% 0;
+  opacity: 0.35;
+  animation: pc-card-scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 300ms ease, height 300ms ease;
+}
+
 .card-hover:hover,
 .card-hover:focus-within {
-  transform: translateY(-4px) scale(1.012);
-  box-shadow: 0 18px 40px -12px rgba(16,36,61,0.18), 0 6px 14px -4px rgba(16,36,61,0.10);
+  --pc-spot: 0.18;
+  transform: translateY(-4px);
+  border-color: rgba(201, 173, 118, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(201, 173, 118, 0.5),
+    0 20px 40px -14px rgba(16, 36, 61, 0.2),
+    0 8px 16px -8px rgba(16, 36, 61, 0.12);
+  z-index: 2;
+}
+
+.card-hover:hover::after,
+.card-hover:focus-within::after {
+  opacity: 0.95;
+  height: 3px;
+  animation-duration: 2.4s;
+}
+
+.card-hover:focus-visible,
+.card-hover:has(:focus-visible) {
+  outline: none;
+  --pc-spot: 0.22;
+  transform: translateY(-4px);
+  border-color: #C9AD76;
+  box-shadow:
+    0 0 0 3px rgba(201, 173, 118, 0.3),
+    0 0 0 1px rgba(201, 173, 118, 0.9),
+    0 20px 40px -14px rgba(16, 36, 61, 0.2);
+  z-index: 2;
+}
+
+/* YouTube-style sibling settle: cards beside the hovered/focused one dim slightly. */
+@media (hover: hover) and (pointer: fine) {
+  :has(> .card-hover):hover > .card-hover:not(:hover),
+  :has(> .card-hover:focus-visible) > .card-hover:not(:focus-within) {
+    opacity: 0.9;
+    filter: saturate(0.92);
+    transform: translateY(0);
+  }
+}
+
+@keyframes pc-card-scan {
+  from { background-position: 180% 0; }
+  to   { background-position: -80% 0; }
 }
 .card-hover:hover [data-card-preview],
 .card-hover:focus-within [data-card-preview] {
@@ -427,6 +502,20 @@ body { line-height: 1.55; letter-spacing: 0.002em; }
     transform: none !important;
     transition: none !important;
   }
+  .card-hover::after,
+  .card-hover:hover::after,
+  .card-hover:focus-within::after {
+    animation: none !important;
+    height: 2px !important;
+    opacity: 0.22 !important;
+    background-position: 50% 0 !important;
+  }
+  :has(> .card-hover):hover > .card-hover:not(:hover),
+  :has(> .card-hover:focus-visible) > .card-hover:not(:focus-within) {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
   .interactive-bg { display: none; }
 }
 
@@ -446,6 +535,20 @@ html[data-reduce-motion="true"] .card-hover:focus-within [data-card-preview] {
   transform: none !important;
   transition: none !important;
 }
+html[data-reduce-motion="true"] .card-hover::after,
+html[data-reduce-motion="true"] .card-hover:hover::after,
+html[data-reduce-motion="true"] .card-hover:focus-within::after {
+  animation: none !important;
+  height: 2px !important;
+  opacity: 0.22 !important;
+  background-position: 50% 0 !important;
+}
+html[data-reduce-motion="true"] :has(> .card-hover):hover > .card-hover:not(:hover),
+html[data-reduce-motion="true"] :has(> .card-hover:focus-visible) > .card-hover:not(:focus-within) {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
 html[data-reduce-motion="true"] { scroll-behavior: auto; }
 html[data-reduce-motion="true"] .interactive-bg { display: none; }
 html[data-density="compact"] .card-hover { transition-duration: 180ms; }
@@ -460,11 +563,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   border-radius: 0.375rem;
 }
 button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.25); }
-.card-hover:hover,.card-hover:focus-within { border-color: rgba(201,173,118,0.55); }
-.card-hover:focus-visible { outline: 2px solid #C9AD76; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   a,button,.card-hover,.card-hover * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .card-hover:hover,.card-hover:focus-within { transform: none; }
 }
-
-

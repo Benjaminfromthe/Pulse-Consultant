@@ -79,7 +79,7 @@ export default async function ServicesPage() {
           {services.map((s) => (
             <div
               key={s.slug}
-              className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs transition-all hover:shadow-md"
+              className="card-hover p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs transition-all hover:shadow-md"
             >
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">

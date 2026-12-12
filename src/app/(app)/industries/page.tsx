@@ -85,7 +85,7 @@ export default function IndustriesPage() {
           {industries.map((ind) => (
             <div
               key={ind.slug}
-              className="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-md"
+              className="card-hover rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-md"
             >
               {/* Icon column */}
               <div className="flex items-center justify-center bg-[#102337]/5 p-space-lg md:w-24 md:min-h-full shrink-0">

@@ -84,7 +84,7 @@ export default async function TeamPage() {
         </div>
 
         {leadership.length === 0 ? (
-          <div className="p-space-xl rounded-xl bg-surface-container-low text-center">
+          <div className="card-hover p-space-xl rounded-xl bg-surface-container-low text-center">
             <UserCog className="w-10 h-10 shrink-0 text-on-surface-variant" />
             <p className="font-headline-sm text-headline-sm text-[#102337] mb-2">Profiles Coming Soon</p>
             <p className="font-body-sm text-body-sm text-on-surface-variant">

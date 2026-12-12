@@ -130,7 +130,7 @@ export default function AboutPage() {
           <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold mt-1">Vision &amp; Mission</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md max-w-4xl mx-auto">
-          <div className="relative p-space-lg rounded-xl bg-surface-container-lowest shadow-md overflow-hidden">
+          <div className="card-hover relative p-space-lg rounded-xl bg-surface-container-lowest shadow-md overflow-hidden">
             <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-[#C9AD76]" />
             <div className="pl-space-sm">
               <div className="w-10 h-10 rounded bg-[#C9AD76]/10 flex items-center justify-center mb-space-sm">
@@ -143,7 +143,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="relative p-space-lg rounded-xl bg-surface-container-lowest shadow-md overflow-hidden">
+          <div className="card-hover relative p-space-lg rounded-xl bg-surface-container-lowest shadow-md overflow-hidden">
             <div className="absolute top-0 left-0 bottom-0 w-[3px] bg-primary-container" />
             <div className="pl-space-sm">
               <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center mb-space-sm">
@@ -168,7 +168,7 @@ export default function AboutPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm max-w-6xl mx-auto">
           {values.map((v) => (
-            <div key={v.title} className="relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs overflow-hidden">
+            <div key={v.title} className="card-hover relative p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C9AD76]" />
               <div className="w-9 h-9 rounded bg-[#C9AD76]/10 flex items-center justify-center">
                 <v.Icon className="w-5 h-5 shrink-0 text-[#C9AD76]" />
@@ -188,7 +188,7 @@ export default function AboutPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm max-w-6xl mx-auto">
           {methodology.map((m) => (
-            <div key={m.n} className="relative p-space-md rounded-lg bg-white/5 backdrop-blur-sm flex flex-col gap-space-xs overflow-hidden">
+            <div key={m.n} className="card-hover relative p-space-md rounded-lg bg-white/5 backdrop-blur-sm flex flex-col gap-space-xs overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary-fixed-dim" />
               <span className="font-headline-lg-mobile text-headline-lg-mobile text-primary-fixed-dim font-bold leading-none">{m.n}</span>
               <h3 className="font-headline-sm text-headline-sm text-white">{m.title}</h3>
@@ -206,7 +206,7 @@ export default function AboutPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-sm max-w-6xl mx-auto">
           {advantages.map((a) => (
-            <div key={a.title} className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
+            <div key={a.title} className="card-hover p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
               <div className="flex items-start gap-space-sm">
                 <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center shrink-0">
                 <a.Icon className="w-5 h-5 shrink-0 text-primary" />

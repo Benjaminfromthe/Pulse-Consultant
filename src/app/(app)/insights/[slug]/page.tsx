@@ -152,7 +152,7 @@ export default async function InsightDetailPage({ params }: Props) {
       <section className="w-full bg-surface px-margin-mobile py-space-xl md:px-margin-desktop">
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
           <article className="lg:col-span-2">
-            <div className="rounded-xl bg-surface-container-lowest shadow-sm p-space-lg">
+            <div className="card-hover rounded-xl bg-surface-container-lowest shadow-sm p-space-lg">
               <p className="font-body-lg text-body-lg text-[#102337] font-semibold mb-space-md pb-space-md border-b border-surface-container">
                 {String(doc.excerpt ?? '')}
               </p>
@@ -164,7 +164,7 @@ export default async function InsightDetailPage({ params }: Props) {
 
           <aside className="flex flex-col gap-space-sm">
             {author != null && (
-              <div className="rounded-xl bg-surface-container-lowest shadow-sm p-space-md">
+              <div className="card-hover rounded-xl bg-surface-container-lowest shadow-sm p-space-md">
                 <div className="flex items-center gap-1 mb-space-sm">
                   <User className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                   <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Author</span>

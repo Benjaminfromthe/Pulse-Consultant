@@ -10,6 +10,7 @@ import { AuthSessionProvider } from '@/components/auth/AuthSessionProvider';
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
 import Analytics from '@/components/analytics/Analytics';
 import InteractiveBackground from '@/components/ui/InteractiveBackground';
+import CardSpotlight from '@/components/ui/CardSpotlight';
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'https://pulseconsultant.com';
 
@@ -87,6 +88,7 @@ export default async function AppLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <AuthSessionProvider>
             <InteractiveBackground />
+            <CardSpotlight />
             <Header />
             <main className="flex-1 flex flex-col relative z-10 w-full pt-16 bg-transparent">{children}</main>
             <Footer />
