@@ -11,8 +11,16 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
+/** Remove legacy editorial bracket labels such as "[Illustrative challenge placeholder.]". */
+function stripPlaceholderPrefix(text: string): string {
+  return text.replace(
+    /^\s*\[[^\]]*(?:placeholder|illustrative|measurable outcome)[^\]]*\]\s*/i,
+    '',
+  )
+}
+
 function renderField(val: unknown): string {
-  if (typeof val === 'string') return val
+  if (typeof val === 'string') return stripPlaceholderPrefix(val)
   if (!val || typeof val !== 'object') return ''
 
   const root = (val as { root?: { children?: unknown[] } }).root
@@ -33,7 +41,7 @@ function renderField(val: unknown): string {
     const text = collectText(child).trim()
     if (text) blocks.push(text)
   }
-  return blocks.join('\n\n')
+  return stripPlaceholderPrefix(blocks.join('\n\n'))
 }
 
 export async function generateStaticParams() {
@@ -277,7 +285,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <p className="font-body-md text-body-md text-white/70 leading-relaxed mb-space-lg max-w-xl mx-auto">
           Let&apos;s discuss how we can help your organisation achieve measurable outcomes.
         </p>
-        <Link href="/contact"
+        <Link href="/contact#schedule"
           className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-white font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all">
           <CalendarDays className="w-4 h-4 shrink-0" aria-hidden="true" />
           Schedule a Consultation

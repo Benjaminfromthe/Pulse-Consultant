@@ -11,9 +11,16 @@ export const metadata = {
   alternates: { canonical: '/projects' },
 }
 
+function stripEditorialPrefix(text: string): string {
+  return text.replace(
+    /^\s*\[[^\]]*(?:placeholder|illustrative|measurable outcome)[^\]]*\]\s*/i,
+    '',
+  )
+}
+
 function extractPlainText(val: unknown): string {
   try {
-    if (typeof val === 'string') return val
+    if (typeof val === 'string') return stripEditorialPrefix(val)
     if (val && typeof val === 'object') {
       const obj = val as Record<string, unknown>
       if (obj.root && typeof obj.root === 'object') {
@@ -32,7 +39,8 @@ function extractPlainText(val: unknown): string {
             if (texts.join('').length > 150) break
           }
           const joined = texts.join(' ')
-          return joined.length > 150 ? joined.slice(0, 150) + '…' : joined
+          const cleaned = stripEditorialPrefix(joined)
+          return cleaned.length > 150 ? cleaned.slice(0, 150) + '…' : cleaned
         }
       }
     }

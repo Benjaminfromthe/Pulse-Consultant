@@ -50,7 +50,7 @@ export default function HeroSection() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button variant="primary" size="lg" href="#contact">
+          <Button variant="primary" size="lg" href="/contact#schedule">
             Schedule Consultation
           </Button>
           <Button

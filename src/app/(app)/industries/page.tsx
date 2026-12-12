@@ -143,7 +143,7 @@ export default function IndustriesPage() {
         </p>
         <div className="flex flex-col sm:flex-row gap-space-sm justify-center">
           <Link
-            href="/contact"
+            href="/contact#schedule"
             className="inline-flex items-center justify-center gap-2 px-space-lg py-space-sm bg-primary-container text-white font-label-lg text-label-lg rounded shadow-md hover:bg-primary transition-all"
           >
             <Calendar className="w-4 h-4 shrink-0" />

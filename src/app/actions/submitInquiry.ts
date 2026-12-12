@@ -35,7 +35,9 @@ export async function submitInquiry(
     phone: formData.get('phone'),
     company: formData.get('company'),
     service: formData.get('service'),
+    otherService: formData.get('otherService') ?? undefined,
     sector: formData.get('sector'),
+    otherSector: formData.get('otherSector') ?? undefined,
     message: formData.get('message'),
   }
 
@@ -62,7 +64,9 @@ export async function submitInquiry(
         phone: inquiry.phone,
         company: inquiry.company,
         service: inquiry.service,
+        otherService: inquiry.service === 'other' ? inquiry.otherService : undefined,
         sector: inquiry.sector,
+        otherSector: inquiry.sector === 'other' ? inquiry.otherSector : undefined,
         message: inquiry.message,
         status: 'new',
         source: 'contact-page',
@@ -74,8 +78,13 @@ export async function submitInquiry(
   }
 
   const serviceLabel =
-    CONSULTING_SERVICES.find((s) => s.value === inquiry.service)?.label ?? inquiry.service
-  const sectorLabel = SECTORS.find((s) => s.value === inquiry.sector)?.label ?? inquiry.sector
+    inquiry.service === 'other'
+      ? `Other: ${inquiry.otherService ?? ''}`
+      : CONSULTING_SERVICES.find((s) => s.value === inquiry.service)?.label ?? inquiry.service
+  const sectorLabel =
+    inquiry.sector === 'other'
+      ? `Other: ${inquiry.otherSector ?? ''}`
+      : SECTORS.find((s) => s.value === inquiry.sector)?.label ?? inquiry.sector
 
   const notification = await sendAdvisorNotification({
     subject: `New Inquiry: ${serviceLabel} — ${inquiry.company}`,

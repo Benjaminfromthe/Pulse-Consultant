@@ -376,7 +376,7 @@ async function main(): Promise<void> {
       sector: id(industriesBySlug.get('financial-services')!),
       authorizedClientName: 'Confidential Client',
       engagement: {
-        businessChallenge: lexicalParagraph('[Illustrative challenge placeholder.] A regional commercial bank seeks clearer strategic direction as digital competition, changing depositor expectations, prudential pressure, and commercial credit pressure alter value pools. Exact local conditions, baselines, and verified evidence are pending.'),
+        businessChallenge: lexicalParagraph('A regional commercial bank seeks clearer strategic direction as digital competition, changing depositor expectations, prudential pressure, and commercial credit pressure alter value pools. Exact local conditions, baselines, and verified evidence are pending.'),
         assignmentScope: lexicalParagraph('Independent-practice role: lead independent banking strategy and transformation advisory; diagnose bank context; assess value pools; develop realistic strategic options and a phased roadmap; support board recommendation. Prior institutional experience informs methodology, but no current affiliation, former employer, client engagement, or completed result is implied.'),
         consultingApproach: lexicalParagraph('Solution: Build a board-grade diagnostic; assess customer, product, branch/digital, risk, pricing, competitive, capital, liquidity, operating model, regulatory, and change considerations; prioritize initiatives; define KPIs; align capital, governance, and value tracking; shape implementation sequencing. Recommendations remain contingent on verified evidence.'),
         deliverables: [
@@ -388,7 +388,7 @@ async function main(): Promise<void> {
         ],
       },
       results: {
-        summary: lexicalParagraph('[Measurable outcome placeholder.] Success requires verified baselines, agreed KPIs, accountable owners, timelines, value-capture mechanisms, and periodic review. No numerical result, market share, return, regulatory outcome, or transformation result is claimed; exact figures are pending client evidence.'),
+        summary: lexicalParagraph('Success requires verified baselines, agreed KPIs, accountable owners, timelines, value-capture mechanisms, and periodic review. No numerical result, market share, return, regulatory outcome, or transformation result is claimed; exact figures are pending client evidence.'),
         metrics: [],
       },
       relatedService: [],
@@ -403,7 +403,7 @@ async function main(): Promise<void> {
       sector: id(industriesBySlug.get('financial-services')!),
       authorizedClientName: 'Confidential Client',
       engagement: {
-        businessChallenge: lexicalParagraph('[Illustrative challenge placeholder.] A corporate sponsor is evaluating an acquisition but needs independent valuation, financial due diligence, capital structure analysis, negotiation criteria, regulatory checklist, post-close risks, and value-capture discipline. Target facts, transaction terms, and verified data are pending.'),
+        businessChallenge: lexicalParagraph('A corporate sponsor is evaluating an acquisition but needs independent valuation, financial due diligence, capital structure analysis, negotiation criteria, regulatory checklist, post-close risks, and value-capture discipline. Target facts, transaction terms, and verified data are pending.'),
         assignmentScope: lexicalParagraph('Independent-practice role: provide independent corporate finance and transaction advisory; scope the mandate; assess target and transaction; support valuation, due diligence, structure, financing, negotiation, approvals, closing, integration, and value tracking. Prior institutional experience informs methodology, separate from independent practice; no client, deal, or completed outcome is implied.'),
         consultingApproach: lexicalParagraph('Solution: Build an independent valuation and buy-side transaction model; test downside scenarios; assess revenue, margin, working capital, debt, liabilities, tax, legal, regulatory, commercial, and operational risks; recommend deal structure and financing; define protections, negotiation criteria, closing requirements, and post-close measures. All conclusions require verified data.'),
         deliverables: [
@@ -413,7 +413,7 @@ async function main(): Promise<void> {
           { deliverable: 'Support negotiation, approvals, financial close, checklist completion, and value tracking.' },
         ],
       },
-      results: { summary: lexicalParagraph('[Measurable outcome placeholder.] Success would be a disciplined bid, revised terms, protected downside, cleaner close, and post-close value tracking tied to verified baselines and agreed KPIs. No realized return, valuation, savings, transaction value, or completed acquisition is claimed; exact figures are pending.'), metrics: [] },
+      results: { summary: lexicalParagraph('Success would be a disciplined bid, revised terms, protected downside, cleaner close, and post-close value tracking tied to verified baselines and agreed KPIs. No realized return, valuation, savings, transaction value, or completed acquisition is claimed; exact figures are pending.'), metrics: [] },
       relatedService: [], isApprovedForPublic: true, featuredOnHomepage: false, status: 'published',
       seo: { metaTitle: 'Corporate Finance & Transaction Advisory', metaDescription: 'Illustrative independent M&A, valuation, structuring, and due diligence mandate.' },
     },
@@ -423,7 +423,7 @@ async function main(): Promise<void> {
       sector: id(industriesBySlug.get('financial-services')!),
       authorizedClientName: 'Confidential Client',
       engagement: {
-        businessChallenge: lexicalParagraph('[Illustrative challenge placeholder.] An infrastructure or corporate sponsor needs to structure financing and mobilize debt, equity, DFI, multilateral, commercial, and blended capital while addressing bankability, risk allocation, investor readiness, and transaction certainty. Capital need, verified financials, and investor constraints are pending.'),
+        businessChallenge: lexicalParagraph('An infrastructure or corporate sponsor needs to structure financing and mobilize debt, equity, DFI, multilateral, commercial, and blended capital while addressing bankability, risk allocation, investor readiness, and transaction certainty. Capital need, verified financials, and investor constraints are pending.'),
         assignmentScope: lexicalParagraph('Independent-practice role: provide independent capital mobilization and investment advisory; diagnose capital requirement; recommend structure; map investor universe; prepare materials; facilitate due diligence; support negotiation, term sheets, conditions precedent, and financial close. Prior institutional experience informs approach, not independent-practice results; no investor interest, commitment, or completed financing is presumed.'),
         consultingApproach: lexicalParagraph('Solution: Assess capital need and bankability; propose senior, commercial, DFI, multilateral, equity, hybrid, or blended structures where appropriate; test downside scenarios; allocate risk; identify investors; prepare investor-grade information; design process, incentives, covenants, conditions, conflicts, disclosure, and governance; support value capture.'),
         deliverables: [
@@ -434,7 +434,7 @@ async function main(): Promise<void> {
           { deliverable: 'Support documentation, closing, and post-close reporting against agreed measures.' },
         ],
       },
-      results: { summary: lexicalParagraph('[Measurable outcome placeholder.] Success would be a realistic capital package, sharper investor process, protected terms, and cleared financial close conditions measured against verified requirements. Funding secured, pricing, tenor, returns, covenants, investor interest, or project outcomes are not claimed absent evidence; exact figures are pending.'), metrics: [] },
+      results: { summary: lexicalParagraph('Success would be a realistic capital package, sharper investor process, protected terms, and cleared financial close conditions measured against verified requirements. Funding secured, pricing, tenor, returns, covenants, investor interest, or project outcomes are not claimed absent evidence; exact figures are pending.'), metrics: [] },
       relatedService: [], isApprovedForPublic: true, featuredOnHomepage: false, status: 'published',
       seo: { metaTitle: 'Capital Mobilization & Investment Advisory', metaDescription: 'Illustrative debt, equity, DFI, multilateral, blended finance, and investor readiness mandate.' },
     },
@@ -444,7 +444,7 @@ async function main(): Promise<void> {
       sector: id(industriesBySlug.get('financial-services')!),
       authorizedClientName: 'Confidential Client',
       engagement: {
-        businessChallenge: lexicalParagraph('[Illustrative challenge placeholder.] An institution is evaluating market entry or a strategic partnership but needs commercial due diligence, partner evaluation, value proposition, route recommendation, joint venture or commercial structure, stakeholder alignment, and execution discipline. Market facts, partner shortlist, and verified evidence are pending.'),
+        businessChallenge: lexicalParagraph('An institution is evaluating market entry or a strategic partnership but needs commercial due diligence, partner evaluation, value proposition, route recommendation, joint venture or commercial structure, stakeholder alignment, and execution discipline. Market facts, partner shortlist, and verified evidence are pending.'),
         assignmentScope: lexicalParagraph('Independent-practice role: provide independent business development and strategic partnership advisory; diagnose objective; assess market and partner fit; test commercial attractiveness; recommend route, structure, governance, economics, and execution. Prior institutional experience informs methodology, not independent-practice results; no partnership, market entry, or revenue claim is made.'),
         consultingApproach: lexicalParagraph('Solution: Clarify strategy and criteria; scan market and partners; conduct commercial due diligence; evaluate value creation and risk; design roles, capital, economics, service levels, confidentiality, conflicts, IP, data, regulation, safeguards, and governance; structure agreement; define outreach, negotiation, close, implementation, and value-capture plan.'),
         deliverables: [
@@ -455,7 +455,7 @@ async function main(): Promise<void> {
           { deliverable: 'Agree milestones, KPIs, reporting, and value-monitoring arrangements.' },
         ],
       },
-      results: { summary: lexicalParagraph('[Measurable outcome placeholder.] Success would be a clear partner or route recommendation, agreed structure, executable value-capture plan, and tracked KPIs verified against baselines. No executed partnership, market share, generated revenue, cost savings, or commercial result is claimed; exact figures are pending.'), metrics: [] },
+      results: { summary: lexicalParagraph('Success would be a clear partner or route recommendation, agreed structure, executable value-capture plan, and tracked KPIs verified against baselines. No executed partnership, market share, generated revenue, cost savings, or commercial result is claimed; exact figures are pending.'), metrics: [] },
       relatedService: [], isApprovedForPublic: true, featuredOnHomepage: false, status: 'published',
       seo: { metaTitle: 'Business Development & Strategic Partnerships', metaDescription: 'Illustrative market entry, partnership origination, commercial due diligence, and structure mandate.' },
     },

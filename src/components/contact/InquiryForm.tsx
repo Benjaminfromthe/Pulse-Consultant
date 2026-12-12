@@ -34,13 +34,19 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
     handleSubmit,
     getValues,
     setValue,
+    watch,
     formState: { errors },
   } = useForm<InquiryFormData>({
     resolver: zodResolver(inquirySchema),
     defaultValues: {
       service: (prefilledService as InquiryFormData['service']) || undefined,
+      otherService: '',
+      otherSector: '',
     },
   })
+
+  const selectedService = watch('service')
+  const selectedSector = watch('sector')
 
   // Pre-fill known profile details once the session resolves. Never overwrite
   // anything the visitor has already typed.
@@ -160,7 +166,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
             <input
               id="phone"
               type="tel"
-              placeholder="Confidential inquiry"
+              placeholder="+250 788 000 000"
               className={inputClass}
               {...register('phone')}
             />
@@ -205,6 +211,28 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
                 {errors.service?.message || state.errors?.service?.[0]}
               </p>
             )}
+            {selectedService === 'other' && (
+              <div className="mt-3">
+                <label htmlFor="otherService" className={labelClass}>
+                  Specify your service *
+                </label>
+                <input
+                  id="otherService"
+                  type="text"
+                  required
+                  aria-required="true"
+                  maxLength={160}
+                  placeholder="e.g. Treasury risk and balance-sheet advisory"
+                  className={inputClass}
+                  {...register('otherService')}
+                />
+                {(errors.otherService || state.errors?.otherService) && (
+                  <p className={errorClass}>
+                    {errors.otherService?.message || state.errors?.otherService?.[0]}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
           <div>
             <label htmlFor="sector" className={labelClass}>
@@ -220,6 +248,28 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
             </select>
             {(errors.sector || state.errors?.sector) && (
               <p className={errorClass}>{errors.sector?.message || state.errors?.sector?.[0]}</p>
+            )}
+            {selectedSector === 'other' && (
+              <div className="mt-3">
+                <label htmlFor="otherSector" className={labelClass}>
+                  Specify your industry sector *
+                </label>
+                <input
+                  id="otherSector"
+                  type="text"
+                  required
+                  aria-required="true"
+                  maxLength={160}
+                  placeholder="e.g. Insurance and pensions"
+                  className={inputClass}
+                  {...register('otherSector')}
+                />
+                {(errors.otherSector || state.errors?.otherSector) && (
+                  <p className={errorClass}>
+                    {errors.otherSector?.message || state.errors?.otherSector?.[0]}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>

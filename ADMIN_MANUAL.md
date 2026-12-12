@@ -195,7 +195,7 @@ Use clear, high-resolution images (avoid files larger than a few megabytes), reu
 
 ## 9. Contact Form and Inquiries
 
-The **Contact** page lets signed-in visitors send an inquiry or request a strategy call. Each submission is delivered by email to **benjaminnshimiye6@gmail.com** through a service called **Resend**, including the visitor's name, email, phone, company, the service and sector selected, and their message (or the requested call date/time and mandate).
+The **Contact** page lets signed-in visitors send an inquiry or request a strategy call. Each submission is delivered by email to **benjaminnshimiye6@gmail.com** through a service called **Resend**, including the visitor's name, email, phone, company, the service and sector selected (plus any custom detail they type when they choose **Other**), and their message (or the requested call date/time and mandate).
 
 - **Where emails come from:** Resend. Log in at **resend.com** with the company account to see delivery history.
 - **Change the notification email:** the destination is set by `ADVISOR_NOTIFICATION_EMAIL` (defaults to `benjaminnshimiye6@gmail.com`) and the sender by `RESEND_FROM_EMAIL`. Ask your technical contact to update these in the server environment (the `.env` file). The same applies to `RESEND_API_KEY`. If the key is missing, the site shows a clear configuration error instead of silently losing the request.

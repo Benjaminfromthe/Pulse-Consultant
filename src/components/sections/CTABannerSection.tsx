@@ -17,7 +17,7 @@ export default function CTABannerSection() {
           Your first consultation is complimentary.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button variant="primary" size="lg" href="#contact">
+          <Button variant="primary" size="lg" href="/contact#schedule">
             Schedule a Free Consultation
           </Button>
           <Button

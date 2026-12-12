@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { FileText } from 'lucide-react'
+import InsightMedia from './InsightMedia'
 
 interface InsightCardProps {
   slug: string
@@ -27,15 +26,9 @@ export default function InsightCard({ slug, title, type, excerpt, authorName, pu
 
   return (
     <div className="card-hover bg-white rounded-lg border border-[#D9D7D0] shadow-card-1 hover:shadow-card-2 hover:border-t-2 hover:border-t-gold transition-all duration-200 flex flex-col overflow-hidden">
-      {/* Image placeholder */}
-      <div className="relative w-full h-44 bg-offwhite flex-shrink-0">
-        {featuredImageUrl ? (
-          <Image src={featuredImageUrl} alt={title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-navy/10 to-teal/10 flex items-center justify-center">
-            <FileText className="w-8 h-8 shrink-0 text-teal/40" aria-hidden="true" />
-          </div>
-        )}
+      {/* Concept artwork (or the insight's featured image) */}
+      <div className="relative w-full h-44 bg-[#102337] flex-shrink-0 overflow-hidden">
+        <InsightMedia slug={slug} title={title} featuredImageUrl={featuredImageUrl} />
       </div>
       <div className="p-5 flex flex-col flex-1">
         <span className="inline-block text-xs font-semibold text-teal bg-teal/10 border border-teal/20 rounded-full px-3 py-0.5 mb-3 self-start">{label}</span>

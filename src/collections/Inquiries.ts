@@ -32,7 +32,17 @@ export const Inquiries: CollectionConfig = {
         { label: 'Corporate Finance & Transaction Advisory', value: 'corporate-finance' },
         { label: 'Capital Mobilization & Investment Advisory', value: 'capital-mobilization' },
         { label: 'Business Development & Strategic Partnerships', value: 'business-development' },
+        { label: 'Other', value: 'other' },
       ],
+    },
+    {
+      name: 'otherService',
+      type: 'text',
+      label: 'Specified Service (Other)',
+      admin: {
+        description: 'Custom service text supplied when "Other" was selected.',
+        condition: (data) => data?.service === 'other',
+      },
     },
     {
       name: 'sector',
@@ -45,7 +55,17 @@ export const Inquiries: CollectionConfig = {
         { label: 'Sovereign & Public Sector', value: 'sovereign-public-sector' },
         { label: 'Infrastructure & Project Finance', value: 'infrastructure-project-finance' },
         { label: 'Private Equity & Asset Management', value: 'private-equity-asset-management' },
+        { label: 'Other', value: 'other' },
       ],
+    },
+    {
+      name: 'otherSector',
+      type: 'text',
+      label: 'Specified Industry Sector (Other)',
+      admin: {
+        description: 'Custom sector text supplied when "Other" was selected.',
+        condition: (data) => data?.sector === 'other',
+      },
     },
     { name: 'message', type: 'textarea', required: true, label: 'Message' },
     {

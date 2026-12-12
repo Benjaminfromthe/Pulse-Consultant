@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -36,11 +36,37 @@ const blueprintLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
+  // Tie the menu to the current pathname so route changes close it implicitly,
+  // even when navigation happens outside this component.
+  const [moreMenuPath, setMoreMenuPath] = useState<string | null>(null)
+  const moreRef = useRef<HTMLDivElement>(null)
+  const moreButtonRef = useRef<HTMLButtonElement>(null)
   const [logoutPending, setLogoutPending] = useState(false)
   const { status, user: currentUser, clearUser } = useAuthSession()
   const router = useRouter()
   const pathname = usePathname()
+  const moreOpen = moreMenuPath === pathname
+  const closeMore = useCallback(() => setMoreMenuPath(null), [])
+
+  // Close on outside click / Escape. Using listeners (not synchronous effect
+  // state) keeps the menu state predictable and keyboard accessible.
+  useEffect(() => {
+    if (!moreOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!moreRef.current?.contains(event.target as Node)) closeMore()
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      closeMore()
+      moreButtonRef.current?.focus()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [moreOpen, closeMore])
   // Status-driven gate: authenticated runs the action immediately, anonymous
   // opens the modal, and 'loading' holds the click until the me-check
   // resolves — no anonymous slip-through, no modal for signed-in users.
@@ -55,10 +81,10 @@ export default function Header() {
     // router.push, while loading the click is held for the me-check.
     e.preventDefault()
     requireAuth(() => {
-      router.push('/contact')
+      router.push('/contact#inquiry-form')
     }, {
       reason: 'To schedule a consultation, please sign in or create a free account.',
-      returnTo: '/contact',
+      returnTo: '/contact#inquiry-form',
     })
   }
 
@@ -106,16 +132,33 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-0.5 flex-1 min-w-0 max-w-[56vw] overflow-visible" aria-label="Primary">
             {navLinks.map(link => (
-              <Link key={link.href} href={link.href} className={`px-2.5 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${isActive(link.href) ? 'text-[#C9AD76]' : 'text-white/80 hover:text-white'}`}>
+              <Link
+                key={link.href}
+                href={link.href}
+                onMouseEnter={closeMore}
+                onFocus={closeMore}
+                onClick={closeMore}
+                className={`px-2.5 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${isActive(link.href) ? 'text-[#C9AD76]' : 'text-white/80 hover:text-white'}`}
+              >
                 {link.label}
                 {isActive(link.href) && (<span className="block h-0.5 bg-[#C9AD76] rounded-full mt-0.5" />)}
               </Link>
             ))}
-            <div className="relative">
-              <button type="button" onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen} className="px-2.5 py-2 text-sm font-semibold rounded text-white/80 hover:text-white whitespace-nowrap">More</button>
+            <div ref={moreRef} className="relative">
+              <button
+                ref={moreButtonRef}
+                type="button"
+                onClick={() => setMoreMenuPath(moreOpen ? null : pathname)}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                aria-controls="more-menu"
+                className="px-2.5 py-2 text-sm font-semibold rounded text-white/80 hover:text-white whitespace-nowrap"
+              >
+                More
+              </button>
               {moreOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-[#D9D7D0] bg-white shadow-xl p-1.5 z-50" role="menu">
-                  {blueprintLinks.map(link=><Link key={link.href} href={link.href} onClick={() => setMoreOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-[#102337] hover:bg-[#F5F3EE]" role="menuitem">{link.label}</Link>)}
+                <div id="more-menu" className="absolute right-0 mt-2 w-72 rounded-xl border border-[#D9D7D0] bg-white shadow-xl p-1.5 z-50" role="menu">
+                  {blueprintLinks.map(link=><Link key={link.href} href={link.href} onClick={closeMore} className="block rounded-lg px-3 py-2 text-sm text-[#102337] hover:bg-[#F5F3EE]" role="menuitem">{link.label}</Link>)}
                 </div>
               )}
             </div>
@@ -155,7 +198,7 @@ export default function Header() {
               />
             )}
             <Link
-              href="/contact"
+              href="/contact#inquiry-form"
               onClick={scheduleConsultation}
               className="inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
@@ -167,7 +210,7 @@ export default function Header() {
           {/* Mobile: Consult + Hamburger */}
           <div className="flex md:hidden items-center gap-2">
             <Link
-              href="/contact"
+              href="/contact#inquiry-form"
               onClick={scheduleConsultation}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#087F75] text-white text-xs font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
@@ -294,7 +337,7 @@ export default function Header() {
               Executive Capability Profile
             </ProfileGateLink>
             <Link
-              href="/contact"
+              href="/contact#inquiry-form"
               onClick={(e) => {
                 setOpen(false)
                 scheduleConsultation(e)
