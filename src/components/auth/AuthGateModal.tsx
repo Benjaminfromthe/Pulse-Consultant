@@ -1,6 +1,8 @@
 'use client'
 import Link from 'next/link'
+import { useState } from 'react'
 import { X, LogIn, UserPlus } from 'lucide-react'
+import { sanitizeReturnTo } from '@/lib/returnTo'
 
 export default function AuthGateModal({
   open,
@@ -13,9 +15,22 @@ export default function AuthGateModal({
   reason?: string
   returnTo?: string
 }) {
-  if (!open) return null
+  const [googlePending, setGooglePending] = useState(false)
 
-  const returnQuery = returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''
+  const safeReturnTo = returnTo ? sanitizeReturnTo(returnTo) : ''
+  const returnQuery = safeReturnTo ? `?returnTo=${encodeURIComponent(safeReturnTo)}` : ''
+  const googleHref = `/api/auth/google${returnQuery}`
+  const startGoogleSignIn = () => {
+    if (googlePending) return
+    setGooglePending(true)
+    try {
+      window.location.assign(googleHref)
+    } catch {
+      setGooglePending(false)
+    }
+  }
+
+  if (!open) return null
 
   return (
     <div
@@ -44,9 +59,11 @@ export default function AuthGateModal({
         </p>
 
         <div className="flex flex-col gap-3">
-          <a
-            href={`/api/auth/google${returnQuery}`}
-            className="w-full flex items-center justify-center gap-3 border border-[#D9D7D0] bg-white rounded px-6 py-3 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] transition-colors"
+          <button
+            type="button"
+            onClick={startGoogleSignIn}
+            disabled={googlePending}
+            className="w-full flex items-center justify-center gap-3 border border-[#D9D7D0] bg-white rounded px-6 py-3 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px]"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
               <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z" fill="#4285F4"/>
@@ -54,8 +71,10 @@ export default function AuthGateModal({
               <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z" fill="#FBBC05"/>
               <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z" fill="#EA4335"/>
             </svg>
-            Continue with Google
-          </a>
+            {googlePending ? 'Redirecting to Google...' : 'Continue with Google'}
+          </button>
+
+          <p className="text-center text-xs font-medium text-[#59636E]">or use email + password</p>
 
           <Link
             href={`/sign-in${returnQuery}`}

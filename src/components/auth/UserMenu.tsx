@@ -7,7 +7,13 @@ import { ChevronDown, LogOut, Settings, ShieldCheck } from 'lucide-react'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import { logout } from '@/lib/logout'
 
-export default function UserMenu({ initials }: { initials: string }) {
+export default function UserMenu({
+  initials,
+  onPendingChange,
+}: {
+  initials: string
+  onPendingChange?: (pending: boolean) => void
+}) {
   const { user, clearUser } = useAuthSession()
   const router = useRouter()
   const role = typeof user?.role === 'string' ? user.role : 'viewer'
@@ -38,13 +44,18 @@ export default function UserMenu({ initials }: { initials: string }) {
     }
   }, [])
 
-  function handleLogOut() {
+  async function handleLogOut() {
     if (pending) return
     setPending(true)
-    setOpen(false)
+    onPendingChange?.(true)
     // clearUser drops the client session state immediately; logout POSTs
-    // /api/users/logout, then refreshes the router and redirects home.
-    void logout(router, clearUser)
+    // /api/users/logout, then navigates home and refreshes server components.
+    try {
+      await logout(router, clearUser)
+    } finally {
+      setPending(false)
+      onPendingChange?.(false)
+    }
   }
 
   return (
@@ -55,6 +66,8 @@ export default function UserMenu({ initials }: { initials: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         title={user?.name || user?.email || 'My Account'}
+        aria-label={user?.name ? `Open account menu for ${user.name}` : user?.email ? `Open account menu for ${user.email}` : 'Open account menu'}
+        aria-controls="account-menu"
         className="flex items-center gap-1.5 rounded-full pl-1 pr-2 py-1 hover:bg-white/10 transition-colors"
       >
         <span className="w-8 h-8 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0">
@@ -65,6 +78,7 @@ export default function UserMenu({ initials }: { initials: string }) {
 
       {open && (
         <div
+          id="account-menu"
           className="absolute right-0 top-full mt-1 z-50 min-w-[200px] bg-white rounded-xl shadow-xl border border-[#D9D7D0] p-1.5"
           role="menu"
         >
@@ -112,7 +126,7 @@ export default function UserMenu({ initials }: { initials: string }) {
             className="w-full flex items-center gap-2 px-3 py-2 text-sm text-[#B42318] rounded-lg hover:bg-red-50 transition-colors disabled:opacity-60"
           >
             <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-            {pending ? 'Logging out…' : 'Log Out'}
+            {pending ? 'Logging out...' : 'Log Out'}
           </button>
         </div>
       )}

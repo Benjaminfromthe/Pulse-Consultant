@@ -12,5 +12,14 @@ export function sanitizeReturnTo(
   const raw = Array.isArray(value) ? value[0] : value
   if (typeof raw !== 'string' || raw.length === 0) return '/'
   if (!raw.startsWith('/') || raw.startsWith('//')) return '/'
+  // Reject backslash separators, control characters, and any URL that a
+  // browser/router could reinterpret as a cross-origin or protocol-relative URL.
+  if (raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return '/'
+  try {
+    const parsed = new URL(raw, 'http://localhost')
+    if (parsed.origin !== 'http://localhost') return '/'
+  } catch {
+    return '/'
+  }
   return raw
 }

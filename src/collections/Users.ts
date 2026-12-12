@@ -1,12 +1,12 @@
 import type { CollectionConfig } from 'payload'
-import { isAdminOrEditor } from '../lib/access'
+import { isSuperAdmin } from '../lib/access'
 
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: { useAsTitle: 'email' },
   auth: {
     cookies: {
-      secure: true,
+      secure: process.env.NODE_ENV === 'production',
       sameSite: 'Lax',
     },
     // Disable sessions so the JWT is self-contained and no sid lookup
@@ -15,11 +15,20 @@ export const Users: CollectionConfig = {
     useSessions: false,
   },
   access: {
-    // Allow unauthenticated public self-registration (email/password + Google OAuth).
-    create: () => true,
-    // Allow reads so Payload's internal registerLocalStrategy duplicate-check
-    // (which calls payload.find without overrideAccess) succeeds.
-    read: () => true,
+    // Unauthenticated self-registration and Google OAuth create viewer accounts.
+    // Authenticated users cannot create privileged accounts for themselves.
+    create: ({ req }) => {
+      if (!req.user) return true
+      return (req.user as { role?: string }).role === 'super-admin'
+    },
+    // Never expose other users' profiles; only self or super-admin can read.
+    read: ({ req, id }) => {
+      const user = req.user as { id?: string | number; role?: string } | null
+      if (!user) return false
+      if (user.role === 'super-admin') return true
+      if (id !== undefined) return String(user.id) === String(id)
+      return { id: { equals: user.id } }
+    },
     // Self-or-super-admin update only (prevents cross-user password/email takeover).
     update: ({ req, id }) =>
       Boolean(
@@ -27,15 +36,16 @@ export const Users: CollectionConfig = {
           (String(req.user.id) === String(id) ||
             (req.user as { role?: string }).role === 'super-admin'),
       ),
-    delete: isAdminOrEditor,
+    delete: isSuperAdmin,
   },
   hooks: {
     beforeChange: [
       ({ data, operation, req }) => {
-        // Force role='viewer' for unauthenticated self-registration and Google OAuth.
-        if (operation === 'create' && !req.user) {
+        if (operation === 'create') {
           const record = data as Record<string, unknown>
-          record.role = 'viewer'
+          const reqRole = (req.user as { role?: string } | null)?.role
+          // Only an existing super-admin may choose a privileged role.
+          if (reqRole !== 'super-admin') record.role = 'viewer'
           return record
         }
         return data
@@ -54,10 +64,11 @@ export const Users: CollectionConfig = {
         { label: 'Editor',      value: 'editor' },
         { label: 'Viewer',      value: 'viewer' },
       ],
-      defaultValue: 'super-admin',
+      defaultValue: 'viewer',
       required: true,
       saveToJWT: true,
       access: {
+        create: ({ req }) => (req.user as { role?: string } | null)?.role === 'super-admin',
         update: ({ req }) => (req.user as { role?: string } | null)?.role === 'super-admin',
       },
     },

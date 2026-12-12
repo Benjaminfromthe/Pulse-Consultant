@@ -1,5 +1,5 @@
 'use client'
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -37,6 +37,7 @@ const blueprintLinks = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
+  const [logoutPending, setLogoutPending] = useState(false)
   const { status, user: currentUser, clearUser } = useAuthSession()
   const router = useRouter()
   const pathname = usePathname()
@@ -44,6 +45,10 @@ export default function Header() {
   // opens the modal, and 'loading' holds the click until the me-check
   // resolves — no anonymous slip-through, no modal for signed-in users.
   const { gateState, requireAuth, closeGate } = useAuthGate(status)
+
+  useEffect(() => {
+    if (status === 'authenticated') closeGate()
+  }, [status, closeGate])
 
   const scheduleConsultation = (e: MouseEvent) => {
     // Always preventDefault: while authenticated the action navigates via
@@ -63,14 +68,20 @@ export default function Header() {
   const role = typeof currentUser?.role === 'string' ? currentUser.role : 'viewer'
   const canAccessAdmin = role === 'super-admin' || role === 'editor'
 
-  const handleMobileLogOut = () => {
-    setOpen(false)
-    void logout(router, clearUser)
+  const handleMobileLogOut = async () => {
+    if (logoutPending) return
+    setLogoutPending(true)
+    try {
+      await logout(router, clearUser)
+    } finally {
+      setLogoutPending(false)
+    }
   }
 
+  const userName = typeof currentUser?.name === 'string' ? currentUser.name.trim() : ''
   const userInitials = currentUser
-    ? currentUser.name
-      ? currentUser.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase()
+    ? userName
+      ? userName.split(/\s+/).map((n: string) => n[0]).join('').slice(0, 2).toUpperCase()
       : (currentUser.email ?? '').slice(0, 2).toUpperCase()
     : ''
 
@@ -112,16 +123,29 @@ export default function Header() {
 
           {/* Desktop CTA + auth */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
-            {status === 'authenticated' && currentUser ? (
-              <UserMenu initials={userInitials} />
+            {logoutPending ? (
+              <span className="px-3 py-2 text-sm font-semibold text-white/80" role="status">
+                Logging out...
+              </span>
+            ) : status === 'authenticated' && currentUser ? (
+              <UserMenu initials={userInitials} onPendingChange={setLogoutPending} />
             ) : status === 'anonymous' ? (
-              <Link
-                href="/sign-in"
-                className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white transition-colors rounded"
-              >
-                <User className="w-4 h-4 shrink-0" />
-                Sign In
-              </Link>
+              <>
+                <Link
+                  href="/sign-in"
+                  className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white transition-colors rounded"
+                >
+                  <User className="w-4 h-4 shrink-0" />
+                  Sign In
+                </Link>
+                <Link
+                  href="/sign-up"
+                  className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#C9AD76] hover:text-white transition-colors rounded border border-[#C9AD76]/40 hover:border-[#C9AD76]"
+                >
+                  <UserRound className="w-4 h-4 shrink-0" />
+                  Create Account
+                </Link>
+              </>
             ) : (
               /* While the /api/users/me check is in flight, render a neutral
                  placeholder so authenticated users never see a "Sign In" flash. */
@@ -198,7 +222,9 @@ export default function Header() {
 
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
-            {status === 'authenticated' && currentUser ? (
+            {logoutPending ? (
+              <p className="text-sm text-white/80 text-center py-4" role="status">Logging out...</p>
+            ) : status === 'authenticated' && currentUser ? (
               <>
                 <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
                   <span className="w-10 h-10 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0">
@@ -234,21 +260,32 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={handleMobileLogOut}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
+                  disabled={logoutPending}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  Log Out
+                  {logoutPending ? 'Logging out...' : 'Log Out'}
                 </button>
               </>
             ) : status === 'anonymous' ? (
-              <Link
-                href="/sign-in"
-                onClick={() => setOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
-              >
-                <User className="w-4 h-4 shrink-0" />
-                Sign In
-              </Link>
+              <>
+                <Link
+                  href="/sign-in"
+                  onClick={() => setOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
+                >
+                  <User className="w-4 h-4 shrink-0" />
+                  Sign In
+                </Link>
+                <Link
+                  href="/sign-up"
+                  onClick={() => setOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
+                >
+                  <UserRound className="w-4 h-4 shrink-0" />
+                  Create Account
+                </Link>
+              </>
             ) : null}
             <a
               href={companyProfileUrl()}

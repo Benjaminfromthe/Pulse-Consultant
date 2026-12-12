@@ -1,17 +1,33 @@
 /**
  * GET /api/auth/google/callback
  *
- * Google OAuth callback — simple, robust implementation.
- *
- * Required environment variables:
- *   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, PAYLOAD_SECRET
+ * Google OAuth callback: verified identity, email linking, viewer creation,
+ * Payload session, safe returnTo, graceful errors, and cookie cleanup.
  */
+import { randomBytes } from 'crypto'
 import { type NextRequest, NextResponse } from 'next/server'
+import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose'
 import { getPayloadClient } from '@/lib/payload'
 import { sanitizeReturnTo } from '@/lib/returnTo'
-import { SignJWT } from 'jose'
 
 const JWT_AUTH_VERSION = 1
+const GOOGLE_ISSUERS = ['https://accounts.google.com', 'accounts.google.com']
+const GOOGLE_JWKS = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
+const PAYLOAD_TOKEN_EXPIRATION = 7200
+const secureCookies = process.env.NODE_ENV === 'production'
+const KNOWN_GOOGLE_ERRORS = new Set([
+  'access_denied',
+  'invalid_request',
+  'invalid_client',
+  'invalid_grant',
+  'invalid_scope',
+  'server_error',
+  'temporarily_unavailable',
+  'unauthorized_client',
+  'unsupported_response_type',
+  'admin_policy_enforced',
+  'org_internal',
+])
 
 async function mintPayloadToken(user: {
   id: string | number
@@ -21,15 +37,15 @@ async function mintPayloadToken(user: {
 }): Promise<{ token: string; exp: number }> {
   const secret = process.env.PAYLOAD_SECRET || 'fallback-secret-change-me'
   const secretKey = new TextEncoder().encode(secret)
-  const tokenExpiration = 7200
   const issuedAt = Math.floor(Date.now() / 1000)
-  const exp = issuedAt + tokenExpiration
+  const exp = issuedAt + PAYLOAD_TOKEN_EXPIRATION
   const fieldsToSign: Record<string, unknown> = {
     id: user.id,
     collection: user.collection,
     email: user.email,
   }
   if (user.role) fieldsToSign.role = user.role
+
   const token = await new SignJWT(fieldsToSign)
     .setProtectedHeader({ alg: 'HS256', authVersion: JWT_AUTH_VERSION, typ: 'JWT' })
     .setIssuedAt(issuedAt)
@@ -38,45 +54,49 @@ async function mintPayloadToken(user: {
   return { token, exp }
 }
 
-function decodeJwtPayload(token: string): Record<string, unknown> | null {
-  try {
-    const parts = token.split('.')
-    if (parts.length !== 3) return null
-    const decoded = Buffer.from(parts[1], 'base64url').toString('utf-8')
-    return JSON.parse(decoded) as Record<string, unknown>
-  } catch {
-    return null
-  }
+function isDuplicateError(err: unknown): boolean {
+  if (!(err instanceof Error)) return false
+  const msg = err.message.toLowerCase()
+  return msg.includes('already') || msg.includes('duplicate') || msg.includes('registered')
 }
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
-  // Derive redirectUri from incoming request — always matches the registered URI
   const redirectUri = new URL('/api/auth/google/callback', req.url).toString()
+  const rawReturnTo = req.cookies.get('google_oauth_return_to')?.value ?? ''
+  const returnTo = sanitizeReturnTo(rawReturnTo || undefined) || '/'
 
-  const signInError = (code: string, detail?: string) => {
+  const clearOAuthCookies = (response: NextResponse): NextResponse => {
+    for (const name of ['google_oauth_state', 'google_oauth_return_to']) {
+      response.cookies.set(name, '', {
+        httpOnly: true,
+        secure: secureCookies,
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 0,
+        expires: new Date(0),
+      })
+    }
+    return response
+  }
+
+  const signInError = (code: string): NextResponse => {
     const url = new URL('/sign-in', req.url)
     url.searchParams.set('error', code)
-    if (detail) url.searchParams.set('detail', detail.slice(0, 120))
-    console.error(`[google-oauth] ${code}${detail ? ': ' + detail : ''}`)
-    return NextResponse.redirect(url)
+    url.searchParams.set('returnTo', returnTo)
+    console.error(`[google-oauth] ${code}`)
+    return clearOAuthCookies(NextResponse.redirect(url))
   }
 
-  // ── 1. Verify CSRF state (simple string comparison) ───────────────────────
-  const urlState   = req.nextUrl.searchParams.get('state') ?? ''
+  // ── 1. Verify CSRF state ──────────────────────────────────────────────────
+  const urlState = req.nextUrl.searchParams.get('state') ?? ''
   const cookieState = req.cookies.get('google_oauth_state')?.value ?? ''
-  const code       = req.nextUrl.searchParams.get('code') ?? ''
+  const code = req.nextUrl.searchParams.get('code') ?? ''
   const oauthError = req.nextUrl.searchParams.get('error')
 
-  if (oauthError) return signInError(oauthError)
-  if (!urlState || !cookieState || urlState !== cookieState || !code) {
-    return signInError('invalid_state')
-  }
+  if (oauthError) return signInError(KNOWN_GOOGLE_ERRORS.has(oauthError) ? oauthError : 'oauth_error')
+  if (!urlState || !cookieState || urlState !== cookieState || !code) return signInError('invalid_state')
 
-  // returnTo stored in a separate cookie (simpler than encoding in state)
-  const rawReturnTo = req.cookies.get('google_oauth_return_to')?.value ?? ''
-  const returnTo = sanitizeReturnTo(rawReturnTo || undefined) || '/settings'
-
-  const clientId     = process.env.GOOGLE_CLIENT_ID
+  const clientId = process.env.GOOGLE_CLIENT_ID
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET
   if (!clientId || !clientSecret) return signInError('oauth_not_configured')
 
@@ -93,45 +113,64 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
         redirect_uri: redirectUri,
         grant_type: 'authorization_code',
       }),
+      cache: 'no-store',
     })
-    if (!tokenRes.ok) {
-      const body = await tokenRes.text().catch(() => '')
-      return signInError('token_exchange_failed', `${tokenRes.status} ${body.slice(0, 100)}`)
-    }
+    if (!tokenRes.ok) return signInError('token_exchange_failed')
     const json = (await tokenRes.json()) as Record<string, unknown>
     if (typeof json.id_token !== 'string') return signInError('no_id_token')
     idToken = json.id_token
-  } catch (e) {
-    return signInError('network_error', e instanceof Error ? e.message : String(e))
+  } catch {
+    return signInError('network_error')
   }
 
-  // ── 3. Decode ID token ────────────────────────────────────────────────────
-  const claims = decodeJwtPayload(idToken)
-  if (!claims) return signInError('invalid_id_token')
+  // ── 3. Verify Google's signed identity token ──────────────────────────────
+  let claims: Record<string, unknown>
+  try {
+    const verified = await jwtVerify(idToken, GOOGLE_JWKS, {
+      issuer: GOOGLE_ISSUERS,
+      audience: clientId,
+    })
+    claims = verified.payload as Record<string, unknown>
+  } catch {
+    return signInError('invalid_id_token')
+  }
 
   const googleSub = typeof claims.sub === 'string' ? claims.sub : ''
-  const email     = (typeof claims.email === 'string' ? claims.email : '').toLowerCase().trim()
-  const name      = (
+  const email = (typeof claims.email === 'string' ? claims.email : '').toLowerCase().trim()
+  const emailVerified = claims.email_verified === true || claims.email_verified === 'true'
+  const name = (
     (typeof claims.name === 'string' && claims.name.trim()) ||
-    (typeof claims.given_name === 'string' && (claims.given_name as string).trim()) ||
+    (typeof claims.given_name === 'string' && claims.given_name.trim()) ||
     email.split('@')[0] ||
     'User'
   )
+
   if (!email || !googleSub) return signInError('missing_email')
+  if (!emailVerified) return signInError('email_not_verified')
 
   // ── 4. Find or create Payload user ────────────────────────────────────────
-  let payloadClient
+  let payloadClient: Awaited<ReturnType<typeof getPayloadClient>>
   try {
     payloadClient = await getPayloadClient()
-  } catch (e) {
-    return signInError('db_unavailable', e instanceof Error ? e.message : String(e))
+  } catch {
+    return signInError('db_unavailable')
   }
 
   let userId: string | number
   let userRole = 'viewer'
   let userEmail = email
 
-  // 4a. Find existing user by email
+  async function findExistingUser(): Promise<Record<string, unknown> | null> {
+    const result = await payloadClient.find({
+      collection: 'users',
+      where: { email: { equals: email } },
+      limit: 1,
+      overrideAccess: true,
+      depth: 0,
+    })
+    return (result.docs[0] as Record<string, unknown> | undefined) ?? null
+  }
+
   let existingDocs: Record<string, unknown>[] = []
   try {
     const result = await payloadClient.find({
@@ -142,28 +181,18 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       depth: 0,
     })
     existingDocs = result.docs as Record<string, unknown>[]
-  } catch (e) {
-    return signInError('user_lookup_failed', `find: ${e instanceof Error ? e.message : String(e)}`)
+  } catch {
+    return signInError('user_lookup_failed')
   }
 
   if (existingDocs.length > 0) {
-    // 4b. Existing user
     const doc = existingDocs[0]
-    userId    = doc.id as string | number
-    userRole  = typeof doc.role === 'string' ? doc.role : 'viewer'
+    userId = doc.id as string | number
+    userRole = typeof doc.role === 'string' ? doc.role : 'viewer'
     userEmail = typeof doc.email === 'string' ? doc.email : email
-    // Link Google ID if not already set (non-fatal, skipped if column missing)
-    if (!doc.googleId) {
-      payloadClient.update({
-        collection: 'users',
-        id: userId,
-        data: { googleId: googleSub } as Record<string, unknown>,
-        overrideAccess: true,
-      }).catch(() => { /* googleId column may not exist — non-fatal */ })
-    }
   } else {
-    // 4c. New user — create with role 'viewer'
-    const password = `g-${googleSub.slice(0, 8)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+    // Google-created accounts receive only the non-privileged viewer role.
+    const password = randomBytes(32).toString('base64url')
     try {
       const created = await payloadClient.create({
         collection: 'users',
@@ -171,34 +200,23 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
         overrideAccess: true,
         depth: 0,
       }) as Record<string, unknown>
-      userId    = created.id as string | number
-      userRole  = 'viewer'
+      userId = created.id as string | number
+      userRole = 'viewer'
       userEmail = email
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e)
-      // Race condition: user was created between our find and create — retry find
-      if (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('duplicate') || msg.toLowerCase().includes('registered')) {
+      if (isDuplicateError(e)) {
+        // A concurrent request created the account between find + create.
         try {
-          const retry = await payloadClient.find({
-            collection: 'users',
-            where: { email: { equals: email } },
-            limit: 1,
-            overrideAccess: true,
-            depth: 0,
-          })
-          if (retry.docs.length > 0) {
-            const doc = retry.docs[0] as Record<string, unknown>
-            userId    = doc.id as string | number
-            userRole  = typeof doc.role === 'string' ? doc.role : 'viewer'
-            userEmail = typeof doc.email === 'string' ? doc.email : email
-          } else {
-            return signInError('user_lookup_failed', `create+retry: ${msg}`)
-          }
-        } catch (retryErr) {
-          return signInError('user_lookup_failed', `retry: ${retryErr instanceof Error ? retryErr.message : String(retryErr)}`)
+          const retry = await findExistingUser()
+          if (!retry) return signInError('user_lookup_failed')
+          userId = retry.id as string | number
+          userRole = typeof retry.role === 'string' ? retry.role : 'viewer'
+          userEmail = typeof retry.email === 'string' ? retry.email : email
+        } catch {
+          return signInError('user_lookup_failed')
         }
       } else {
-        return signInError('user_lookup_failed', `create: ${msg}`)
+        return signInError('user_lookup_failed')
       }
     }
   }
@@ -207,25 +225,19 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   let token: string
   let exp: number
   try {
-    const minted = await mintPayloadToken({ id: userId!, email: userEmail, role: userRole, collection: 'users' })
+    const minted = await mintPayloadToken({ id: userId, email: userEmail, role: userRole, collection: 'users' })
     token = minted.token
     exp   = minted.exp
-  } catch (e) {
-    return signInError('token_mint_failed', e instanceof Error ? e.message : String(e))
+  } catch {
+    return signInError('token_mint_failed')
   }
 
   // ── 6. Set cookies and redirect ───────────────────────────────────────────
   const response = NextResponse.redirect(new URL(returnTo, req.url))
-
-  // Clear state + returnTo cookies
-  for (const name of ['google_oauth_state', 'google_oauth_return_to']) {
-    response.cookies.set(name, '', { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 0 })
-  }
-
-  // Set Payload auth cookie
+  clearOAuthCookies(response)
   response.cookies.set('payload-token', token, {
     httpOnly: true,
-    secure: true,
+    secure: secureCookies,
     sameSite: 'lax',
     path: '/',
     expires: new Date(exp * 1000),

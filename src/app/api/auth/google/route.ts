@@ -1,35 +1,31 @@
 /**
  * GET /api/auth/google
  *
- * Initiates Google OAuth 2.0. Generates a random state nonce, stores it
- * in an HTTP-only cookie, then redirects to Google's authorization endpoint.
- *
- * Required environment variables:
- *   GOOGLE_CLIENT_ID  — Google Cloud Console → Credentials
- *
- * Redirect URIs to register in Google Cloud Console:
- *   https://pulse-consultant.vercel.app/api/auth/google/callback
- *   http://localhost:3000/api/auth/google/callback
+ * Starts Google OAuth 2.0 with CSRF state and a safe in-app returnTo path.
+ * Required production environment variables: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET.
  */
 import { randomBytes } from 'crypto'
 import { type NextRequest, NextResponse } from 'next/server'
+import { sanitizeReturnTo } from '@/lib/returnTo'
+
+const secureCookies = process.env.NODE_ENV === 'production'
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
+  const requestedReturnTo = req.nextUrl.searchParams.get('returnTo') || req.nextUrl.searchParams.get('next') || undefined
+  const returnTo = sanitizeReturnTo(requestedReturnTo)
   const clientId = process.env.GOOGLE_CLIENT_ID
+
   if (!clientId) {
-    return NextResponse.json({ error: 'Google OAuth is not configured.' }, { status: 503 })
+    const url = new URL('/sign-in', req.url)
+    url.searchParams.set('error', 'oauth_not_configured')
+    url.searchParams.set('returnTo', returnTo)
+    return NextResponse.redirect(url)
   }
 
-  // Derive redirectUri from the incoming request so it always matches the
-  // exact domain/protocol the browser hit (production, preview, localhost).
+  // The callback must byte-for-byte match an authorized redirect URI registered
+  // with Google. It is derived from this request's public origin + exact path.
   const redirectUri = new URL('/api/auth/google/callback', req.url).toString()
-
-  // Simple hex nonce — stored directly in the cookie and sent as ?state to Google.
-  // We keep returnTo in a separate cookie to avoid state encoding complexity.
   const state = randomBytes(16).toString('hex')
-
-  // Optional returnTo — stored separately so state stays a simple string
-  const returnTo = req.nextUrl.searchParams.get('returnTo') || ''
 
   const params = new URLSearchParams({
     client_id: clientId,
@@ -41,29 +37,16 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     prompt: 'select_account',
   })
 
-  const response = NextResponse.redirect(
-    `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`,
-  )
-
-  // State cookie — plain hex string, matches what Google returns unchanged
-  response.cookies.set('google_oauth_state', state, {
+  const response = NextResponse.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`)
+  const cookieOptions = {
     httpOnly: true,
-    secure: true,
-    sameSite: 'lax',
+    secure: secureCookies,
+    sameSite: 'lax' as const,
     path: '/',
     maxAge: 600,
-  })
-
-  // returnTo in a separate cookie so we don't complicate state encoding
-  if (returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//')) {
-    response.cookies.set('google_oauth_return_to', returnTo, {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 600,
-    })
   }
 
+  response.cookies.set('google_oauth_state', state, cookieOptions)
+  response.cookies.set('google_oauth_return_to', returnTo, cookieOptions)
   return response
 }

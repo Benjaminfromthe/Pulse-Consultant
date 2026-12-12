@@ -54,6 +54,7 @@ export default function SettingsForm({
   const photoUrl = photoObj?.url || ''
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(displayEmail.trim())
   const [pending, setPending] = useState(false)
+  const [logoutPending, setLogoutPending] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
@@ -63,14 +64,19 @@ export default function SettingsForm({
     if (!trimmed) { setError('Display name cannot be empty.'); return }
     if (!emailValid) { setError('Enter a valid email address.'); return }
     if (!userId) { setError('User id missing; cannot save.'); return }
-    const unchanged = trimmed === name && emailTrimmed === email && phoneTrimmed === (typeof user.phone === 'string' ? user.phone : phoneTrimmed) && !!photoId
-    if (trimmed === name && emailTrimmed === email) { /* still allow photo/phone checks below */ }
-    if (unchanged) { setMessage('Profile is already up to date.'); return }
+
+    const originalPhone = typeof user.phone === 'string' ? user.phone.trim() : ''
+    const changes: Record<string, unknown> = {}
+    if (trimmed !== name) changes.name = trimmed
+    if (emailTrimmed !== email) changes.email = emailTrimmed
+    if (phoneTrimmed !== originalPhone) changes.phone = phoneTrimmed || null
+    if (Object.keys(changes).length === 0) { setMessage('Display name is already up to date.'); return }
+
     setPending(true)
     try {
-      const res = await fetch(`/api/users/${encodeURIComponent(userId)}`, { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name: trimmed, email: emailTrimmed, phone: phoneTrimmed || null, photo: photoId || null }) }) // never send role/password/googleId/privileged fields
+      const res = await fetch(`/api/users/${encodeURIComponent(userId)}`, { method:'PATCH', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify(changes) }) // never send role/password/googleId/privileged fields
       if (!res.ok) { let msg='Could not update profile.'; try{const json=await res.json();const errs=Array.isArray(json?.errors)?json.errors:[];msg=errs.map((x:{message?:string})=>String(x?.message||'')).filter(Boolean).join(' ')||json?.message||msg}catch{} setError(String(msg)); return }
-      setMessage('Profile saved.'); void refreshSession(); router.refresh()
+      setMessage('Display name saved.'); void refreshSession(); router.refresh()
     } catch { setError('Network error. Please try again.') } finally { setPending(false) }
   }
 
@@ -87,11 +93,18 @@ export default function SettingsForm({
 
   async function removePhoto(){ if(!userId)return; setPhotoId(''); try{await fetch(`/api/users/${encodeURIComponent(userId)}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({photo:null})});setMessage('Profile picture removed.');void refreshSession();router.refresh()}catch{setError('Could not remove picture.')} }
 
-  function handleLogOut() {
-    if (pending) return
+  async function handleLogOut() {
+    if (logoutPending) return
+    setLogoutPending(true)
+    setError('')
+    setMessage('')
     // clearUser drops the client session state immediately; logout POSTs
-    // /api/users/logout, then refreshes the router and redirects home.
-    void logout(router, clearUser)
+    // /api/users/logout, then navigates home and refreshes server components.
+    try {
+      await logout(router, clearUser)
+    } finally {
+      setLogoutPending(false)
+    }
   }
 
   return (
@@ -138,7 +151,7 @@ export default function SettingsForm({
         <div className="flex items-center gap-3 mb-5">
           <label className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] cursor-pointer"><Camera className="w-4 h-4 shrink-0" aria-hidden="true"/>Upload photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml" className="sr-only" onChange={(e)=>void uploadPhoto(e.target.files?.[0]||null)} disabled={photoUploading}/></label>
           {photoId && <button type="button" onClick={()=>void removePhoto()} className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"><Trash2 className="w-4 h-4 shrink-0" aria-hidden="true"/>Remove</button>}
-          {photoUploading && <span className="text-sm text-[#59636E]">Uploading�</span>}
+          {photoUploading && <span className="text-sm text-[#59636E]">Uploading...</span>}
         </div>
         <p className="text-sm text-[#59636E] mb-5">
           The name shown in your account menu and comments.
@@ -178,11 +191,12 @@ export default function SettingsForm({
         </p>
         <button
           type="button"
-          onClick={handleLogOut}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#087F75] px-6 py-3 text-sm font-semibold text-white hover:bg-[#066860] transition-colors"
+          onClick={() => void handleLogOut()}
+          disabled={logoutPending}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#087F75] px-6 py-3 text-sm font-semibold text-white hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-          Log Out
+          {logoutPending ? 'Logging out...' : 'Log Out'}
         </button>
       </section>
     </div>

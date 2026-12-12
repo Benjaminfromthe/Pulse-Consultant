@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react'
 import { usePathname } from 'next/navigation'
+import { clearExpiredBrowserCookies } from '@/lib/logout'
 
 export type SessionStatus = 'loading' | 'authenticated' | 'anonymous'
 
@@ -40,9 +41,9 @@ const AuthSessionContext = createContext<AuthSession>({
 
 /**
  * Single source of truth for the client-side session state.
- * - `refresh()` GET `/api/users/me` `credentials:'include'`.
+ * - `refresh()` GET `/api/users/me` `credentials:'include'`, `cache:'no-store'`.
  * - `logout()` POST `/api/users/logout` `credentials:'include'`, clears client state immediately,
- *   then callers can `router.refresh()`. Server components re-read `payload-token`.
+ *   then callers navigate/refresh. Server components re-read `payload-token`.
  */
 export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>('loading')
@@ -55,7 +56,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     const epoch = ++epochRef.current
     try {
-      const r = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' })
+      const r = await fetch('/api/users/me', { credentials: 'include', cache: 'no-store' })
       const data: Record<string, unknown> | null = r.ok ? await r.json() : null
       if (epoch !== epochRef.current) return
       if (data?.user && typeof data.user === 'object') {
@@ -90,6 +91,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     epochRef.current += 1
     setUser(null)
     setStatus('anonymous')
+    clearExpiredBrowserCookies()
     let ok = false
     try {
       const res = await fetch('/api/users/logout', {
@@ -101,6 +103,10 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     } catch {
       ok = false
     }
+    epochRef.current += 1
+    setUser(null)
+    setStatus('anonymous')
+    clearExpiredBrowserCookies()
     return ok
   }, [])
 

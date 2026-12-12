@@ -20,5 +20,8 @@ export default async function SignUpPage({
   const user = await getCurrentUser()
   if (user) redirect(returnTo)
 
-  return <AuthCard defaultMode="signup" returnTo={returnTo} />
+  const rawError = params.error
+  const oauthError = typeof rawError === 'string' ? rawError : null
+
+  return <AuthCard defaultMode="signup" returnTo={returnTo} oauthError={oauthError} />
 }

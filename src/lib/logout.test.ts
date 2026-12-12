@@ -10,7 +10,7 @@ afterEach(() => {
 })
 
 describe('logout helper', () => {
-  it('clears client state first, POSTs /api/users/logout, then refreshes and pushes home', async () => {
+  it('clears client state first and again after logout, POSTs /api/users/logout, then refreshes and pushes home', async () => {
     const onLoggedOut = vi.fn()
     const router = { refresh: vi.fn(), push: vi.fn() }
     const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }))
@@ -18,8 +18,9 @@ describe('logout helper', () => {
 
     await logout(router, onLoggedOut)
 
-    // Client state drops before the POST fires.
-    expect(onLoggedOut).toHaveBeenCalledTimes(1)
+    // Client state drops before the POST fires and is invalidated again after.
+    expect(onLoggedOut).toHaveBeenCalledTimes(2)
+    expect(onLoggedOut.mock.invocationCallOrder[0]).toBeLessThan(fetchMock.mock.invocationCallOrder[0])
     expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(1)
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('/api/users/logout')
@@ -38,7 +39,7 @@ describe('logout helper', () => {
 
     await expect(logout(router, onLoggedOut)).resolves.toBeUndefined()
 
-    expect(onLoggedOut).toHaveBeenCalledTimes(1)
+    expect(onLoggedOut).toHaveBeenCalledTimes(2)
     expect(router.refresh).toHaveBeenCalledTimes(1)
     expect(router.push).toHaveBeenCalledWith('/')
   })
