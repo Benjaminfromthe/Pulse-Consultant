@@ -1,8 +1,7 @@
 'use server'
 
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { jwtVerify } from 'jose'
 import { AuthenticationError } from 'payload'
 import { getPayloadClient } from '@/lib/payload'
 
@@ -151,10 +150,6 @@ export async function signOut(): Promise<void> {
   redirect('/')
 }
 
-function payloadSecret(): string {
-  return process.env.PAYLOAD_SECRET || 'fallback-secret-change-me'
-}
-
 function safePhoto(photo: unknown): unknown {
   if (typeof photo === 'string' || typeof photo === 'number') return photo
   if (!photo || typeof photo !== 'object') return null
@@ -181,46 +176,16 @@ function safeUser(doc: Record<string, unknown>, claims: Record<string, unknown>)
   }
 }
 
-function safeClaims(claims: Record<string, unknown>): Record<string, unknown> {
-  return safeUser({}, claims)
-}
-
 /** Return a safe, current session user; never expose password hashes or tokens. */
 export async function getCurrentUser(): Promise<Record<string, unknown> | null> {
-  const cookieStore = await cookies()
-  const token = cookieStore.get('payload-token')?.value
-  if (!token) return null
-
-  let claims: Record<string, unknown>
-  try {
-    const secretKey = new TextEncoder().encode(payloadSecret())
-    const verified = await jwtVerify(token, secretKey, { algorithms: ['HS256'] })
-    claims = verified.payload as Record<string, unknown>
-  } catch {
-    return null
-  }
-
-  const id = claims.id
-  if (id === undefined || id === null || id === '') return null
-  if (claims.collection !== undefined && claims.collection !== 'users') return null
-
-  const claimsFallback = safeClaims(claims)
   try {
     const payloadClient = await getPayloadClient()
-    const doc = await payloadClient.findByID({
-      collection: 'users',
-      id: id as string | number,
-      overrideAccess: true,
-      depth: 1,
-      disableErrors: true,
-      showHiddenFields: false,
-    }) as Record<string, unknown> | null
-
-    if (!doc) return null
-    return safeUser(doc, claims)
+    const result = await payloadClient.auth({ headers: await headers() })
+    const user = result.user
+    if (!user) return null
+    if (user.collection && user.collection !== 'users') return null
+    return safeUser(user as unknown as Record<string, unknown>, {})
   } catch {
-    // The signed session remains valid if profile hydration is temporarily
-    // unavailable. Only safe, signed claims are returned; no secrets leak.
-    return claimsFallback
+    return null
   }
 }

@@ -34,8 +34,7 @@ async function mintPayloadToken(user: {
   email: string
   role?: string
   collection: string
-}): Promise<{ token: string; exp: number }> {
-  const secret = process.env.PAYLOAD_SECRET || 'fallback-secret-change-me'
+}, secret: string): Promise<{ token: string; exp: number }> {
   const secretKey = new TextEncoder().encode(secret)
   const issuedAt = Math.floor(Date.now() / 1000)
   const exp = issuedAt + PAYLOAD_TOKEN_EXPIRATION
@@ -225,7 +224,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   let token: string
   let exp: number
   try {
-    const minted = await mintPayloadToken({ id: userId, email: userEmail, role: userRole, collection: 'users' })
+    const minted = await mintPayloadToken({ id: userId, email: userEmail, role: userRole, collection: 'users' }, payloadClient.secret)
     token = minted.token
     exp   = minted.exp
   } catch {
