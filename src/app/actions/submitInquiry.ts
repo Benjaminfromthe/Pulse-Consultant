@@ -1,7 +1,13 @@
 'use server'
 
+import { getCurrentUser } from '@/app/actions/auth'
 import { inquirySchema, CONSULTING_SERVICES, SECTORS } from '@/lib/schemas/inquirySchema'
 import { getPayloadClient } from '@/lib/payload'
+import {
+  renderAdvisorEmail,
+  sendAdvisorNotification,
+} from '@/lib/notifications'
+import { REQUEST_CONFIRMATION_MESSAGE } from '@/lib/requestMessages'
 
 export type SubmitInquiryState = {
   success: boolean
@@ -13,6 +19,16 @@ export async function submitInquiry(
   _prevState: SubmitInquiryState,
   formData: FormData
 ): Promise<SubmitInquiryState> {
+  // Browsing is public; completing a mandate inquiry requires an account so
+  // the request can be tied to a known profile and contacted reliably.
+  const user = await getCurrentUser()
+  if (!user) {
+    return {
+      success: false,
+      message: 'Please sign in or create an account to send your inquiry.',
+    }
+  }
+
   const raw = {
     fullName: formData.get('fullName'),
     email: formData.get('email'),
@@ -32,20 +48,22 @@ export async function submitInquiry(
     }
   }
 
-  // Persist the inquiry to the database (alongside the email notification below).
-  // Failure here must NOT fail the user-facing submission — the email still sends.
+  const inquiry = result.data
+
+  // Persist first so a transport hiccup never loses the request. A database
+  // failure must not stop the email notification from reaching the advisor.
   try {
     const payload = await getPayloadClient()
     await payload.create({
       collection: 'inquiries',
       data: {
-        fullName: result.data.fullName,
-        email: result.data.email,
-        phone: result.data.phone,
-        company: result.data.company,
-        service: result.data.service,
-        sector: result.data.sector,
-        message: result.data.message,
+        fullName: inquiry.fullName,
+        email: inquiry.email,
+        phone: inquiry.phone,
+        company: inquiry.company,
+        service: inquiry.service,
+        sector: inquiry.sector,
+        message: inquiry.message,
         status: 'new',
         source: 'contact-page',
       },
@@ -55,33 +73,37 @@ export async function submitInquiry(
     console.error('Failed to log inquiry to database:', err)
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  if (apiKey && !apiKey.startsWith('re_placeholder')) {
-    try {
-      const { Resend } = await import('resend')
-      const resend = new Resend(apiKey)
+  const serviceLabel =
+    CONSULTING_SERVICES.find((s) => s.value === inquiry.service)?.label ?? inquiry.service
+  const sectorLabel = SECTORS.find((s) => s.value === inquiry.sector)?.label ?? inquiry.sector
 
-      const serviceLabel =
-        CONSULTING_SERVICES.find((s) => s.value === result.data.service)?.label ??
-        result.data.service
-      const sectorLabel =
-        SECTORS.find((s) => s.value === result.data.sector)?.label ?? result.data.sector
+  const notification = await sendAdvisorNotification({
+    subject: `New Inquiry: ${serviceLabel} — ${inquiry.company}`,
+    replyTo: inquiry.email,
+    html: renderAdvisorEmail({
+      heading: 'New Client Inquiry',
+      subheading: 'Pulse Consultant — Website Submission',
+      rows: [
+        { label: 'Name', value: inquiry.fullName },
+        { label: 'Email', value: inquiry.email },
+        { label: 'Phone', value: inquiry.phone },
+        { label: 'Company', value: inquiry.company },
+        { label: 'Service', value: serviceLabel },
+        { label: 'Sector', value: sectorLabel },
+      ],
+      bodyLabel: 'Business Challenge',
+      body: inquiry.message,
+    }),
+  })
 
-      await resend.emails.send({
-        from: `Pulse Consultant Website <${process.env.RESEND_FROM_EMAIL || 'inquiries@pulseconsultant.com'}>`,
-        to: [process.env.RESEND_TO_EMAIL || 'inquiries@pulseconsultant.com'],
-        replyTo: result.data.email,
-        subject: `New Inquiry: ${serviceLabel} — ${result.data.company}`,
-        html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;"><div style="background: #102337; padding: 24px 32px;"><h1 style="color: #C9AD76; font-size: 20px; margin: 0;">New Client Inquiry</h1><p style="color: rgba(255,255,255,0.7); margin: 4px 0 0; font-size: 14px;">Pulse Consultant — Website Submission</p></div><div style="padding: 32px; background: #FFFFFF; border: 1px solid #D9D7D0;"><table style="width: 100%; border-collapse: collapse;"><tr><td style="padding: 8px 0; color: #59636E; font-size: 13px; width: 140px;">Name</td><td style="padding: 8px 0; font-weight: 600; color: #102337;">${result.data.fullName}</td></tr><tr><td style="padding: 8px 0; color: #59636E; font-size: 13px;">Email</td><td style="padding: 8px 0; color: #087F75;">${result.data.email}</td></tr><tr><td style="padding: 8px 0; color: #59636E; font-size: 13px;">Phone</td><td style="padding: 8px 0; color: #102337;">${result.data.phone}</td></tr><tr><td style="padding: 8px 0; color: #59636E; font-size: 13px;">Company</td><td style="padding: 8px 0; font-weight: 600; color: #102337;">${result.data.company}</td></tr><tr><td style="padding: 8px 0; color: #59636E; font-size: 13px;">Service</td><td style="padding: 8px 0;"><span style="background: rgba(8,127,117,0.1); color: #087F75; padding: 2px 10px; border-radius: 9999px; font-size: 13px;">${serviceLabel}</span></td></tr><tr><td style="padding: 8px 0; color: #59636E; font-size: 13px;">Sector</td><td style="padding: 8px 0; color: #102337;">${sectorLabel}</td></tr></table><div style="margin-top: 24px; padding: 16px; background: #F5F3EE; border-radius: 6px; border-left: 3px solid #C9AD76;"><p style="color: #59636E; font-size: 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em;">Business Challenge</p><p style="color: #102337; margin: 0; line-height: 1.6;">${result.data.message}</p></div></div><div style="padding: 16px 32px; background: #F5F3EE; text-align: center;"><p style="color: #59636E; font-size: 12px; margin: 0;">Pulse Consultant · Strategic Insights. Financial Solutions. Sustainable Growth.</p></div></div>`,
-      })
-    } catch (err) {
-      console.error('Resend error:', err)
-    }
+  if (!notification.ok) {
+    // Keep the visitor on the form so they can retry once mail transport is
+    // available again.
+    console.error(
+      `[inquiry] saved for ${inquiry.email} but the advisor notification failed.`,
+    )
+    return { success: false, message: notification.message }
   }
 
-  return {
-    success: true,
-    message:
-      'Thank you for your inquiry. A member of our team will contact you within one business day.',
-  }
+  return { success: true, message: REQUEST_CONFIRMATION_MESSAGE }
 }

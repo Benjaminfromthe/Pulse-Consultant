@@ -18,6 +18,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
         id: user.id,
         email: user.email,
         name: user.name,
+        phone: user.phone ?? null,
         role: user.role ?? 'viewer',
         collection: 'users',
       },

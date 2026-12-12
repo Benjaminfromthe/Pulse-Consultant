@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import ConsultationModal from '@/components/contact/ConsultationModal'
-import { buildWhatsAppUrl } from '@/lib/whatsapp'
+import GatedWhatsAppLink from '@/components/auth/GatedWhatsAppLink'
 
 export default function ContactSection() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -61,10 +61,8 @@ export default function ContactSection() {
             </span>
           </button>
 
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
+          <GatedWhatsAppLink
+            returnTo="/#contact"
             className="bg-[#25D366] rounded-xl shadow-card-1 hover:shadow-card-2 p-8 text-center transition-all group block"
           >
             <span className="text-4xl mb-4 block">💬</span>
@@ -77,7 +75,7 @@ export default function ContactSection() {
             <span className="inline-block mt-4 text-sm font-semibold text-white/90 group-hover:text-white transition-colors">
               Chat Now →
             </span>
-          </a>
+          </GatedWhatsAppLink>
         </div>
       </div>
 

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   Menu, X, Calendar, Download, ChevronRight, User
 } from 'lucide-react'
-import { companyProfileUrl } from '@/lib/companyProfileUrl'
+import ProfileGateLink from '@/components/auth/ProfileGateLink'
 import AuthGateModal from '@/components/auth/AuthGateModal'
 import { useAuthGate } from '@/hooks/useAuthGate'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
@@ -287,13 +287,12 @@ export default function Header() {
                 </Link>
               </>
             ) : null}
-            <a
-              href={companyProfileUrl()}
+            <ProfileGateLink
               className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
             >
               <Download className="w-4 h-4 shrink-0" />
               Executive Capability Profile
-            </a>
+            </ProfileGateLink>
             <Link
               href="/contact"
               onClick={(e) => {

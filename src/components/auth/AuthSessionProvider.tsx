@@ -18,6 +18,7 @@ export type SessionUser = {
   id?: string | number
   name?: string
   email?: string
+  phone?: string | null
   role?: string
   googleId?: string | null
 } | null
