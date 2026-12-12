@@ -33,9 +33,12 @@ export default function CaseStudyCard({
           <p className="text-sm text-slate-600 mb-3">{authorizedClientName}</p>
         )}
         {challengeExcerpt && (
-          <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-4">
-            {challengeExcerpt}
-          </p>
+          <div className="mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-teal mb-1">Challenge</p>
+            <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
+              {challengeExcerpt}
+            </p>
+          </div>
         )}
         {metrics.length > 0 && (
           <div className="flex gap-4 mb-4">
@@ -54,7 +57,7 @@ export default function CaseStudyCard({
             href={`/projects/${slug}`}
             className="text-teal font-semibold text-sm hover:underline"
           >
-            View Case Study →
+            View Mandate →
           </Link>
         </div>
       </div>

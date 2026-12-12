@@ -19,7 +19,7 @@ const leadership = [
     bio: 'A seasoned financial strategist leading corporate advisory mandates across West Africa.',
   },
   {
-    name: 'Mrs. Adaeze Nwosu',
+    name: 'Pulse Consultant',
     title: 'Managing Director, Strategic Advisory',
     bio: 'Former investment banker turned strategic architect. Specializes in cross-border M&A and capital structure optimization.',
   },

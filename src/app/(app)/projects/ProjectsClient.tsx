@@ -130,7 +130,7 @@ export default function ProjectsClient({
 
             {/* Result count */}
             <span className="ml-auto text-sm text-slate-600">
-              {filtered.length} project{filtered.length !== 1 ? 's' : ''} found
+              {filtered.length} mandate{filtered.length !== 1 ? 's' : ''} found
             </span>
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function ProjectsClient({
           </div>
         ) : (
           <div className="py-24 text-center">
-            <p className="text-slate-600 text-lg mb-6">No projects match your filters.</p>
+            <p className="text-slate-600 text-lg mb-6">No mandates match your filters.</p>
             {hasFilters && (
               <button
                 onClick={clearFilters}

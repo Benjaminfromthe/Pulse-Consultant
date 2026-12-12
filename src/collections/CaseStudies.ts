@@ -29,13 +29,13 @@ export const CaseStudies: CollectionConfig = {
       type: 'group',
       label: 'Engagement Details',
       fields: [
-        { name: 'businessChallenge', type: 'richText', required: true, label: 'Business Challenge' },
-        { name: 'assignmentScope', type: 'richText', required: true, label: 'Assignment Scope' },
-        { name: 'consultingApproach', type: 'richText', required: true, label: 'Consulting Approach' },
+        { name: 'businessChallenge', type: 'richText', required: true, label: 'Challenge' },
+        { name: 'assignmentScope', type: 'richText', required: true, label: 'Role' },
+        { name: 'consultingApproach', type: 'richText', required: true, label: 'Solution' },
         {
           name: 'deliverables',
           type: 'array',
-          label: 'Deliverables',
+          label: 'Execution',
           fields: [{ name: 'deliverable', type: 'text', required: true }],
         },
       ],
@@ -43,7 +43,7 @@ export const CaseStudies: CollectionConfig = {
     {
       name: 'results',
       type: 'group',
-      label: 'Verified Results',
+      label: 'Measurable Outcome',
       fields: [
         { name: 'summary', type: 'richText', label: 'Results Summary' },
         {

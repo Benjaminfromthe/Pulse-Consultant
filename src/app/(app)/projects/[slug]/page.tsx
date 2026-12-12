@@ -12,7 +12,28 @@ interface Props {
 }
 
 function renderField(val: unknown): string {
-  return typeof val === 'string' ? val : '[Content available in CMS]'
+  if (typeof val === 'string') return val
+  if (!val || typeof val !== 'object') return ''
+
+  const root = (val as { root?: { children?: unknown[] } }).root
+  if (!root || !Array.isArray(root.children)) return ''
+
+  function collectText(node: unknown): string {
+    if (!node || typeof node !== 'object') return ''
+    const current = node as { text?: unknown; children?: unknown[] }
+    const ownText = typeof current.text === 'string' ? current.text : ''
+    const childText = Array.isArray(current.children)
+      ? current.children.map(collectText).join('')
+      : ''
+    return ownText + childText
+  }
+
+  const blocks: string[] = []
+  for (const child of root.children) {
+    const text = collectText(child).trim()
+    if (text) blocks.push(text)
+  }
+  return blocks.join('\n\n')
 }
 
 export async function generateStaticParams() {
@@ -147,14 +168,14 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
             <div className="flex items-center gap-1 mb-space-sm">
               <CircleAlert className="w-4 h-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-              <h2 className="font-headline-sm text-headline-sm text-[#102337]">Business Challenge</h2>
+              <h2 className="font-headline-sm text-headline-sm text-[#102337]">Challenge</h2>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{renderField(engagement.businessChallenge)}</p>
           </div>
           <div className="p-space-md rounded-lg bg-surface-container-lowest shadow-sm">
             <div className="flex items-center gap-1 mb-space-sm">
               <ClipboardList className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
-              <h2 className="font-headline-sm text-headline-sm text-[#102337]">Assignment Scope</h2>
+              <h2 className="font-headline-sm text-headline-sm text-[#102337]">Role</h2>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{renderField(engagement.assignmentScope)}</p>
           </div>
@@ -167,7 +188,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="border-l-4 border-[#C9AD76] pl-space-md">
             <div className="flex items-center gap-1 mb-space-sm">
               <Brain className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
-              <h2 className="font-headline-sm text-headline-sm text-[#102337]">Our Approach</h2>
+              <h2 className="font-headline-sm text-headline-sm text-[#102337]">Solution</h2>
             </div>
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{renderField(engagement.consultingApproach)}</p>
           </div>
@@ -180,7 +201,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-1 mb-space-md">
               <ClipboardCheck className="w-4 h-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-              <h2 className="font-headline-sm text-headline-sm text-white">Deliverables</h2>
+              <h2 className="font-headline-sm text-headline-sm text-white">Execution</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
               {deliverables.map((d, i) => (
@@ -199,7 +220,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-1 mb-space-md">
             <BadgeCheck className="w-4 h-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-            <h2 className="font-headline-sm text-headline-sm text-[#102337]">Verified Results</h2>
+            <h2 className="font-headline-sm text-headline-sm text-[#102337]">Measurable Outcome</h2>
           </div>
           {metrics.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-sm mb-space-md">

@@ -33,7 +33,7 @@ export default function BankingAdvisoryBlueprint({ pillars }: { pillars?: Bankin
           <div className="inline-flex items-center gap-2 text-[#087F75]"><Landmark className="w-4 h-4 shrink-0" aria-hidden="true" /><span className="text-xs font-semibold uppercase tracking-widest">Independent Banking & Corporate Finance Strategy Advisor</span></div>
           <h2 id="banking-blueprint" className="mt-4 text-4xl font-bold tracking-tight text-[#102337]">Strategy. Capital. Growth.</h2>
           <p className="mt-3 text-lg font-semibold text-[#087F75]">Connecting Strategy, Capital and Growth.</p>
-          <p className="mt-4 text-[#59636E] leading-relaxed">Independent advisory for banking institutions, corporates, infrastructure, and investors�shaping strategy, structuring capital, and delivering sustainable growth.</p>
+          <p className="mt-4 text-[#59636E] leading-relaxed">Independent advisory for banking institutions, corporates, infrastructure, and investors—shaping strategy, structuring capital, and delivering sustainable growth.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

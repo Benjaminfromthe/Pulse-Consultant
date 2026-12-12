@@ -10,9 +10,28 @@ import { ChevronRight, User, ArrowLeft, Newspaper } from 'lucide-react'
 interface Props { params: Promise<{ slug: string }> }
 
 function renderBodyText(val: unknown): string {
-  if (!val) return ''
   if (typeof val === 'string') return val
-  return '[Article content available in CMS editor]'
+  if (!val || typeof val !== 'object') return ''
+
+  const root = (val as { root?: { children?: unknown[] } }).root
+  if (!root || !Array.isArray(root.children)) return ''
+
+  function collectText(node: unknown): string {
+    if (!node || typeof node !== 'object') return ''
+    const current = node as { text?: unknown; children?: unknown[] }
+    const ownText = typeof current.text === 'string' ? current.text : ''
+    const childText = Array.isArray(current.children)
+      ? current.children.map(collectText).join('')
+      : ''
+    return ownText + childText
+  }
+
+  const blocks: string[] = []
+  for (const child of root.children) {
+    const text = collectText(child).trim()
+    if (text) blocks.push(text)
+  }
+  return blocks.join('\n\n')
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -138,7 +157,7 @@ export default async function InsightDetailPage({ params }: Props) {
                 {String(doc.excerpt ?? '')}
               </p>
               <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                <p>{renderBodyText(doc.body)}</p>
+                <p className="whitespace-pre-line">{renderBodyText(doc.body)}</p>
               </div>
             </div>
           </article>

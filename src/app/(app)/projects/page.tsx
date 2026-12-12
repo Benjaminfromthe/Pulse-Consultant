@@ -160,18 +160,24 @@ export default async function ProjectsPage() {
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-          <span className="text-[#C9AD76]">Projects</span>
+          <span className="text-[#C9AD76]">Experience</span>
         </div>
         <div className="flex items-center gap-1 mb-3">
           <Award className="w-4 h-4 shrink-0 text-[#C9AD76]" />
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Proven Track Record</span>
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Independent Practice & Prior Institutional Experience</span>
         </div>
         <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
-          Projects &amp; Portfolio
+          Selected Experience
         </h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">
-          High-stakes African corporate transactions resolved through strategic precision.
-          All case studies published with explicit client authorisation.
+          Four structured independent-practice advisory mandates across Banking Strategy &amp; Transformation,
+          Corporate Finance &amp; Transaction Advisory, Capital Mobilization &amp; Investment Advisory,
+          and Business Development &amp; Strategic Partnerships.
+        </p>
+        <p className="mt-4 font-body-sm text-body-sm text-white/60 leading-relaxed max-w-3xl">
+          Each mandate follows Challenge → Role → Solution → Execution → Measurable Outcome.
+          Prior institutional experience informs methodology; independent practice is separate.
+          Neutral illustrative patterns are shown where exact client facts and measurable results are pending verification.
         </p>
       </section>
 

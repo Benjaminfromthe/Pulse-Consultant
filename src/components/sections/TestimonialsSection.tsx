@@ -9,8 +9,8 @@ const testimonials = [
   {
     quote:
       'The investment management team at Pulse Consultant has consistently outperformed our benchmarks while maintaining the risk parameters we set together. Truly exceptional partners.',
-    name: 'Dr. Ngozi Adeyemi',
-    company: 'Adeyemi Family Office',
+    name: 'Confidential Client',
+    company: 'Confidential',
     role: 'Principal',
   },
   {
