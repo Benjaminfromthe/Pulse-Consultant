@@ -58,6 +58,20 @@ async function main(): Promise<void> {
   const payload = await getPayload({ config })
 
   /** Find an existing doc by a unique field, or create it. Returns the doc + whether it was created. */
+  async function pruneStale(collection: string, activeSlugs: string[]): Promise<number> {
+    const wanted = new Set(activeSlugs)
+    let removed = 0
+    const all = await payload.find({ collection: collection as never, limit: 1000, overrideAccess: true })
+    for (const doc of (all as unknown as { docs: Doc[] }).docs) {
+      const slug = typeof doc.slug === 'string' ? doc.slug : ''
+      if (slug && !wanted.has(slug)) {
+        await payload.delete({ collection: collection as never, id: doc.id, overrideAccess: true })
+        removed++
+      }
+    }
+    return removed
+  }
+
   async function seedOne(
     collection: string,
     matchField: string,
@@ -71,7 +85,15 @@ async function main(): Promise<void> {
       overrideAccess: true,
     })
     const existing = (found as unknown as { docs: Doc[] }).docs[0]
-    if (existing) return { doc: existing, created: false }
+    if (existing) {
+      const updated = await payload.update({
+        collection: collection as never,
+        id: existing.id,
+        data: data as never,
+        overrideAccess: true,
+      })
+      return { doc: updated as unknown as Doc, created: false }
+    }
     const created = await payload.create({
       collection: collection as never,
       data: data as never,
@@ -502,112 +524,84 @@ async function main(): Promise<void> {
   // ──────────────────────────────────────────────────────────────────────────
   const caseStudyData: Array<Record<string, unknown>> = [
     {
-      projectTitle: 'Capital Restructuring for a Tier-1 Commercial Bank',
-      slug: 'capital-restructuring-tier1-bank',
-      sector: id(industriesBySlug.get('financial-services')!),
-      authorizedClientName: 'A Tier-1 Nigerian Commercial Bank',
+      projectTitle: 'Banking Strategy Transformation for a Regional Commercial Bank',
+      slug: 'banking-strategy-transformation-regional-commercial-bank',
+      sector: id(industriesBySlug.get('banking-financial-institutions')!),
+      authorizedClientName: 'Confidential Client',
+      provenance: 'Structured illustrative mandate pattern; no client, performance, or regulatory claims are asserted.',
       engagement: {
-        businessChallenge: lexicalParagraph(
-          'The bank faced a thinning capital buffer and rising non-performing loans amid a deteriorating macro environment. Leadership needed a credible plan to restore capital adequacy without curtailing lending to core clients.',
-        ),
-        assignmentScope: lexicalParagraph(
-          'A 16-week engagement to assess the loan book, model capital trajectories under stress, and recommend a restructuring and recapitalisation roadmap.',
-        ),
-        consultingApproach: lexicalParagraph(
-          'We combined portfolio diagnostics with scenario-based capital modelling, then worked alongside the CFO and risk committee to prioritise actions and build a board-ready plan.',
-        ),
+        businessChallenge: lexicalParagraph('Challenge: A regional commercial bank needs a clearer strategic direction as digital competition, changing depositor expectations, prudential pressure, and commercial credit pressure alter value pools. Senior leadership requires a realistic path without invented market share or returns.'),
+        assignmentScope: lexicalParagraph('Role: Independent Banking Strategy & Transformation adviser. Scope: diagnose current bank context; assess value pools; design strategic options; shape operating model and digital priorities; develop a phased roadmap; support board recommendation. Verified facts must come from bank diagnostic evidence.'),
+        consultingApproach: lexicalParagraph('Solution & Execution: Build a board-grade diagnostic; analyze customer, product, branch/digital, risk, pricing, and competitive dynamics; prioritize initiatives; establish KPIs; sequencing, governance, change, and value tracking. Recommendations are contingent on verified data and management capacity.'),
         deliverables: [
-          { deliverable: 'Capital adequacy stress model and trajectory' },
-          { deliverable: 'Prioritised NPL workout and provisioning plan' },
-          { deliverable: 'Recapitalisation roadmap with funding options' },
+          { deliverable: 'Executive diagnostic report' },
+          { deliverable: 'Strategic options paper' },
+          { deliverable: 'Transformation roadmap' },
+          { deliverable: 'KPI and value-tracking framework' },
         ],
       },
       results: {
-        summary: lexicalParagraph(
-          'The plan restored the capital buffer ahead of the regulatory deadline and reduced risk-weighted assets through targeted portfolio action.',
-        ),
-        metrics: [
-          { metric: 'Capital adequacy', value: '+320 bps', context: 'Restored above regulatory minimum within 9 months.' },
-          { metric: 'Non-performing loans', value: '-28%', context: 'Targeted workout of the legacy book.' },
-          { metric: 'Operational costs', value: '-18%', context: 'Branch and process rationalisation.' },
-        ],
+        summary: lexicalParagraph('Measurable Outcome: Intended outcomes are clearer board choices, better-prioritized transformation, implementable initiatives, and defined value measures. No numerical result is claimed; verified metrics require evidence and baselines.'),
+        metrics: [],
       },
-      isApprovedForPublic: true,
-      featuredOnHomepage: true,
-      status: 'published',
-    },
-    {
-      projectTitle: 'Cost Transformation for a West African Energy Conglomerate',
-      slug: 'cost-transformation-energy-conglomerate',
-      sector: id(industriesBySlug.get('energy')!),
-      authorizedClientName: 'A Leading West African Energy Conglomerate',
-      engagement: {
-        businessChallenge: lexicalParagraph(
-          'A diversified energy group saw margins compress across volatile commodity cycles and a heavy fixed-cost base. The board needed a structural cost reset, not another round of incremental cuts.',
-        ),
-        assignmentScope: lexicalParagraph(
-          'A group-wide cost and operating-model review across upstream, trading, and corporate functions, with a quantified, sequenced transformation plan.',
-        ),
-        consultingApproach: lexicalParagraph(
-          'We applied zero-based costing to the cost base, benchmarked each function, and rebuilt the operating model around value-adding activities, securing leadership buy-in through a phased business case.',
-        ),
-        deliverables: [
-          { deliverable: 'Zero-based cost baseline and benchmarks' },
-          { deliverable: 'Operating-model and span-of-control redesign' },
-          { deliverable: 'Sequenced transformation plan with savings tracking' },
-        ],
-      },
-      results: {
-        summary: lexicalParagraph(
-          'The programme delivered a structural reduction in the cost base while protecting frontline operational capacity, improving resilience to commodity swings.',
-        ),
-        metrics: [
-          { metric: 'Run-rate cost reduction', value: '-22%', context: 'Sustained into year two.' },
-          { metric: 'Fixed-cost ratio', value: '-9 pts', context: 'Greater operating leverage.' },
-          { metric: 'Cycle-time', value: '-35%', context: 'Faster decision-making in corporate functions.' },
-        ],
-      },
+      relatedService: [],
       isApprovedForPublic: true,
       featuredOnHomepage: false,
       status: 'published',
+      seo: { metaTitle: 'Banking Strategy Transformation', metaDescription: 'Independent banking strategy and transformation mandate.' },
     },
     {
-      projectTitle: 'Supply-Chain Resilience for a Cross-Border Manufacturer',
-      slug: 'supply-chain-resilience-manufacturer',
-      sector: id(industriesBySlug.get('manufacturing')!),
-      authorizedClientName: 'A Cross-Border Manufacturing Group',
+      projectTitle: 'Corporate Finance Transaction Advisory: Growth Acquisition',
+      slug: 'corporate-finance-transaction-advisory-growth-acquisition',
+      sector: id(industriesBySlug.get('banking-financial-institutions')!),
+      authorizedClientName: 'Confidential Client',
+      provenance: 'Structured illustrative mandate pattern; no client, transaction, valuation, or return claims are asserted.',
       engagement: {
-        businessChallenge: lexicalParagraph(
-          'Concentrated sourcing and limited inventory visibility left the manufacturer exposed to import disruption and input inflation, eroding margins and service levels.',
-        ),
-        assignmentScope: lexicalParagraph(
-          'A diagnostic of the end-to-end supply chain followed by a resilience and cost redesign, including sourcing, inventory, and planning improvements.',
-        ),
-        consultingApproach: lexicalParagraph(
-          'We mapped supplier risk and inventory positions, modelled exposure to disruption, and rebuilt planning parameters and dual-sourcing where it mattered most.',
-        ),
-        deliverables: [
-          { deliverable: 'Supply-chain risk and exposure map' },
-          { deliverable: 'Sourcing and inventory policy redesign' },
-          { deliverable: 'Planning and S&OP capability uplift' },
-        ],
+        businessChallenge: lexicalParagraph('Challenge: A corporate sponsor is evaluating an acquisition but needs independent valuation, financial due diligence, capital structure analysis, negotiation criteria, regulatory checklist, and post-close risks.'),
+        assignmentScope: lexicalParagraph('Role: Independent Corporate Finance & Transaction Advisory adviser. Scope: mandate scope; target/transaction analysis; valuation; due diligence; deal structure; financing; negotiation; closing; integration and value capture.'),
+        consultingApproach: lexicalParagraph('Solution & Execution: Build buy-side transaction model; test downside scenarios; diligence revenue, margin, working capital, debt, liabilities, tax, legal, regulatory, commercial, and operational risks; structure financing; support negotiation, approvals, close, and value tracking. All conclusions require verified data.'),
+        deliverables: [ { deliverable: 'Valuation analysis' }, { deliverable: 'Financial due diligence checklist' }, { deliverable: 'Financial model + scenarios' }, { deliverable: 'Deal structure recommendation' }, { deliverable: 'Closing checklist' } ],
       },
-      results: {
-        summary: lexicalParagraph(
-          'The redesign improved service levels while lowering inventory and input costs, giving the group a more resilient and responsive supply chain.',
-        ),
-        metrics: [
-          { metric: 'Inventory holding', value: '-24%', context: 'Lower working capital without service loss.' },
-          { metric: 'Service level', value: '+12 pts', context: 'Improved on-time-in-full.' },
-          { metric: 'Input cost', value: '-15%', context: 'Dual-sourcing and renegotiation.' },
-        ],
-      },
-      isApprovedForPublic: true,
-      featuredOnHomepage: false,
-      status: 'published',
+      results: { summary: lexicalParagraph('Measurable Outcome: Intended outcome is disciplined bid, revised terms, protected downside, cleaner close, and post-close value tracking. No realized return, valuation, or savings are claimed.'), metrics: [] },
+      relatedService: [], isApprovedForPublic: true, featuredOnHomepage: false, status: 'published',
+      seo: { metaTitle: 'Corporate Finance Transaction Advisory', metaDescription: 'Independent M&A, valuation, structuring, and due diligence.' },
     },
+    {
+      projectTitle: 'Capital Mobilization: Senior Debt & Blended Finance',
+      slug: 'capital-mobilization-senior-debt-blended-finance',
+      sector: id(industriesBySlug.get('infrastructure-project-finance')!),
+      authorizedClientName: 'Confidential Client',
+      provenance: 'Structured illustrative mandate pattern; no investor, financing, or project claims are asserted.',
+      engagement: {
+        businessChallenge: lexicalParagraph('Challenge: An infrastructure or corporate sponsor needs to structure financing and mobilize debt, equity, DFI, multilateral, commercial, and blended capital while addressing bankability, risk allocation, and investor readiness.'),
+        assignmentScope: lexicalParagraph('Role: Independent Capital Mobilization & Investment Advisory adviser. Scope: capital requirement; structure; investor universe; information memorandum; financial model; due diligence facilitation; negotiation; close.'),
+        consultingApproach: lexicalParagraph('Solution & Execution: Assess capital need; diagnose bankability; propose senior/commercial/DFI/blended structure; map investor universe; prepare investor-grade materials; run process; support term sheets, conditions precedent, and financial close. No investor interest is presumed.'),
+        deliverables: [ { deliverable: 'Capital mobilization plan' }, { deliverable: 'Capital structure recommendation' }, { deliverable: 'Information memorandum' }, { deliverable: 'Investor target list' }, { deliverable: 'Term sheet matrix' } ],
+      },
+      results: { summary: lexicalParagraph('Measurable Outcome: Intended outcome is a realistic capital package, sharper investor process, and cleared financial close conditions. Funding secured, pricing, tenor, returns, or covenants are not claimed absent evidence.'), metrics: [] },
+      relatedService: [], isApprovedForPublic: true, featuredOnHomepage: false, status: 'published',
+      seo: { metaTitle: 'Capital Mobilization & Investment Advisory', metaDescription: 'Debt, equity, DFI, multilateral, blended finance, and investor readiness.' },
+    },
+    {
+      projectTitle: 'Strategic Partnership & Market Entry',
+      slug: 'strategic-partnership-market-entry',
+      sector: id(industriesBySlug.get('capital-markets')!),
+      authorizedClientName: 'Confidential Client',
+      provenance: 'Structured illustrative mandate pattern; no partnership, market, or revenue claims are asserted.',
+      engagement: {
+        businessChallenge: lexicalParagraph('Challenge: An institution is evaluating market entry or a strategic partnership and needs commercial due diligence, partner evaluation, value proposition, joint venture or commercial structure, and stakeholder alignment.'),
+        assignmentScope: lexicalParagraph('Role: Independent Business Development & Strategic Partnerships adviser. Scope: market scan; target/partner selection; commercial due diligence; strategy; structure; governance; execution; performance.'),
+        consultingApproach: lexicalParagraph('Solution & Execution: Diagnose objective; assess market and partner fit; test commercial attractiveness; structure roles, capital, economics, confidentiality, conflicts, IP, data, regulation, and governance; support outreach, negotiation, close, and value monitoring.'),
+        deliverables: [ { deliverable: 'Market entry strategy' }, { deliverable: 'Partner evaluation framework' }, { deliverable: 'Commercial due diligence report' }, { deliverable: 'Partnership structure' }, { deliverable: 'Implementation roadmap' } ],
+      },
+      results: { summary: lexicalParagraph('Measurable Outcome: Intended outcome is a clear partner/route recommendation, agreed structure, and executable value-capture plan. No executed partnership or generated revenue is claimed.'), metrics: [] },
+      relatedService: [], isApprovedForPublic: true, featuredOnHomepage: false, status: 'published',
+      seo: { metaTitle: 'Strategic Partnerships', metaDescription: 'Market entry, partnership origination, commercial due diligence.' },
+    },
+  
   ]
 
+  await pruneStale('case-studies', caseStudyData.map((d) => String(d.slug || '')).filter(Boolean))
   for (const data of caseStudyData) {
     const { created } = await seedOne('case-studies', 'slug', data)
     if (created) counts['case-studies'].created += 1
@@ -823,67 +817,121 @@ async function main(): Promise<void> {
   // ──────────────────────────────────────────────────────────────────────────
   const insightData: Array<Record<string, unknown>> = [
     {
-      title: 'Navigating Nigeria Capital Markets in 2026',
-      slug: 'navigating-nigeria-capital-markets-2026',
-      type: 'market-analysis',
-      excerpt:
-        'A look at the issuance windows, listing readiness, and investor dynamics shaping Nigerian capital markets in the year ahead.',
-      body: lexicalParagraph(
-        'Capital markets in Nigeria are entering a year of renewed activity. For issuers, the window to raise capital at attractive terms depends on listing readiness, credible governance, and a clear equity story. We outline the conditions shaping 2026 and what preparatory work pays off now.',
-      ),
-      author: id(teamBySlug.get('adaeze-okonkwo')!),
-      relatedServices: [
-        id(servicesBySlug.get('capital-markets')!),
-        id(servicesBySlug.get('financial-advisory')!),
-      ],
-      relatedIndustries: [id(industriesBySlug.get('financial-services')!)],
-      tags: [{ tag: 'Capital Markets' }, { tag: 'Nigeria' }, { tag: 'Listing Readiness' }],
-      publishedAt: '2026-01-20T00:00:00.000Z',
-      isFeatured: true,
-      status: 'published',
-    },
-    {
-      title: 'Corporate Governance Best Practices for Growing Firms',
-      slug: 'corporate-governance-best-practices-growing-firms',
-      type: 'white-paper',
-      excerpt:
-        'How growing firms can build governance that scales with ambition, earns investor trust, and withstands scrutiny.',
-      body: lexicalParagraph(
-        'As firms grow, governance that once depended on founders needs to mature. This white paper sets out practical governance practices, board structures, and policies that help growing firms scale responsibly and attract patient capital.',
-      ),
-      author: id(teamBySlug.get('babatunde-adeyemi')!),
-      relatedServices: [id(servicesBySlug.get('corporate-governance')!)],
-      relatedIndustries: [
-        id(industriesBySlug.get('financial-services')!),
-        id(industriesBySlug.get('manufacturing')!),
-      ],
-      tags: [{ tag: 'Governance' }, { tag: 'Boards' }, { tag: 'Growth' }],
-      publishedAt: '2025-11-08T00:00:00.000Z',
+      title: "Banking sector transformation in Africa",
+      slug: "banking-sector-transformation-africa",
+      type: "article",
+      excerpt: "Digital channels, evolving depositor needs, prudential pressure, and competition are reshaping banking; strategy must follow verified local conditions.",
+      body: lexicalParagraph("Banking sector transformation in Africa should begin with institution-specific diagnosis. Banks need to assess product economics, customer behavior, distribution, risk, technology, talent, prudential change, and competitive pressure. Relevant questions include which value pools are durable, which services require partnership, where digital delivery improves access or cost, and how transformation can proceed without weakening capital, liquidity, conduct, or risk controls. Strategy, capital, operations, data, and culture must move together. Conclusions should be tied to verified evidence and staged value measurement rather than generic claims of disruption."),
+      publishedAt: '2026-01-15',
       isFeatured: false,
       status: 'published',
+      tags: [{tag:'Banking'},{tag:'Transformation'},{tag:'Digital banking'}],
+      relatedServices: [id(servicesBySlug.get("banking-strategy")!)],
+      relatedIndustries: [id(industriesBySlug.get("banking-financial-institutions")!)],
+      seo: { metaTitle: "Banking sector transformation in Africa", metaDescription: "Digital channels, evolving depositor needs, prudential pressure, and competition are reshaping banking; strategy must follow verified local conditions.", keywords: "Banking, Transformation, Digital banking" },
     },
     {
-      title: 'Why ESG Reporting Matters for African Enterprises',
-      slug: 'why-esg-reporting-matters-african-enterprises',
-      type: 'article',
-      excerpt:
-        'Credible ESG reporting is becoming a condition of access to capital, markets, and talent across the continent.',
-      body: lexicalParagraph(
-        'ESG reporting has moved from a nice-to-have to a business necessity. For African enterprises, credible disclosure increasingly determines access to capital, supplier relationships, and talent. We explain what to report, why materiality matters, and how to start.',
-      ),
-      author: id(teamBySlug.get('kwame-mensah')!),
-      relatedServices: [id(servicesBySlug.get('esg-sustainability')!)],
-      relatedIndustries: [
-        id(industriesBySlug.get('energy')!),
-        id(industriesBySlug.get('manufacturing')!),
-      ],
-      tags: [{ tag: 'ESG' }, { tag: 'Sustainability Reporting' }, { tag: 'Africa' }],
-      publishedAt: '2025-09-15T00:00:00.000Z',
+      title: "Corporate capital structure optimization",
+      slug: "corporate-capital-structure-optimization",
+      type: "article",
+      excerpt: "Capital structure should reflect cash flows, risk, growth, tax context, covenants, flexibility, and stakeholder incentives�tested under scenarios.",
+      body: lexicalParagraph("Corporate capital structure optimization requires matching financing to business risk and durable cash generation. Consider leverage capacity, debt service, working capital, maturity, currency, rate, refinancing, covenant, guarantee, collateral, concentration, and investor constraints. Compare retained capital, senior, subordinated, hybrid, equity, convertible, and project-specific structures where appropriate. Test downside scenarios; preserve liquidity; align incentives; and verify legal, accounting, tax, regulatory, and disclosure requirements. No optimal structure can be inferred without company-specific evidence."),
+      publishedAt: '2026-01-15',
       isFeatured: false,
       status: 'published',
+      tags: [{tag:'Corporate Finance'},{tag:'Capital structure'},{tag:'Financing'}],
+      relatedServices: [id(servicesBySlug.get("corporate-finance")!), id(servicesBySlug.get("capital-mobilization")!)],
+      relatedIndustries: [id(industriesBySlug.get("banking-financial-institutions")!), id(industriesBySlug.get("corporate-finance")!)],
+      seo: { metaTitle: "Corporate capital structure optimization", metaDescription: "Capital structure should reflect cash flows, risk, growth, tax context, covenants, flexibility, and stakeholder incentives�tested under scenarios.", keywords: "Corporate Finance, Capital structure, Financing" },
     },
+    {
+      title: "Unlocking development finance",
+      slug: "unlocking-development-finance",
+      type: "article",
+      excerpt: "DFIs and multilateral lenders can improve risk sharing and financial close when bankability, disclosure, safeguards, and commercial incentives are aligned.",
+      body: lexicalParagraph("Unlocking development finance requires more than adding a concessional investor. Sponsors must establish investable risk allocation, credible outputs, verified financials, commercial viability, technical readiness, permits, procurement, environmental and social safeguards, procurement readiness, conflicts, disclosure, and governance. Blended finance can attract commercial capital when first-loss, concessional debt, guarantees, revenue support, or technical assistance address identified risks. DFI and multilateral requirements must be checked rather than assumed. Successful structures align public development objectives with commercial returns and clear measurement."),
+      publishedAt: '2026-01-15',
+      isFeatured: false,
+      status: 'published',
+      tags: [{tag:'Development finance'},{tag:'DFI'},{tag:'Multilateral'},{tag:'Blended finance'}],
+      relatedServices: [id(servicesBySlug.get("capital-mobilization")!), id(servicesBySlug.get("business-development")!)],
+      relatedIndustries: [id(industriesBySlug.get("infrastructure-project-finance")!), id(industriesBySlug.get("sovereign-public-sector")!)],
+      seo: { metaTitle: "Unlocking development finance", metaDescription: "DFIs and multilateral lenders can improve risk sharing and financial close when bankability, disclosure, safeguards, and commercial incentives are aligned.", keywords: "Development finance, DFI, Multilateral, Blended finance" },
+    },
+    {
+      title: "Cross-border banking opportunities",
+      slug: "cross-border-banking-opportunities",
+      type: "article",
+      excerpt: "Cross-border opportunities depend on local licensing, sanctions, correspondent access, data, FX, payments, tax, dispute, and partner due diligence.",
+      body: lexicalParagraph("Cross-border banking opportunities are shaped by market attractiveness, regulatory authorization, licensing, beneficial ownership, sanctions, anti-money-laundering, local data, FX, payments, tax, disputes, cyber, operational resilience, legal frameworks, currency, and customer acquisition. Banks and investors should map correspondent or local partner requirements, conflicts, concentration, and market entry routes. A commercial thesis should separate verified market facts from assumptions and subject counterparties, jurisdictions, products, and confidentiality to appropriate due diligence."),
+      publishedAt: '2026-01-15',
+      isFeatured: false,
+      status: 'published',
+      tags: [{tag:'Cross-border'},{tag:'Banking'},{tag:'Regulation'},{tag:'Partnerships'}],
+      relatedServices: [id(servicesBySlug.get("business-development")!), id(servicesBySlug.get("corporate-finance")!)],
+      relatedIndustries: [id(industriesBySlug.get("banking-financial-institutions")!), id(industriesBySlug.get("capital-markets")!)],
+      seo: { metaTitle: "Cross-border banking opportunities", metaDescription: "Cross-border opportunities depend on local licensing, sanctions, correspondent access, data, FX, payments, tax, dispute, and partner due diligence.", keywords: "Cross-border, Banking, Regulation, Partnerships" },
+    },
+    {
+      title: "SME financing gaps",
+      slug: "sme-financing-gaps",
+      type: "article",
+      excerpt: "SME access to finance reflects data, collateral, scale, risk, distribution, affordability, and cash-flow constraints; solutions need verified repayment evidence.",
+      body: lexicalParagraph("SME financing gaps arise where banks cannot economically assess risk, secure collateral, reach customers, serve transactions, or price exposure, and where SMEs cannot produce credible records, plans, or repayment capacity. Credit scoring, open banking data, factoring, invoice finance, receivables, guarantees, venture, patient capital, supply-chain finance, leasing, group lending, and partnership routes may help where demand and controls fit. Analysis should test affordability, conduct, inclusion, portfolio quality, and value without assuming latent demand."),
+      publishedAt: '2026-01-15',
+      isFeatured: false,
+      status: 'published',
+      tags: [{tag:'SME'},{tag:'Financing'},{tag:'Inclusion'},{tag:'Credit'}],
+      relatedServices: [id(servicesBySlug.get("capital-mobilization")!), id(servicesBySlug.get("business-development")!)],
+      relatedIndustries: [id(industriesBySlug.get("banking-financial-institutions")!), id(industriesBySlug.get("corporate-finance")!)],
+      seo: { metaTitle: "SME financing gaps", metaDescription: "SME access to finance reflects data, collateral, scale, risk, distribution, affordability, and cash-flow constraints; solutions need verified repayment evidence.", keywords: "SME, Financing, Inclusion, Credit" },
+    },
+    {
+      title: "Investment readiness",
+      slug: "investment-readiness",
+      type: "article",
+      excerpt: "Investment readiness combines verified financials, value proposition, due-diligence evidence, governance, conflicts, capital need, and execution discipline.",
+      body: lexicalParagraph("Investment readiness is not simply a pitch. Investors need verified historicals, credible forecasts, sensitivities, market evidence, product readiness, contracts, cap table, unit economics, cash runway, risks, governance, compliance, sanctions, data room, disclosure, conflicts, IP, regulatory, technical, commercial, legal, and financial due-diligence evidence. Capital need, use of proceeds, structure, incentives, milestones, reporting, and exit or return paths should be explicit. Readiness diagnostics should identify gaps honestly; no investor interest, valuation, or return is inferred."),
+      publishedAt: '2026-01-15',
+      isFeatured: false,
+      status: 'published',
+      tags: [{tag:'Investment readiness'},{tag:'Due diligence'},{tag:'Capital'},{tag:'Governance'}],
+      relatedServices: [id(servicesBySlug.get("capital-mobilization")!), id(servicesBySlug.get("corporate-finance")!)],
+      relatedIndustries: [id(industriesBySlug.get("private-equity-asset-management")!), id(industriesBySlug.get("corporate-finance")!), id(industriesBySlug.get("infrastructure-project-finance")!)],
+      seo: { metaTitle: "Investment readiness", metaDescription: "Investment readiness combines verified financials, value proposition, due-diligence evidence, governance, conflicts, capital need, and execution discipline.", keywords: "Investment readiness, Due diligence, Capital, Governance" },
+    },
+    {
+      title: "Regional financial integration",
+      slug: "regional-financial-integration",
+      type: "article",
+      excerpt: "Regional integration can improve payments, capital, liquidity, standards, and market access, but requires verified legal, prudential, and infrastructure alignment.",
+      body: lexicalParagraph("Regional financial integration can reduce barriers to payments, trade, investment, liquidity, securities, insurance, and banking access when laws, standards, infrastructure, currency, supervision, and policy incentives align. Relevant dimensions include regional blocs, payment rails, FX, harmonized rules, mutual recognition, capital mobility, cross-border disputes, data, sanctions, correspondent networks, fintech, and institutional capacity. Reforms must address country risk, competitive asymmetries, safeguards, and pace of implementation. Actual progress should be assessed against verified institutional change rather than aspiration."),
+      publishedAt: '2026-01-15',
+      isFeatured: false,
+      status: 'published',
+      tags: [{tag:'Regional integration'},{tag:'Payments'},{tag:'Capital markets'},{tag:'Regulation'}],
+      relatedServices: [id(servicesBySlug.get("business-development")!), id(servicesBySlug.get("capital-mobilization")!)],
+      relatedIndustries: [id(industriesBySlug.get("capital-markets")!), id(industriesBySlug.get("banking-financial-institutions")!), id(industriesBySlug.get("sovereign-public-sector")!)],
+      seo: { metaTitle: "Regional financial integration", metaDescription: "Regional integration can improve payments, capital, liquidity, standards, and market access, but requires verified legal, prudential, and infrastructure alignment.", keywords: "Regional integration, Payments, Capital markets, Regulation" },
+    },
+    {
+      title: "Strategic partnerships between banks and fintechs",
+      slug: "strategic-partnerships-banks-fintechs",
+      type: "article",
+      excerpt: "Bank�fintech partnerships need clear value, customer consent, data, security, regulation, conflicts, economics, IP, resilience, and operating responsibilities.",
+      body: lexicalParagraph("Strategic partnerships between banks and fintechs can combine balance sheet, trust, compliance, distribution, core banking, customer reach, technology, agility, data, payments, credit, and innovation. Successful structures define product responsibility, customer protection, consent, data use, pricing, shared economics, SLAs, APIs, security, cyber incident response, regulatory responsibility, conflicts, IP, liability, exit, and improvement rights. Banks must assess safety, soundness, conduct, operational resilience, concentration, and reputational risk; fintechs need sustainable unit economics and regulatory fit. No partnership outcome is assumed."),
+      publishedAt: '2026-01-15',
+      isFeatured: false,
+      status: 'published',
+      tags: [{tag:'Fintech'},{tag:'Banks'},{tag:'Partnerships'},{tag:'Digital payments'}],
+      relatedServices: [id(servicesBySlug.get("business-development")!), id(servicesBySlug.get("banking-strategy")!)],
+      relatedIndustries: [id(industriesBySlug.get("banking-financial-institutions")!), id(industriesBySlug.get("capital-markets")!)],
+      seo: { metaTitle: "Strategic partnerships between banks and fintechs", metaDescription: "Bank�fintech partnerships need clear value, customer consent, data, security, regulation, conflicts, economics, IP, resilience, and operating responsibilities.", keywords: "Fintech, Banks, Partnerships, Digital payments" },
+    },
+  
   ]
 
+  await pruneStale('insights', insightData.map((d) => String(d.slug || '')).filter(Boolean))
   for (const data of insightData) {
     const { created } = await seedOne('insights', 'slug', data)
     if (created) counts.insights.created += 1
@@ -918,6 +966,8 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
+  const e=err as { data?: { errors?: unknown[] }; errors?: unknown[] }
   console.error('Seed failed:', err)
+  console.error('Validation detail:', JSON.stringify((e.data?.errors || e.errors || []),null,2).slice(0,5000))
   process.exit(1)
 })
