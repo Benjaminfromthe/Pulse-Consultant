@@ -18,6 +18,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/app/actions/auth'
 import { getPayloadClient } from '@/lib/payload'
+import { mediaUrl } from '@/lib/photo'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -62,20 +63,6 @@ function hasImageSignature(mime: string, bytes: Uint8Array): boolean {
 function cleanFilename(name: unknown): string {
   const base = typeof name === 'string' && name.trim() ? name.trim() : 'profile-photo'
   return base.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80)
-}
-
-function mediaUrl(doc: Record<string, unknown>): string {
-  for (const key of ['url', 'cloudinarySecureUrl']) {
-    const value = doc[key]
-    if (typeof value === 'string' && value) return value
-  }
-  const cloud = process.env.CLOUDINARY_CLOUD_NAME?.trim()
-  const publicId = typeof doc.cloudinaryPublicId === 'string' ? doc.cloudinaryPublicId : ''
-  if (cloud && publicId) {
-    const type = typeof doc.cloudinaryResourceType === 'string' ? doc.cloudinaryResourceType : 'image'
-    return `https://res.cloudinary.com/${cloud}/${type}/upload/${publicId}`
-  }
-  return ''
 }
 
 type ProfileUser = {

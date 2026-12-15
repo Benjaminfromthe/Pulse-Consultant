@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Camera, LogOut, Save, ShieldCheck, Trash2 } from 'lucide-react'
+import { Camera, Eye, LogOut, Pencil, Save, ShieldCheck, Trash2 } from 'lucide-react'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import ThemeToggle from '@/components/theme/ThemeToggle'
+import PhotoViewerModal from '@/components/settings/PhotoViewerModal'
+import PhotoEditorModal from '@/components/settings/PhotoEditorModal'
 import { logout } from '@/lib/logout'
 
 const roleBadgeClasses: Record<string, string> = {
@@ -72,8 +74,14 @@ export default function SettingsForm({
   const [phone, setPhone] = useState(typeof user.phone === 'string' ? user.phone : '')
   const [photo, setPhoto] = useState<PhotoState>(() => readPhoto(user.photo))
   const [photoUploading, setPhotoUploading] = useState(false)
+  const [viewerOpen, setViewerOpen] = useState(false)
+  const [editorOpen, setEditorOpen] = useState(false)
   const photoUrl = photo?.url || ''
   const hasPhoto = Boolean(photo && (photo.id !== undefined || photo.url))
+  // Same-origin proxy keeps canvas exports untainted and serves full resolution.
+  const photoSource = hasPhoto
+    ? `/api/account/photo/image?v=${encodeURIComponent(String(photo?.id ?? photo?.url ?? ''))}`
+    : ''
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(displayEmail.trim())
   const [pending, setPending] = useState(false)
   const [logoutPending, setLogoutPending] = useState(false)
@@ -102,7 +110,7 @@ export default function SettingsForm({
     } catch { setError('Network error. Please try again.') } finally { setPending(false) }
   }
 
-  async function uploadPhoto(file: File | null) {
+  async function uploadPhoto(file: File | null, successMessage = 'Profile picture updated.') {
     if (!file || photoUploading) return
     setError('')
     setMessage('')
@@ -143,7 +151,7 @@ export default function SettingsForm({
         return
       }
       setPhoto(readPhoto(result.photo))
-      setMessage(result?.message || 'Profile picture updated.')
+      setMessage(successMessage)
       void refreshSession()
       router.refresh()
     } catch {
@@ -199,13 +207,23 @@ export default function SettingsForm({
       {/* Account info (read-only) */}
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setViewerOpen(true)}
+            disabled={!hasPhoto}
+            aria-label={hasPhoto ? 'View full-size profile picture' : 'No profile picture set'}
+            title={hasPhoto ? 'View full-size profile picture' : undefined}
+            className={`w-16 h-16 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0 overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#087F75]/40 ${
+              hasPhoto ? 'cursor-pointer' : 'cursor-default'
+            }`}
+          >
             {photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" />
             ) : (
               <span className="text-xl font-bold text-white">{initials}</span>
             )}
-          </div>
+          </button>
           <div className="min-w-0">
             {name && (
               <h1 className="text-lg font-bold text-[#102337] truncate">{name}</h1>
@@ -259,14 +277,32 @@ export default function SettingsForm({
             />
           </label>
           {hasPhoto && !photoUploading && (
-            <button
-              type="button"
-              onClick={() => void removePhoto()}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
-            >
-              <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              Remove
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => setViewerOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+              >
+                <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+                View
+              </button>
+              <button
+                type="button"
+                onClick={() => setEditorOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+              >
+                <Pencil className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Edit
+              </button>
+              <button
+                type="button"
+                onClick={() => void removePhoto()}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+              >
+                <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Remove
+              </button>
+            </>
           )}
         </div>
         <p className="text-sm text-[#59636E] mb-5">
@@ -325,6 +361,39 @@ export default function SettingsForm({
           {logoutPending ? 'Logging out...' : 'Log Out'}
         </button>
       </section>
+
+      {viewerOpen && hasPhoto && (
+        <PhotoViewerModal
+          src={photoSource}
+          displayName={displayName || name || email}
+          busy={photoUploading}
+          onClose={() => setViewerOpen(false)}
+          onEdit={() => {
+            setViewerOpen(false)
+            setEditorOpen(true)
+          }}
+          onReplace={(file) => {
+            setViewerOpen(false)
+            void uploadPhoto(file)
+          }}
+          onRemove={() => {
+            setViewerOpen(false)
+            void removePhoto()
+          }}
+        />
+      )}
+
+      {editorOpen && hasPhoto && (
+        <PhotoEditorModal
+          src={photoSource}
+          displayName={displayName || name || email}
+          onCancel={() => setEditorOpen(false)}
+          onSave={(file) => {
+            setEditorOpen(false)
+            void uploadPhoto(file, 'Profile picture cropped and saved.')
+          }}
+        />
+      )}
     </div>
   )
 }

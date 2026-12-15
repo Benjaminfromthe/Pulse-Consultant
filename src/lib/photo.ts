@@ -28,6 +28,21 @@ export function toSafePhoto(value: unknown): SafePhoto {
   return { id, ...(url ? { url } : {}), ...(alt ? { alt } : {}) }
 }
 
+/** Prefer the stored CDN URL, then fall back to a deterministic Cloudinary URL. */
+export function mediaUrl(doc: Record<string, unknown>): string {
+  for (const key of ['url', 'cloudinarySecureUrl']) {
+    const value = doc[key]
+    if (typeof value === 'string' && value) return value
+  }
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME?.trim()
+  const publicId = typeof doc.cloudinaryPublicId === 'string' ? doc.cloudinaryPublicId : ''
+  if (cloud && publicId) {
+    const type = typeof doc.cloudinaryResourceType === 'string' ? doc.cloudinaryResourceType : 'image'
+    return `https://res.cloudinary.com/${cloud}/${type}/upload/${publicId}`
+  }
+  return ''
+}
+
 /**
  * Resolve the Cloudinary URL for a photo that only arrived as a relationship
  * ID. Best effort: a missing Media row never breaks the session response.
