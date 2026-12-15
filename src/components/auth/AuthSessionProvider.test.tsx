@@ -35,7 +35,7 @@ afterEach(() => {
 })
 
 describe('AuthSessionProvider session-state transitions', () => {
-  it('starts loading, then resolves authenticated when /api/users/me returns a user', async () => {
+  it('starts loading, then resolves authenticated when /api/auth/me returns a user', async () => {
     fetchMock.mockResolvedValue(meResponse({ id: '1', name: 'Ada', role: 'viewer' }))
     vi.stubGlobal('fetch', fetchMock as unknown as typeof fetch)
 
@@ -51,13 +51,13 @@ describe('AuthSessionProvider session-state transitions', () => {
       expect(screen.getByTestId('status')).toHaveTextContent('authenticated')
     })
     expect(screen.getByTestId('name')).toHaveTextContent('Ada')
-    expect(fetchMock).toHaveBeenCalledWith('/api/users/me', {
+    expect(fetchMock).toHaveBeenCalledWith('/api/auth/me', {
       credentials: 'include',
       cache: 'no-store',
     })
   })
 
-  it('resolves anonymous when /api/users/me returns no user', async () => {
+  it('resolves anonymous when /api/auth/me returns no user', async () => {
     fetchMock.mockResolvedValue(meResponse(null))
     vi.stubGlobal('fetch', fetchMock as unknown as typeof fetch)
 

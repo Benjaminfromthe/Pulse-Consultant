@@ -4,6 +4,7 @@ import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { AuthenticationError } from 'payload'
 import { getPayloadClient } from '@/lib/payload'
+import { resolvePhoto } from '@/lib/photo'
 
 export type AuthState = {
   success: boolean
@@ -184,7 +185,11 @@ export async function getCurrentUser(): Promise<Record<string, unknown> | null> 
     const user = result.user
     if (!user) return null
     if (user.collection && user.collection !== 'users') return null
-    return safeUser(user as unknown as Record<string, unknown>, {})
+    const safe = safeUser(user as unknown as Record<string, unknown>, {})
+    // `auth()` returns the photo relation as an ID; resolve its Cloudinary URL
+    // so both server components and the session endpoint can render the avatar.
+    safe.photo = await resolvePhoto(payloadClient, user.photo)
+    return safe
   } catch {
     return null
   }

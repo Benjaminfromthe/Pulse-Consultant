@@ -192,7 +192,7 @@ export default function Header() {
                 </Link>
               </>
             ) : (
-              /* While the /api/users/me check is in flight, render a neutral
+              /* While the /api/auth/me check is in flight, render a neutral
                  placeholder so authenticated users never see a "Sign In" flash. */
               <span
                 className="w-8 h-8 rounded-full bg-white/10 border-2 border-[#C9AD76]/40 animate-pulse"

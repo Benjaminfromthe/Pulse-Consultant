@@ -21,6 +21,7 @@ export type SessionUser = {
   phone?: string | null
   role?: string
   googleId?: string | null
+  photo?: { id?: string | number; url?: string; alt?: string } | null
 } | null
 
 type AuthSession = {
@@ -42,7 +43,7 @@ const AuthSessionContext = createContext<AuthSession>({
 
 /**
  * Single source of truth for the client-side session state.
- * - `refresh()` GET `/api/users/me` `credentials:'include'`, `cache:'no-store'`.
+ * - `refresh()` GET `/api/auth/me` `credentials:'include'`, `cache:'no-store'`.
  * - `logout()` POST `/api/users/logout` `credentials:'include'`, clears client state immediately,
  *   then callers navigate/refresh. Server components re-read `payload-token`.
  */
@@ -57,7 +58,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     const epoch = ++epochRef.current
     try {
-      const r = await fetch('/api/users/me', { credentials: 'include', cache: 'no-store' })
+      const r = await fetch('/api/auth/me', { credentials: 'include', cache: 'no-store' })
       const data: Record<string, unknown> | null = r.ok ? await r.json() : null
       if (epoch !== epochRef.current) return
       if (data?.user && typeof data.user === 'object') {

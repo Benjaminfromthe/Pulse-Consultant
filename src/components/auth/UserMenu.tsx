@@ -25,9 +25,16 @@ export default function UserMenu({
         ? 'bg-[#087F75] text-white'
         : 'bg-[#F1F5F9] text-[#59636E]'
   const canAccessAdmin = role === 'super-admin' || role === 'editor'
+  const photo =
+    user?.photo && typeof user.photo === 'object' && typeof user.photo.url === 'string'
+      ? user.photo.url
+      : ''
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
+  const [photoFailed, setPhotoFailed] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => setPhotoFailed(false), [photo])
 
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
@@ -70,8 +77,17 @@ export default function UserMenu({
         aria-controls="account-menu"
         className="flex items-center gap-1.5 rounded-full pl-1 pr-2 py-1 hover:bg-white/10 transition-colors"
       >
-        <span className="w-8 h-8 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0">
-          <span className="text-xs font-bold text-white">{initials}</span>
+        <span className="w-8 h-8 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0 overflow-hidden">
+          {photo && !photoFailed ? (
+            <img
+              src={photo}
+              alt=""
+              className="w-full h-full object-cover"
+              onError={() => setPhotoFailed(true)}
+            />
+          ) : (
+            <span className="text-xs font-bold text-white">{initials}</span>
+          )}
         </span>
         <ChevronDown className="w-4 h-4 text-white/70" aria-hidden="true" />
       </button>

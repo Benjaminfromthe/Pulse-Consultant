@@ -2,28 +2,45 @@
  * GET /api/auth/me
  *
  * Lightweight session check backed by Payload's verified `payload.auth()` path.
- * Returns a safe session user or `{ user: null }`.
+ * Returns a safe session user (including a deliverable profile-photo URL) or
+ * `{ user: null }`.
  */
 import { type NextRequest, NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
+import { resolvePhoto } from '@/lib/photo'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
   try {
     const payloadClient = await getPayloadClient()
     const { user } = await payloadClient.auth({ headers: req.headers })
-    if (!user || (user.collection && user.collection !== 'users')) return NextResponse.json({ user: null })
+    if (!user || (user.collection && user.collection !== 'users')) {
+      return NextResponse.json(
+        { user: null },
+        { headers: { 'Cache-Control': 'no-store' } },
+      )
+    }
 
-    return NextResponse.json({
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
-        phone: user.phone ?? null,
-        role: user.role ?? 'viewer',
-        collection: 'users',
+    const photo = await resolvePhoto(payloadClient, user.photo)
+    return NextResponse.json(
+      {
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          phone: user.phone ?? null,
+          role: user.role ?? 'viewer',
+          photo,
+          collection: 'users',
+        },
       },
-    })
+      { headers: { 'Cache-Control': 'no-store' } },
+    )
   } catch {
-    return NextResponse.json({ user: null })
+    return NextResponse.json(
+      { user: null },
+      { headers: { 'Cache-Control': 'no-store' } },
+    )
   }
 }

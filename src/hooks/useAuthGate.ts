@@ -18,7 +18,7 @@ export type AuthGateState = {
  * - `authenticated` → the action runs immediately.
  * - `anonymous` → the gate modal opens.
  * - `loading` → the click is held (callers preventDefault); once the
- *   /api/users/me check resolves, the action runs or the modal opens.
+ *   /api/auth/me check resolves, the action runs or the modal opens.
  *   This removes both races: authenticated users are never shown the
  *   modal, and anonymous users can no longer slip through the loading
  *   window to the target page unprompted.

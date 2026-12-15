@@ -19,6 +19,27 @@ const roleLabels: Record<string, string> = {
   viewer: 'Member',
 }
 
+const ALLOWED_PHOTO_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+])
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024
+
+type PhotoState = { id?: string | number; url?: string } | null
+
+function readPhoto(value: unknown): PhotoState {
+  if (!value || typeof value !== 'object') return null
+  const record = value as Record<string, unknown>
+  return {
+    id:
+      typeof record.id === 'string' || typeof record.id === 'number' ? record.id : undefined,
+    url: typeof record.url === 'string' && record.url ? record.url : undefined,
+  }
+}
+
 export default function SettingsForm({
   user,
 }: {
@@ -49,10 +70,10 @@ export default function SettingsForm({
   const [displayName, setDisplayName] = useState(name)
   const [displayEmail, setDisplayEmail] = useState(email)
   const [phone, setPhone] = useState(typeof user.phone === 'string' ? user.phone : '')
-  const [photoId, setPhotoId] = useState(() => { const ph=user.photo; if(!ph) return ''; if(typeof ph==='string'||typeof ph==='number') return String(ph); if(typeof ph==='object' && 'id' in ph) return String((ph as {id:string|number}).id); return '' })
+  const [photo, setPhoto] = useState<PhotoState>(() => readPhoto(user.photo))
   const [photoUploading, setPhotoUploading] = useState(false)
-  const photoObj = user.photo && typeof user.photo==='object' ? user.photo as { url?: string } : null
-  const photoUrl = photoObj?.url || ''
+  const photoUrl = photo?.url || ''
+  const hasPhoto = Boolean(photo && (photo.id !== undefined || photo.url))
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(displayEmail.trim())
   const [pending, setPending] = useState(false)
   const [logoutPending, setLogoutPending] = useState(false)
@@ -82,17 +103,82 @@ export default function SettingsForm({
   }
 
   async function uploadPhoto(file: File | null) {
-    if (!file) return; setError(''); setMessage(''); setPhotoUploading(true)
+    if (!file || photoUploading) return
+    setError('')
+    setMessage('')
+
+    const mime = (file.type || '').toLowerCase()
+    if (!ALLOWED_PHOTO_TYPES.has(mime)) {
+      setError('Please choose a JPG, PNG, WebP, GIF, or AVIF image.')
+      return
+    }
+    if (!file.size) {
+      setError('That image is empty. Please choose another file.')
+      return
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setError('Please choose an image smaller than 5 MB.')
+      return
+    }
+
+    setPhotoUploading(true)
     try {
-      const fd=new FormData(); fd.append('file',file); fd.append('alt',`Profile photo for ${name||email||'user'}`); fd.append('category','team-avatar')
-      const res=await fetch('/api/media',{method:'POST',credentials:'include',body:fd}); if(!res.ok){setError('Could not upload profile picture.');return}
-      const json=await res.json(); const doc=json?.doc||json; const id=doc?.id; if(id===undefined||id===null){setError('Upload did not return a media id.');return}
-      const patch=await fetch(`/api/users/${encodeURIComponent(userId)}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({photo:String(id)})}); if(!patch.ok){setError('Photo uploaded but could not attach it.');return}
-      setPhotoId(String(id));setMessage('Profile picture updated.');void refreshSession();router.refresh()
-    } catch{setError('Network error while uploading picture.')} finally{setPhotoUploading(false)}
+      // One authenticated request does both the Cloudinary upload and the
+      // user-record update. No manual Content-Type: the browser sets the
+      // multipart boundary. `credentials: 'include'` keeps the session cookie.
+      const fd = new FormData()
+      fd.append('file', file)
+      const res = await fetch('/api/account/photo', {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+        body: fd,
+      })
+      const result = (await res.json().catch(() => ({}))) as {
+        message?: string
+        photo?: { id?: string | number; url?: string }
+      }
+      if (!res.ok) {
+        setError(result?.message || 'Could not upload profile picture.')
+        return
+      }
+      setPhoto(readPhoto(result.photo))
+      setMessage(result?.message || 'Profile picture updated.')
+      void refreshSession()
+      router.refresh()
+    } catch {
+      setError('Network error while uploading picture. Please try again.')
+    } finally {
+      setPhotoUploading(false)
+    }
   }
 
-  async function removePhoto(){ if(!userId)return; setPhotoId(''); try{await fetch(`/api/users/${encodeURIComponent(userId)}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({photo:null})});setMessage('Profile picture removed.');void refreshSession();router.refresh()}catch{setError('Could not remove picture.')} }
+  async function removePhoto() {
+    if (photoUploading) return
+    setError('')
+    setMessage('')
+    setPhotoUploading(true)
+    try {
+      const res = await fetch('/api/account/photo', {
+        method: 'DELETE',
+        credentials: 'include',
+        cache: 'no-store',
+      })
+      const result = (await res.json().catch(() => ({}))) as { message?: string }
+      if (!res.ok) {
+        setError(result?.message || 'Could not remove your profile picture.')
+        return
+      }
+      setPhoto(null)
+      setMessage(result?.message || 'Profile picture removed.')
+      void refreshSession()
+      router.refresh()
+    } catch {
+      setError('Network error while removing picture. Please try again.')
+    } finally {
+      setPhotoUploading(false)
+    }
+  }
 
   async function handleLogOut() {
     if (logoutPending) return
@@ -114,7 +200,11 @@ export default function SettingsForm({
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-full bg-[#102337] border-2 border-[#C9AD76] flex items-center justify-center shrink-0 overflow-hidden">
-            {photoId && photoUrl ? <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" /> : <span className="text-xl font-bold text-white">{initials}</span>}
+            {photoUrl ? (
+              <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" />
+            ) : (
+              <span className="text-xl font-bold text-white">{initials}</span>
+            )}
           </div>
           <div className="min-w-0">
             {name && (
@@ -150,9 +240,34 @@ export default function SettingsForm({
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
         <h2 className="text-lg font-bold text-[#102337] mb-1">Profile details</h2>
         <div className="flex items-center gap-3 mb-5">
-          <label className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] cursor-pointer"><Camera className="w-4 h-4 shrink-0" aria-hidden="true"/>Upload photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml" className="sr-only" onChange={(e)=>void uploadPhoto(e.target.files?.[0]||null)} disabled={photoUploading}/></label>
-          {photoId && <button type="button" onClick={()=>void removePhoto()} className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"><Trash2 className="w-4 h-4 shrink-0" aria-hidden="true"/>Remove</button>}
-          {photoUploading && <span className="text-sm text-[#59636E]">Uploading...</span>}
+          <label
+            className={`inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] ${
+              photoUploading ? 'cursor-wait opacity-70' : 'cursor-pointer'
+            }`}
+          >
+            <Camera className="w-4 h-4 shrink-0" aria-hidden="true" />
+            {photoUploading ? 'Uploading...' : 'Upload photo'}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              className="sr-only"
+              onChange={(e) => {
+                void uploadPhoto(e.target.files?.[0] || null)
+                e.target.value = ''
+              }}
+              disabled={photoUploading}
+            />
+          </label>
+          {hasPhoto && !photoUploading && (
+            <button
+              type="button"
+              onClick={() => void removePhoto()}
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+            >
+              <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              Remove
+            </button>
+          )}
         </div>
         <p className="text-sm text-[#59636E] mb-5">
           The name shown in your account menu and comments.
