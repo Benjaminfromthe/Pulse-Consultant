@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { ArrowLeft } from 'lucide-react'
 import AuthShowcase from '@/components/auth/AuthShowcase'
+import { themeInitScript } from '@/components/theme/themeScript'
 import '../globals.css'
 
 const jakarta = Plus_Jakarta_Sans({
@@ -19,7 +20,10 @@ export const metadata: Metadata = {
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="bg-[#F5F3EE] min-h-dvh flex flex-col">
         {/* Slim brand bar */}
         <header className="h-12 bg-[#102337] flex items-center justify-between px-6 shrink-0">

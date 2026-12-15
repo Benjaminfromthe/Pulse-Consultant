@@ -1,6 +1,8 @@
 import { getPayloadClient } from '@/lib/payload'
 import InsightCard from '@/components/cards/InsightCard'
 import { Star, BookOpen, FileText, ChevronRight } from 'lucide-react'
+import { Suspense } from 'react'
+import ScrollProgress from '@/components/ui/ScrollProgress'
 import InsightsClient from './InsightsClient'
 
 export const metadata = {
@@ -41,6 +43,7 @@ export default async function InsightsPage() {
 
   return (
     <div className="flex flex-col w-full">
+      <ScrollProgress />
       {/* Hero */}
       <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">
@@ -75,7 +78,9 @@ export default async function InsightsPage() {
           <FileText className="w-4 h-4 shrink-0 text-primary" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">All Insights</span>
         </div>
-        <InsightsClient insights={all} />
+        <Suspense fallback={<div className="h-24 animate-pulse rounded-lg bg-[#F5F3EE]" />}>
+          <InsightsClient insights={all} />
+        </Suspense>
       </section>
     </div>
   )

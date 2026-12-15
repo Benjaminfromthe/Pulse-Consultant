@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Camera, LogOut, Save, ShieldCheck, Trash2 } from 'lucide-react'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
+import ThemeToggle from '@/components/theme/ThemeToggle'
 import { logout } from '@/lib/logout'
 
 const roleBadgeClasses: Record<string, string> = {
@@ -181,6 +182,16 @@ export default function SettingsForm({
             {message}
           </p>
         )}
+      </section>
+
+      {/* Appearance */}
+      <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
+        <h2 className="text-lg font-bold text-[#102337] mb-1">Appearance</h2>
+        <p className="text-sm text-[#59636E] mb-5">
+          Choose how Pulse Consultant looks on this device. System follows your
+          operating-system setting.
+        </p>
+        <ThemeToggle variant="full" />
       </section>
 
       {/* Log out */}

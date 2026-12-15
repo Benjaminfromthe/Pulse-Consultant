@@ -1,13 +1,32 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { CalendarDays, CheckCircle, ChevronLeft, ChevronRight, Clock, Globe } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import {
+  CalendarDays,
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Globe,
+  Pencil,
+} from 'lucide-react'
 import { useAuthGate } from '@/hooks/useAuthGate'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import AuthGateModal from '@/components/auth/AuthGateModal'
 import { submitBooking } from '@/app/actions/submitBooking'
 
 const slots = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00']
+
+const TIMEZONES = [
+  { value: 'CAT (UTC+2)', label: 'CAT (UTC+2) — Central Africa' },
+  { value: 'WAT (UTC+1)', label: 'WAT (UTC+1) — West Africa' },
+  { value: 'EAT (UTC+3)', label: 'EAT (UTC+3) — East Africa' },
+  { value: 'GMT / UTC', label: 'GMT / UTC' },
+  { value: 'CET (UTC+1)', label: 'CET (UTC+1) — Central Europe' },
+] as const
+
+const DEFAULT_TIMEZONE = 'CAT (UTC+2)'
 
 function pad(n: number) {
   return String(n).padStart(2, '0')
@@ -39,10 +58,21 @@ function nextWeekday() {
   while (isWeekend(d)) d.setDate(d.getDate() + 1)
   return d
 }
+function formatDate(value: string) {
+  const [y, m, d] = value.split('-').map(Number)
+  if (!y || !m || !d) return value
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
 
 export default function CalendarBooking() {
   const { status, user } = useAuthSession()
   const { gateState, requireAuth, closeGate } = useAuthGate(status)
+  const searchParams = useSearchParams()
 
   const [cursor, setCursor] = useState(() => {
     const d = new Date()
@@ -51,12 +81,23 @@ export default function CalendarBooking() {
   })
   const [date, setDate] = useState(() => ymd(nextWeekday()))
   const [timeSlot, setTimeSlot] = useState('10:00')
+  const [timezone, setTimezone] = useState<string>(DEFAULT_TIMEZONE)
   // `null` means "not edited yet" — fall back to the signed-in profile so
   // known name / email / phone details arrive pre-filled without an effect.
   const [nameInput, setNameInput] = useState<string | null>(null)
   const [emailInput, setEmailInput] = useState<string | null>(null)
   const [phoneInput, setPhoneInput] = useState<string | null>(null)
-  const [mandate, setMandate] = useState('')
+  const [mandate, setMandate] = useState(() => {
+    const institution = searchParams.get('institution') ?? ''
+    const timeline = searchParams.get('timeline') ?? ''
+    const service = searchParams.get('service') ?? ''
+    const lines = [
+      service && `Primary need: ${service.replace(/-/g, ' ')}.`,
+      institution && `Institution type: ${institution}.`,
+      timeline && `Decision timeline: ${timeline}.`,
+    ].filter(Boolean)
+    return lines.join(' ')
+  })
   const [submitted, setSubmitted] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -66,8 +107,21 @@ export default function CalendarBooking() {
   const email = emailInput ?? user?.email ?? ''
   const phone = phoneInput ?? user?.phone ?? ''
 
-  const timezone =
-    typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC'
+  // Adopt the browser's zone once mounted (avoids an SSR/client mismatch when
+  // the server runs in a different timezone).
+  useEffect(() => {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? ''
+    if (/Nairobi|Kampala|Dar_es_Salaam|Addis|Kigali|Mogadishu/i.test(zone)) {
+      setTimezone('EAT (UTC+3)')
+    } else if (/Lagos|Abidjan|Accra|Dakar|Duala/i.test(zone)) {
+      setTimezone('WAT (UTC+1)')
+    } else if (/Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Zurich/i.test(zone)) {
+      setTimezone('CET (UTC+1)')
+    } else if (/London|Dublin|Lisbon|Reykjavik/i.test(zone)) {
+      setTimezone('GMT / UTC')
+    }
+  }, [])
+
   const days = useMemo(() => monthDays(cursor), [cursor])
   const label = cursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -77,6 +131,18 @@ export default function CalendarBooking() {
     setDate(ymd(d))
     setSubmitted(false)
     setMsg('')
+  }
+
+  function chooseSlot(s: string) {
+    setTimeSlot(s)
+    setSubmitted(false)
+    setMsg('')
+  }
+
+  function adjustSlot() {
+    setSubmitted(false)
+    setMsg('')
+    setError('')
   }
 
   function submit() {
@@ -194,18 +260,14 @@ export default function CalendarBooking() {
             <h3 className="font-bold text-[#102337]">Available time slots</h3>
           </div>
           <p className="mt-1 text-xs text-[#59636E]">
-            {date} · {timezone}
+            {formatDate(date)} · {timezone}
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {slots.map((s) => (
               <button
                 key={s}
                 type="button"
-                onClick={() => {
-                  setTimeSlot(s)
-                  setSubmitted(false)
-                  setMsg('')
-                }}
+                onClick={() => chooseSlot(s)}
                 className={`rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
                   timeSlot === s
                     ? 'border-[#102337] bg-[#102337] text-white'
@@ -217,9 +279,28 @@ export default function CalendarBooking() {
               </button>
             ))}
           </div>
+
+          <label className="mt-4 block text-xs font-semibold text-[#59636E]">
+            Timezone
+            <select
+              value={timezone}
+              onChange={(e) => {
+                setTimezone(e.target.value)
+                setSubmitted(false)
+                setMsg('')
+              }}
+              className={`${input} mt-1.5`}
+            >
+              {TIMEZONES.map((tz) => (
+                <option key={tz.value} value={tz.value}>
+                  {tz.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="mt-3 flex items-center gap-2 text-xs text-[#59636E]">
             <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            Local timezone: {timezone}
+            Times shown in the selected zone.
           </div>
         </div>
       </div>
@@ -258,7 +339,7 @@ export default function CalendarBooking() {
             />
           </label>
           <label className="text-sm font-semibold text-[#102337]">
-            Timezone
+            Selected timezone
             <input className={`${input} mt-1.5`} value={timezone} readOnly />
           </label>
         </div>
@@ -270,6 +351,36 @@ export default function CalendarBooking() {
             onChange={(e) => setMandate(e.target.value)}
           />
         </label>
+
+        {/* Compact pre-send brief: service/sector context plus the chosen slot. */}
+        <div className="mt-4 rounded-lg border border-[#D9D7D0] bg-[#F5F3EE] p-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#59636E]">
+            Inquiry brief summary
+          </p>
+          <dl className="mt-2 grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2">
+            <div className="flex gap-1.5">
+              <dt className="shrink-0 text-[#59636E]">Call slot:</dt>
+              <dd className="font-semibold text-[#102337]">
+                {formatDate(date)} · {timeSlot}
+              </dd>
+            </div>
+            <div className="flex gap-1.5">
+              <dt className="shrink-0 text-[#59636E]">Timezone:</dt>
+              <dd className="font-semibold text-[#102337]">{timezone}</dd>
+            </div>
+            <div className="flex gap-1.5 sm:col-span-2">
+              <dt className="shrink-0 text-[#59636E]">Agenda:</dt>
+              <dd className="font-semibold text-[#102337]">
+                {mandate.trim()
+                  ? mandate.trim().length > 90
+                    ? `${mandate.trim().slice(0, 90)}…`
+                    : mandate.trim()
+                  : 'Not entered'}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
         {error && (
           <p
             className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600"
@@ -293,12 +404,33 @@ export default function CalendarBooking() {
           disabled={pending}
           className="mt-4 w-full rounded-lg bg-[#102337] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1B3659] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px]"
         >
-          {pending ? 'Requesting…' : 'Request this time slot'}
+          {pending
+            ? 'Requesting…'
+            : submitted
+              ? 'Request another time slot'
+              : 'Request this time slot'}
         </button>
-        <p className="mt-3 text-xs text-[#59636E]">
-          Slots are calendar requests, not auto-confirmed availability; final confirmation is sent
-          after checking conflicts.{submitted ? ' Your request has been recorded.' : ''}
-        </p>
+
+        {submitted ? (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#087F75]/25 bg-[#087F75]/5 px-3 py-2">
+            <p className="text-xs text-[#59636E]">
+              Request recorded for {formatDate(date)} at {timeSlot} ({timezone}).
+            </p>
+            <button
+              type="button"
+              onClick={adjustSlot}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087F75] hover:underline"
+            >
+              <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Adjust this slot
+            </button>
+          </div>
+        ) : (
+          <p className="mt-3 text-xs text-[#59636E]">
+            Slots are calendar requests, not auto-confirmed availability; final confirmation is
+            sent after checking conflicts. You can change the slot before or after requesting it.
+          </p>
+        )}
       </div>
 
       <AuthGateModal

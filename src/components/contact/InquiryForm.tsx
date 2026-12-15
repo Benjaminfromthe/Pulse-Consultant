@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState, useEffect, useRef, useCallback } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
@@ -28,6 +29,29 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
   const { status, user } = useAuthSession()
   const { gateState, requireAuth, closeGate } = useAuthGate(status)
+  const searchParams = useSearchParams()
+
+  // The fit finder and other deep links can pre-fill the mandate form via the
+  // query string. Only accept values the schema knows about.
+  const queryService = searchParams.get('service') ?? ''
+  const querySector = searchParams.get('sector') ?? ''
+  const queryOtherSector = searchParams.get('otherSector') ?? ''
+  const queryInstitution = searchParams.get('institution') ?? ''
+  const queryTimeline = searchParams.get('timeline') ?? ''
+
+  const initialService =
+    prefilledService && CONSULTING_SERVICES.some((s) => s.value === prefilledService)
+      ? prefilledService
+      : CONSULTING_SERVICES.some((s) => s.value === queryService)
+        ? queryService
+        : undefined
+  const initialSector = SECTORS.some((s) => s.value === querySector) ? querySector : undefined
+  const initialMessage = [
+    queryInstitution && `Institution type: ${queryInstitution}.`,
+    queryTimeline && `Decision timeline: ${queryTimeline}.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const {
     register,
@@ -39,14 +63,31 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
   } = useForm<InquiryFormData>({
     resolver: zodResolver(inquirySchema),
     defaultValues: {
-      service: (prefilledService as InquiryFormData['service']) || undefined,
+      service: initialService as InquiryFormData['service'],
       otherService: '',
-      otherSector: '',
+      sector: initialSector as InquiryFormData['sector'],
+      otherSector: initialSector === 'other' ? queryOtherSector : '',
+      message: initialMessage,
     },
   })
 
   const selectedService = watch('service')
   const selectedSector = watch('sector')
+  const selectedOtherService = watch('otherService')
+  const selectedOtherSector = watch('otherSector')
+  const selectedCompany = watch('company')
+
+  const serviceLabel =
+    CONSULTING_SERVICES.find((s) => s.value === selectedService)?.label ?? ''
+  const sectorLabel = SECTORS.find((s) => s.value === selectedSector)?.label ?? ''
+  const summaryService =
+    selectedService === 'other'
+      ? (selectedOtherService ?? '').trim() || 'Other (not yet specified)'
+      : serviceLabel
+  const summarySector =
+    selectedSector === 'other'
+      ? (selectedOtherSector ?? '').trim() || 'Other (not yet specified)'
+      : sectorLabel
 
   // Pre-fill known profile details once the session resolves. Never overwrite
   // anything the visitor has already typed.
@@ -288,6 +329,45 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
           {(errors.message || state.errors?.message) && (
             <p className={errorClass}>{errors.message?.message || state.errors?.message?.[0]}</p>
           )}
+        </div>
+
+        {/* Compact pre-send brief: confirms what will be submitted. */}
+        <div className="mb-5 rounded-lg border border-[#D9D7D0] bg-[#F5F3EE] p-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#59636E]">
+            Inquiry brief summary
+          </p>
+          <dl className="mt-2 grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2">
+            <div className="flex gap-1.5">
+              <dt className="shrink-0 text-[#59636E]">Service:</dt>
+              <dd className="font-semibold text-[#102337]">
+                {summaryService || 'Not selected'}
+              </dd>
+            </div>
+            <div className="flex gap-1.5">
+              <dt className="shrink-0 text-[#59636E]">Sector:</dt>
+              <dd className="font-semibold text-[#102337]">
+                {summarySector || 'Not selected'}
+              </dd>
+            </div>
+            <div className="flex gap-1.5">
+              <dt className="shrink-0 text-[#59636E]">Company:</dt>
+              <dd className="font-semibold text-[#102337]">
+                {(selectedCompany ?? '').trim() || 'Not entered'}
+              </dd>
+            </div>
+            {queryInstitution && (
+              <div className="flex gap-1.5">
+                <dt className="shrink-0 text-[#59636E]">Institution:</dt>
+                <dd className="font-semibold text-[#102337]">{queryInstitution}</dd>
+              </div>
+            )}
+            {queryTimeline && (
+              <div className="flex gap-1.5 sm:col-span-2">
+                <dt className="shrink-0 text-[#59636E]">Timeline:</dt>
+                <dd className="font-semibold text-[#102337]">{queryTimeline}</dd>
+              </div>
+            )}
+          </dl>
         </div>
 
         <button

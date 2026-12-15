@@ -11,6 +11,8 @@ import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
 import Analytics from '@/components/analytics/Analytics';
 import InteractiveBackground from '@/components/ui/InteractiveBackground';
 import CardSpotlight from '@/components/ui/CardSpotlight';
+import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { themeInitScript } from '@/components/theme/themeScript';
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'https://pulseconsultant.com';
 
@@ -83,20 +85,31 @@ export default async function AppLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={jakarta.variable} data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      className={jakarta.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Applies the stored/preferred theme before first paint (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <AuthSessionProvider>
-            <InteractiveBackground />
-            <CardSpotlight />
-            <Header />
-            <main className="flex-1 flex flex-col relative z-10 w-full pt-16 bg-transparent">{children}</main>
-            <Footer />
-            <WhatsAppButton />
-          </AuthSessionProvider>
-        </NextIntlClientProvider>
-        <OrganizationJsonLd />
-        <Analytics />
+        <ThemeProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <AuthSessionProvider>
+              <InteractiveBackground />
+              <CardSpotlight />
+              <Header />
+              <main className="flex-1 flex flex-col relative z-10 w-full pt-16 bg-transparent">{children}</main>
+              <Footer />
+              <WhatsAppButton />
+            </AuthSessionProvider>
+          </NextIntlClientProvider>
+          <OrganizationJsonLd />
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   );

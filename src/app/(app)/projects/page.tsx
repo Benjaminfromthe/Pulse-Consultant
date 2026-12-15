@@ -3,6 +3,7 @@ import { getPayloadClient } from '@/lib/payload'
 import Link from 'next/link'
 import ProjectsClient, { type CaseStudyItem, type FilterOption } from './ProjectsClient'
 import { ChevronRight, Award } from 'lucide-react'
+import ScrollProgress from '@/components/ui/ScrollProgress'
 
 export const metadata = {
   title: 'Projects & Portfolio',
@@ -163,6 +164,7 @@ export default async function ProjectsPage() {
 
   return (
     <div className="flex flex-col w-full">
+      <ScrollProgress />
       {/* Hero section */}
       <section className="w-full bg-[#102337] text-white px-margin-mobile py-space-2xl md:px-margin-desktop">
         <div className="flex items-center gap-1 font-label-sm text-label-sm text-white/40 mb-4 text-xs">

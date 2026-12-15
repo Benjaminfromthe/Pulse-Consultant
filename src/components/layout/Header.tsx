@@ -10,6 +10,7 @@ import AuthGateModal from '@/components/auth/AuthGateModal'
 import { useAuthGate } from '@/hooks/useAuthGate'
 import { useAuthSession } from '@/components/auth/AuthSessionProvider'
 import UserMenu from '@/components/auth/UserMenu'
+import ThemeToggle from '@/components/theme/ThemeToggle'
 import { logout } from '@/lib/logout'
 import { LogOut, ShieldCheck, UserRound } from 'lucide-react'
 
@@ -166,6 +167,7 @@ export default function Header() {
 
           {/* Desktop CTA + auth */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
+            <ThemeToggle className="mr-0.5" />
             {logoutPending ? (
               <span className="px-3 py-2 text-sm font-semibold text-white/80" role="status">
                 Logging out...
@@ -265,6 +267,10 @@ export default function Header() {
 
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
+            <div className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2">
+              <span className="text-sm font-semibold text-white/80">Appearance</span>
+              <ThemeToggle />
+            </div>
             {logoutPending ? (
               <p className="text-sm text-white/80 text-center py-4" role="status">Logging out...</p>
             ) : status === 'authenticated' && currentUser ? (
