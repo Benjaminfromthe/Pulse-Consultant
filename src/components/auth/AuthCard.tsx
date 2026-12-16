@@ -227,16 +227,53 @@ export default function AuthCard({
   }
 
   return (
-    <div className="w-full max-w-md">
-      <div className="bg-white rounded-2xl shadow-[0_24px_70px_-30px_rgba(16,36,61,0.45)] border border-[#D9D7D0] p-5 md:p-6">
-        <div className="flex border-b border-[#D9D7D0] mb-4" role="tablist" aria-label="Authentication mode">
+    <div className="w-full max-w-lg">
+      <div className="bg-white rounded-3xl shadow-[0_32px_90px_-40px_rgba(16,36,61,0.55)] border border-[#D9D7D0] p-6 sm:p-8 md:p-9">
+        <div
+          key={mode}
+          className="pc-auth-reveal relative mb-6 overflow-hidden rounded-2xl border border-[#C9AD76]/35 bg-[#102337] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(16,36,61,0.8)]"
+        >
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 85% 0%, rgba(8,127,117,0.45), transparent 55%), linear-gradient(100deg, rgba(201,173,118,0.16), transparent 45%)',
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
+              {mode === 'signin' ? 'Returning leader access' : 'New advisory account'}
+            </p>
+            <p className="mt-1.5 text-lg font-bold leading-snug tracking-tight sm:text-xl">
+              {mode === 'signin'
+                ? 'Welcome back — your mandate awaits.'
+                : 'Onboard with confidence.'}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-white/70">
+              {mode === 'signin'
+                ? 'A secure, uninterrupted route back to your advisory workspace.'
+                : 'Institutional-grade access begins with a simple, safe account.'}
+            </p>
+          </div>
+        </div>
+
+        <div
+          className="mb-6 flex gap-1 rounded-xl border border-[#D9D7D0] bg-[#F5F3EE] p-1"
+          role="tablist"
+          aria-label="Authentication mode"
+        >
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'signin'}
             onClick={() => changeMode('signin')}
             disabled={authBusy}
-            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px disabled:opacity-60 disabled:cursor-not-allowed ${mode === 'signin' ? 'text-[#102337] font-bold border-[#C9AD76]' : 'text-[#59636E] border-transparent hover:text-[#102337]'}`}
+            className={`flex-1 rounded-lg px-3 py-2.5 text-center text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+              mode === 'signin'
+                ? 'bg-white text-[#102337] shadow-sm ring-1 ring-[#C9AD76]/40'
+                : 'text-[#59636E] hover:text-[#102337]'
+            }`}
           >
             Sign In
           </button>
@@ -246,7 +283,11 @@ export default function AuthCard({
             aria-selected={mode === 'signup'}
             onClick={() => changeMode('signup')}
             disabled={authBusy}
-            className={`flex-1 pb-3 pt-1 text-sm font-semibold text-center transition-colors border-b-2 -mb-px disabled:opacity-60 disabled:cursor-not-allowed ${mode === 'signup' ? 'text-[#102337] font-bold border-[#C9AD76]' : 'text-[#59636E] border-transparent hover:text-[#102337]'}`}
+            className={`flex-1 rounded-lg px-3 py-2.5 text-center text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+              mode === 'signup'
+                ? 'bg-white text-[#102337] shadow-sm ring-1 ring-[#C9AD76]/40'
+                : 'text-[#59636E] hover:text-[#102337]'
+            }`}
           >
             Create Account
           </button>
@@ -389,7 +430,7 @@ export default function AuthCard({
         )}
 
         <div className="flex items-center justify-center gap-2 text-xs text-[#59636E] mt-5">
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#087F75]" aria-hidden="true" />
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-primary" aria-hidden="true" />
           Secure session; safe viewer access for new accounts.
         </div>
         <p className="text-sm text-[#59636E] text-center mt-5">
@@ -398,7 +439,7 @@ export default function AuthCard({
             type="button"
             onClick={() => changeMode(mode === 'signin' ? 'signup' : 'signin')}
             disabled={authBusy}
-            className="text-[#087F75] font-semibold hover:underline disabled:opacity-60 disabled:cursor-not-allowed"
+            className="text-primary font-semibold hover:underline disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {mode === 'signin' ? 'Create one' : 'Sign in instead'}
           </button>

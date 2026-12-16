@@ -873,3 +873,39 @@ button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.2
   background-color: rgba(201, 173, 118, 0.1) !important;
   color: var(--pc-header-gold) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   AUTH SPLIT-SCREEN — REVEAL / CYCLING COPY
+   ══════════════════════════════════════════════════════════════ */
+@keyframes pc-auth-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pc-auth-reveal {
+  animation: pc-auth-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Rotating editorial copy is absolutely positioned in a fixed-height
+   frame so fades never shift the form or other editorial blocks. */
+.pc-auth-cycle {
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pc-auth-cycle[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.pc-auth-cycle[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-auth-reveal,
+  .pc-auth-cycle {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
