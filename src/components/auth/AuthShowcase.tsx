@@ -1,9 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
-import { BarChart3, Globe, Pause, Play, RotateCcw, ShieldCheck } from 'lucide-react'
+import { BarChart3, Globe, ShieldCheck } from 'lucide-react'
 
 type Highlight = {
   Icon: typeof ShieldCheck
@@ -58,9 +58,7 @@ export default function AuthShowcase() {
   const ref = useRef<HTMLDivElement | null>(null)
   const [index, setIndex] = useState(0)
   const [visible, setVisible] = useState(false)
-  const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
-  const [cycleKey, setCycleKey] = useState(0)
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -88,7 +86,7 @@ export default function AuthShowcase() {
     }
 
     setVisible(true)
-    if (!paused && !reducedMotion) {
+    if (!reducedMotion) {
       timer = window.setTimeout(fadeOutThenAdvance, HOLD_MS)
     }
 
@@ -96,14 +94,7 @@ export default function AuthShowcase() {
       cancelled = true
       window.clearTimeout(timer)
     }
-  }, [paused, reducedMotion, highlights.length, cycleKey])
-
-  const replay = useCallback(() => {
-    setIndex(0)
-    setVisible(true)
-    setPaused(false)
-    setCycleKey((value) => value + 1)
-  }, [])
+  }, [reducedMotion, highlights.length])
 
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
     const element = ref.current
@@ -119,7 +110,7 @@ export default function AuthShowcase() {
   const HighlightIcon = highlight.Icon
 
   return (
-    <aside className="pc-auth-showcase hidden lg:flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-white/10 bg-[#102337] p-8 text-white shadow-[0_32px_80px_-40px_rgba(16,36,61,0.7)] xl:p-10">
+    <aside className="pc-auth-showcase hidden lg:flex flex-col justify-between gap-10 overflow-hidden rounded-3xl border border-white/10 bg-[#102337] p-9 text-white shadow-[0_32px_80px_-40px_rgba(16,36,61,0.7)] xl:p-12">
       <div className="relative z-10 flex items-center justify-between gap-4">
         <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
           Pulse Consultant
@@ -187,34 +178,9 @@ export default function AuthShowcase() {
       </div>
 
       <div className="relative z-10">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
-            {mode === 'signin' ? 'Why leaders sign back in' : 'What new members gain'}
-          </p>
-          {!reducedMotion && (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setPaused((value) => !value)}
-                aria-label={paused ? 'Resume rotating highlights' : 'Pause rotating highlights'}
-                aria-pressed={paused}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/70 transition-colors hover:border-[#C9AD76]/60 hover:text-[#C9AD76]"
-              >
-                {paused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
-                {paused ? 'Resume' : 'Pause'}
-              </button>
-              <button
-                type="button"
-                onClick={replay}
-                aria-label="Replay rotating highlights from the start"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/70 transition-colors hover:border-[#C9AD76]/60 hover:text-[#C9AD76]"
-              >
-                <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                Replay
-              </button>
-            </div>
-          )}
-        </div>
+        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
+          {mode === 'signin' ? 'Why leaders sign back in' : 'What new members gain'}
+        </p>
 
         {/* Fixed-height frame: hidden/holding/fading copy never reflows the panel. */}
         <div className="relative min-h-[104px]">

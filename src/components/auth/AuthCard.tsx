@@ -228,10 +228,10 @@ export default function AuthCard({
 
   return (
     <div className="w-full max-w-lg">
-      <div className="bg-white rounded-3xl shadow-[0_32px_90px_-40px_rgba(16,36,61,0.55)] border border-[#D9D7D0] p-6 sm:p-8 md:p-9">
+      <div className="bg-white rounded-3xl shadow-[0_32px_90px_-40px_rgba(16,36,61,0.55)] border border-[#D9D7D0] p-7 sm:p-9 md:p-10">
         <div
           key={mode}
-          className="pc-auth-reveal relative mb-6 overflow-hidden rounded-2xl border border-[#C9AD76]/35 bg-[#102337] px-5 py-4 text-white shadow-[0_18px_40px_-24px_rgba(16,36,61,0.8)]"
+          className="pc-auth-reveal relative mb-7 overflow-hidden rounded-2xl border border-[#C9AD76]/35 bg-[#102337] px-5 py-5 text-white shadow-[0_18px_40px_-24px_rgba(16,36,61,0.8)]"
         >
           <div
             className="pointer-events-none absolute inset-0"
@@ -259,7 +259,7 @@ export default function AuthCard({
         </div>
 
         <div
-          className="mb-6 flex gap-1 rounded-xl border border-[#D9D7D0] bg-[#F5F3EE] p-1"
+          className="mb-7 flex gap-1 rounded-xl border border-[#D9D7D0] bg-[#F5F3EE] p-1"
           role="tablist"
           aria-label="Authentication mode"
         >
