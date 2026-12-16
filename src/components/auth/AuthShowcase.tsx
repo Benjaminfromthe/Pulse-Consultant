@@ -110,7 +110,7 @@ export default function AuthShowcase() {
   const HighlightIcon = highlight.Icon
 
   return (
-    <aside className="pc-auth-showcase hidden lg:flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-white/10 bg-[#102337] p-6 text-white shadow-[0_28px_72px_-44px_rgba(16,36,61,0.7)] xl:p-8">
+    <aside className="pc-auth-showcase hidden h-full min-h-0 flex-col justify-between gap-4 overflow-hidden bg-[#102337] p-5 text-white lg:flex lg:p-6">
       <div className="relative z-10 flex items-center justify-between gap-4">
         <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
           Pulse Consultant
@@ -160,7 +160,7 @@ export default function AuthShowcase() {
             alt="Advisory case-study preview"
             width={760}
             height={352}
-            className="h-28 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+            className="h-24 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           />
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -46,10 +46,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="w-full flex-1">
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8 lg:px-8 lg:py-9 xl:gap-12">
+        <main className="flex w-full flex-1 items-center justify-center px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
+          {/* One unified split surface: the two panels meet at a zero-gap seam. */}
+          <div className="grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-[#D9D7D0] bg-white shadow-[0_30px_80px_-45px_rgba(16,36,61,0.55)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
             <AuthShowcase />
-            <div className="flex w-full justify-center lg:justify-end">{children}</div>
+            <div className="flex w-full items-center justify-center bg-white lg:border-l lg:border-[#D9D7D0]">
+              {children}
+            </div>
           </div>
         </main>
 

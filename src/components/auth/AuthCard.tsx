@@ -228,7 +228,7 @@ export default function AuthCard({
 
   return (
     <div className="w-full max-w-lg">
-      <div className="bg-white rounded-3xl shadow-[0_28px_80px_-44px_rgba(16,36,61,0.55)] border border-[#D9D7D0] p-5 sm:p-6 md:p-7">
+      <div className="w-full p-5 sm:p-6">
         <div
           key={mode}
           className="pc-auth-reveal relative mb-4 overflow-hidden rounded-xl border border-[#C9AD76]/35 bg-[#102337] px-4 py-3 text-white shadow-[0_14px_32px_-22px_rgba(16,36,61,0.8)]"
