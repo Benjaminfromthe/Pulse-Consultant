@@ -276,12 +276,18 @@ export default function SettingsForm({
               disabled={photoUploading}
             />
           </label>
-          {hasPhoto && !photoUploading && (
-            <>
+          {hasPhoto && (
+            <div
+              role="group"
+              aria-label="Profile photo actions"
+              className="flex flex-wrap items-center gap-2"
+            >
               <button
                 type="button"
                 onClick={() => setViewerOpen(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+                disabled={photoUploading}
+                aria-label="View profile picture full size"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] disabled:opacity-50"
               >
                 <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
                 View
@@ -289,7 +295,9 @@ export default function SettingsForm({
               <button
                 type="button"
                 onClick={() => setEditorOpen(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+                disabled={photoUploading}
+                aria-label="Edit and crop profile picture"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] disabled:opacity-50"
               >
                 <Pencil className="w-4 h-4 shrink-0" aria-hidden="true" />
                 Edit
@@ -297,16 +305,20 @@ export default function SettingsForm({
               <button
                 type="button"
                 onClick={() => void removePhoto()}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE]"
+                disabled={photoUploading}
+                aria-label="Remove profile picture"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D9D7D0] px-3 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] disabled:opacity-50"
               >
                 <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 Remove
               </button>
-            </>
+            </div>
           )}
         </div>
         <p className="text-sm text-[#59636E] mb-5">
-          The name shown in your account menu and comments.
+          {hasPhoto
+            ? 'Click your photo above to view it full size, or use View / Edit to inspect and reframe it.'
+            : 'The name shown in your account menu and comments.'}
         </p>
         <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
