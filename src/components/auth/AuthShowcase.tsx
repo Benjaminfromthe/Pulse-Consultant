@@ -110,7 +110,7 @@ export default function AuthShowcase() {
   const HighlightIcon = highlight.Icon
 
   return (
-    <aside className="pc-auth-showcase hidden h-full min-h-0 flex-col justify-between gap-4 overflow-hidden bg-[#102337] p-5 text-white lg:flex lg:p-6">
+    <aside className="pc-auth-showcase hidden h-full min-h-0 flex-col justify-between gap-3 overflow-hidden bg-[#102337] p-5 text-white lg:flex">
       <div className="relative z-10 flex items-center justify-between gap-4">
         <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
           Pulse Consultant
@@ -120,12 +120,12 @@ export default function AuthShowcase() {
         </span>
       </div>
 
-      <div className="relative z-10 flex flex-col gap-4">
+      <div className="relative z-10 flex flex-col gap-3">
         <div className="max-w-xl" key={mode}>
           <p className="pc-auth-reveal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
             {mode === 'signin' ? 'Welcome back' : 'New to Pulse'}
           </p>
-          <h2 className="pc-auth-reveal mt-2 text-2xl font-bold leading-[1.15] tracking-tight text-balance xl:text-3xl">
+          <h2 className="pc-auth-reveal mt-2 text-xl font-bold leading-[1.15] tracking-tight text-balance xl:text-2xl">
             {mode === 'signin' ? (
               <>
                 Clarity for the leaders{' '}
@@ -160,7 +160,7 @@ export default function AuthShowcase() {
             alt="Advisory case-study preview"
             width={760}
             height={352}
-            className="h-24 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+            className="h-20 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           />
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -183,7 +183,7 @@ export default function AuthShowcase() {
         </p>
 
         {/* Fixed-height frame: hidden/holding/fading copy never reflows the panel. */}
-        <div className="relative min-h-[80px]">
+        <div className="relative min-h-[72px]">
           <div
             className="pc-auth-cycle absolute inset-0 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3"
             data-visible={visible}

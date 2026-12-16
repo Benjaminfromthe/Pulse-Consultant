@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="bg-[#F5F3EE] text-[#102337] min-h-dvh flex flex-col">
+      <body className="bg-[#F5F3EE] text-[#102337] min-h-dvh flex flex-col lg:h-dvh lg:overflow-hidden">
         {/* Slim brand bar */}
         <header className="pc-site-header shrink-0 border-b border-white/10 bg-[#102337]">
           <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -46,9 +46,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="flex w-full flex-1 items-center justify-center px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
+        <main className="flex w-full flex-1 items-center justify-center px-4 py-4 sm:px-6 lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-3">
           {/* One unified split surface: the two panels meet at a zero-gap seam. */}
-          <div className="grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-[#D9D7D0] bg-white shadow-[0_30px_80px_-45px_rgba(16,36,61,0.55)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+          <div className="grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-[#D9D7D0] bg-white shadow-[0_30px_80px_-45px_rgba(16,36,61,0.55)] lg:max-h-full lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
             <AuthShowcase />
             <div className="flex w-full items-center justify-center bg-white lg:border-l lg:border-[#D9D7D0]">
               {children}
@@ -56,7 +56,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </main>
 
-        <footer className="border-t border-[#D9D7D0] py-3 text-center text-xs text-[#59636E]">
+        <footer className="shrink-0 border-t border-[#D9D7D0] py-2 text-center text-xs text-[#59636E]">
           © 2026 Pulse Consultant ·{' '}
           <Link href="/contact" className="font-semibold text-primary hover:underline">
             Contact
