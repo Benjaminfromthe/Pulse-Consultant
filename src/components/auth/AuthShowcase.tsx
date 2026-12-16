@@ -110,7 +110,7 @@ export default function AuthShowcase() {
   const HighlightIcon = highlight.Icon
 
   return (
-    <aside className="pc-auth-showcase hidden lg:flex flex-col justify-between gap-10 overflow-hidden rounded-3xl border border-white/10 bg-[#102337] p-9 text-white shadow-[0_32px_80px_-40px_rgba(16,36,61,0.7)] xl:p-12">
+    <aside className="pc-auth-showcase hidden lg:flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-white/10 bg-[#102337] p-6 text-white shadow-[0_28px_72px_-44px_rgba(16,36,61,0.7)] xl:p-8">
       <div className="relative z-10 flex items-center justify-between gap-4">
         <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
           Pulse Consultant
@@ -120,12 +120,12 @@ export default function AuthShowcase() {
         </span>
       </div>
 
-      <div className="relative z-10 flex flex-col gap-6">
+      <div className="relative z-10 flex flex-col gap-4">
         <div className="max-w-xl" key={mode}>
-          <p className="pc-auth-reveal text-xs font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
+          <p className="pc-auth-reveal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
             {mode === 'signin' ? 'Welcome back' : 'New to Pulse'}
           </p>
-          <h2 className="pc-auth-reveal mt-3 text-3xl font-bold leading-[1.15] tracking-tight text-balance xl:text-[2.6rem]">
+          <h2 className="pc-auth-reveal mt-2 text-2xl font-bold leading-[1.15] tracking-tight text-balance xl:text-3xl">
             {mode === 'signin' ? (
               <>
                 Clarity for the leaders{' '}
@@ -142,7 +142,7 @@ export default function AuthShowcase() {
               </>
             )}
           </h2>
-          <p className="pc-auth-reveal mt-4 max-w-lg text-sm leading-relaxed text-white/75">
+          <p className="pc-auth-reveal mt-2 max-w-lg text-xs leading-relaxed text-white/75">
             {mode === 'signin'
               ? 'Your mandate, settings, and next actions are waiting exactly where you left them.'
               : 'Join institutional and advisory leaders in a calm, evidence-led workspace built for serious decisions.'}
@@ -160,7 +160,7 @@ export default function AuthShowcase() {
             alt="Advisory case-study preview"
             width={760}
             height={352}
-            className="rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+            className="h-28 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           />
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -170,7 +170,7 @@ export default function AuthShowcase() {
             }}
             aria-hidden="true"
           />
-          <div className="mt-4 flex items-center justify-between px-1">
+          <div className="mt-2 flex items-center justify-between px-1">
             <span className="text-sm font-semibold">Case-study showcase</span>
             <span className="text-xs text-white/55">Hover or focus</span>
           </div>
@@ -178,19 +178,19 @@ export default function AuthShowcase() {
       </div>
 
       <div className="relative z-10">
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
           {mode === 'signin' ? 'Why leaders sign back in' : 'What new members gain'}
         </p>
 
         {/* Fixed-height frame: hidden/holding/fading copy never reflows the panel. */}
-        <div className="relative min-h-[104px]">
+        <div className="relative min-h-[80px]">
           <div
-            className="pc-auth-cycle absolute inset-0 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4"
+            className="pc-auth-cycle absolute inset-0 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3"
             data-visible={visible}
             aria-live="polite"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#087F75]/35 text-[#C9AD76]">
-              <HighlightIcon className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#087F75]/35 text-[#C9AD76]">
+              <HighlightIcon className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-white">{highlight.title}</p>
@@ -199,7 +199,7 @@ export default function AuthShowcase() {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
+        <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
           {highlights.map((item, itemIndex) => (
             <span
               key={item.title}

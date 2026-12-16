@@ -27,7 +27,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-[#F5F3EE] text-[#102337] min-h-dvh flex flex-col">
         {/* Slim brand bar */}
         <header className="pc-site-header shrink-0 border-b border-white/10 bg-[#102337]">
-          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <Link href="/" className="pc-header-logo flex flex-col leading-tight">
               <span className="text-base font-bold tracking-tight text-white">
                 Pulse Consultant
@@ -47,13 +47,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </header>
 
         <main className="w-full flex-1">
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:px-8 lg:pb-32 lg:pt-28 xl:gap-20">
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8 lg:px-8 lg:py-9 xl:gap-12">
             <AuthShowcase />
             <div className="flex w-full justify-center lg:justify-end">{children}</div>
           </div>
         </main>
 
-        <footer className="border-t border-[#D9D7D0] py-4 text-center text-xs text-[#59636E]">
+        <footer className="border-t border-[#D9D7D0] py-3 text-center text-xs text-[#59636E]">
           © 2026 Pulse Consultant ·{' '}
           <Link href="/contact" className="font-semibold text-primary hover:underline">
             Contact
