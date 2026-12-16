@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { usePathname } from 'next/navigation'
 
 import { THEME_STORAGE_KEY } from './themeScript'
 
@@ -81,31 +82,55 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  useEffect(() => {
+  /**
+   * Re-read the frontend preference and re-apply it to <html>. This also
+   * overwrites any `data-theme` left by Payload's admin Theme provider when
+   * the browser restores this document from the back/forward cache.
+   */
+  const syncTheme = useCallback(() => {
     const stored = readStoredTheme()
     modeRef.current = stored
     setModeState(stored)
     setResolved(applyTheme(stored))
+  }, [])
+
+  useEffect(() => {
+    syncTheme()
 
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const onSystemChange = () => {
       if (modeRef.current === 'system') setResolved(applyTheme('system'))
     }
     const onStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) return
-      const next = readStoredTheme()
-      modeRef.current = next
-      setModeState(next)
-      setResolved(applyTheme(next))
+      if (event.key === THEME_STORAGE_KEY) syncTheme()
+    }
+    // BFCache restores do not re-run mount effects or the blocking head
+    // script, so the restored document must be re-synced explicitly.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) syncTheme()
+    }
+    const onPopState = () => {
+      window.requestAnimationFrame(() => syncTheme())
     }
 
     media.addEventListener?.('change', onSystemChange)
     window.addEventListener('storage', onStorage)
+    window.addEventListener('pageshow', onPageShow)
+    window.addEventListener('popstate', onPopState)
     return () => {
       media.removeEventListener?.('change', onSystemChange)
       window.removeEventListener('storage', onStorage)
+      window.removeEventListener('pageshow', onPageShow)
+      window.removeEventListener('popstate', onPopState)
     }
-  }, [])
+  }, [syncTheme])
+
+  const pathname = usePathname()
+  useEffect(() => {
+    // Any frontend route change (including Back via the App Router) must
+    // reflect the stored frontend theme, never the admin's data-theme.
+    syncTheme()
+  }, [pathname, syncTheme])
 
   return (
     <ThemeContext.Provider value={{ mode, resolved, setMode }}>

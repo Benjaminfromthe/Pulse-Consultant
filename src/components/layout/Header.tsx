@@ -114,17 +114,17 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#102337] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
+      <header className="pc-site-header fixed top-0 inset-x-0 z-50 bg-[#102337] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
         {/* ── Main nav row ── */}
         <div className="h-16 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+          <Link href="/" className="pc-header-logo flex items-center gap-2 shrink-0">
             <div className="flex flex-col leading-tight">
               <span className="text-lg font-bold text-white tracking-tight">
                 Pulse Consultant
               </span>
-              <span className="text-[10px] font-semibold text-[#C9AD76] uppercase tracking-widest hidden sm:block">
+              <span className="pc-header-logo-sub text-[10px] font-semibold text-[#C9AD76] uppercase tracking-widest hidden sm:block">
                 Strategic Advisory
               </span>
             </div>
@@ -139,7 +139,7 @@ export default function Header() {
                 onMouseEnter={closeMore}
                 onFocus={closeMore}
                 onClick={closeMore}
-                className={`px-2.5 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${isActive(link.href) ? 'text-[#C9AD76]' : 'text-white/80 hover:text-white'}`}
+                className={`pc-header-link px-2.5 py-2 text-sm font-semibold rounded transition-colors whitespace-nowrap ${isActive(link.href) ? 'pc-header-link--active text-[#C9AD76]' : 'text-white/80 hover:text-white'}`}
               >
                 {link.label}
                 {isActive(link.href) && (<span className="block h-0.5 bg-[#C9AD76] rounded-full mt-0.5" />)}
@@ -153,12 +153,12 @@ export default function Header() {
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
                 aria-controls="more-menu"
-                className="px-2.5 py-2 text-sm font-semibold rounded text-white/80 hover:text-white whitespace-nowrap"
+                className="pc-header-link px-2.5 py-2 text-sm font-semibold rounded text-white/80 hover:text-white whitespace-nowrap"
               >
                 More
               </button>
               {moreOpen && (
-                <div id="more-menu" className="absolute right-0 mt-2 w-72 rounded-xl border border-[#D9D7D0] bg-white shadow-xl p-1.5 z-50" role="menu">
+                <div id="more-menu" className="pc-header-menu absolute right-0 mt-2 w-72 rounded-xl border border-[#D9D7D0] bg-white shadow-xl p-1.5 z-50" role="menu">
                   {blueprintLinks.map(link=><Link key={link.href} href={link.href} onClick={closeMore} className="block rounded-lg px-3 py-2 text-sm text-[#102337] hover:bg-[#F5F3EE]" role="menuitem">{link.label}</Link>)}
                 </div>
               )}
@@ -167,9 +167,9 @@ export default function Header() {
 
           {/* Desktop CTA + auth */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
-            <ThemeToggle className="mr-0.5" />
+            <ThemeToggle className="pc-header-theme mr-0.5" />
             {logoutPending ? (
-              <span className="px-3 py-2 text-sm font-semibold text-white/80" role="status">
+              <span className="pc-header-muted px-3 py-2 text-sm font-semibold text-white/80" role="status">
                 Logging out...
               </span>
             ) : status === 'authenticated' && currentUser ? (
@@ -178,14 +178,14 @@ export default function Header() {
               <>
                 <Link
                   href="/sign-in"
-                  className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white transition-colors rounded"
+                  className="pc-header-link flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white/80 hover:text-white transition-colors rounded"
                 >
                   <User className="w-4 h-4 shrink-0" />
                   Sign In
                 </Link>
                 <Link
                   href="/sign-up"
-                  className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#C9AD76] hover:text-white transition-colors rounded border border-[#C9AD76]/40 hover:border-[#C9AD76]"
+                  className="pc-header-gold flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#C9AD76] hover:text-white transition-colors rounded border border-[#C9AD76]/40 hover:border-[#C9AD76]"
                 >
                   <UserRound className="w-4 h-4 shrink-0" />
                   Create Account
@@ -202,7 +202,7 @@ export default function Header() {
             <Link
               href="/contact#inquiry-form"
               onClick={scheduleConsultation}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors"
+              className="pc-header-cta inline-flex items-center gap-2 px-4 py-2 bg-[#087F75] text-white text-sm font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
               <Calendar className="w-4 h-4 shrink-0" />
               Discuss a Mandate
@@ -214,7 +214,7 @@ export default function Header() {
             <Link
               href="/contact#inquiry-form"
               onClick={scheduleConsultation}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#087F75] text-white text-xs font-semibold rounded-md hover:bg-[#066860] transition-colors"
+              className="pc-header-cta inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#087F75] text-white text-xs font-semibold rounded-md hover:bg-[#066860] transition-colors"
             >
               <Calendar className="w-3.5 h-3.5 shrink-0" />
               Consult
@@ -222,7 +222,7 @@ export default function Header() {
             <button
               onClick={() => setOpen(!open)}
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="w-9 h-9 flex items-center justify-center text-white hover:text-[#C9AD76] transition-colors rounded"
+              className="pc-header-icon w-9 h-9 flex items-center justify-center text-white hover:text-[#C9AD76] transition-colors rounded"
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -233,14 +233,14 @@ export default function Header() {
 
       {/* ── Mobile full-screen drawer ── */}
       {open && (
-        <div className="fixed inset-0 z-50 bg-[#102337] flex flex-col">
+        <div className="pc-site-header-drawer fixed inset-0 z-50 bg-[#102337] flex flex-col">
           {/* Drawer header */}
           <div className="h-16 flex items-center justify-between px-6 border-b border-white/10">
-            <span className="text-white font-bold text-base">Pulse Consultant</span>
+            <span className="pc-header-fg text-white font-bold text-base">Pulse Consultant</span>
             <button
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="w-9 h-9 flex items-center justify-center text-white/70 hover:text-white rounded"
+              className="pc-header-link w-9 h-9 flex items-center justify-center text-white/70 hover:text-white rounded"
             >
               <X className="w-5 h-5" />
             </button>
@@ -253,9 +253,9 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-between py-3.5 px-3 text-base font-semibold rounded-lg mb-0.5 transition-colors ${
+                className={`pc-header-link flex items-center justify-between py-3.5 px-3 text-base font-semibold rounded-lg mb-0.5 transition-colors ${
                   isActive(link.href)
-                    ? 'text-[#C9AD76] bg-white/5'
+                    ? 'pc-header-link--active text-[#C9AD76] bg-white/5'
                     : 'text-white/85 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -268,11 +268,11 @@ export default function Header() {
           {/* Bottom CTAs */}
           <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
             <div className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2">
-              <span className="text-sm font-semibold text-white/80">Appearance</span>
-              <ThemeToggle />
+              <span className="pc-drawer-label text-sm font-semibold text-white/80">Appearance</span>
+              <ThemeToggle className="pc-header-theme" />
             </div>
             {logoutPending ? (
-              <p className="text-sm text-white/80 text-center py-4" role="status">Logging out...</p>
+              <p className="pc-header-muted text-sm text-white/80 text-center py-4" role="status">Logging out...</p>
             ) : status === 'authenticated' && currentUser ? (
               <>
                 <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5">
@@ -280,10 +280,10 @@ export default function Header() {
                     <span className="text-sm font-bold text-white">{userInitials}</span>
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">
+                    <p className="pc-header-fg text-sm font-semibold text-white truncate">
                       {currentUser.name || currentUser.email || 'Settings'}
                     </p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#C9AD76]">
+                    <p className="pc-header-logo-sub text-[10px] font-semibold uppercase tracking-wide text-[#C9AD76]">
                       {role === 'super-admin' ? 'Admin' : role === 'editor' ? 'Editor' : 'Member'}
                     </p>
                   </div>
@@ -292,7 +292,7 @@ export default function Header() {
                   <a
                     href="/admin"
                     onClick={() => setOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
+                    className="pc-drawer-gold w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
                   >
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     Admin Dashboard
@@ -301,7 +301,7 @@ export default function Header() {
                 <Link
                   href="/settings"
                   onClick={() => setOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
+                  className="pc-drawer-gold w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
                 >
                   <UserRound className="w-4 h-4 shrink-0" />
                   Settings
@@ -310,7 +310,7 @@ export default function Header() {
                   type="button"
                   onClick={handleMobileLogOut}
                   disabled={logoutPending}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="pc-header-link w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                   {logoutPending ? 'Logging out...' : 'Log Out'}
@@ -321,7 +321,7 @@ export default function Header() {
                 <Link
                   href="/sign-in"
                   onClick={() => setOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
+                  className="pc-header-link w-full flex items-center justify-center gap-2 px-4 py-3 border border-white/30 text-white/80 font-semibold rounded-lg hover:bg-white/5 transition-colors text-sm"
                 >
                   <User className="w-4 h-4 shrink-0" />
                   Sign In
@@ -329,7 +329,7 @@ export default function Header() {
                 <Link
                   href="/sign-up"
                   onClick={() => setOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
+                  className="pc-drawer-gold w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
                 >
                   <UserRound className="w-4 h-4 shrink-0" />
                   Create Account
@@ -337,7 +337,7 @@ export default function Header() {
               </>
             ) : null}
             <ProfileGateLink
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
+              className="pc-drawer-gold w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
             >
               <Download className="w-4 h-4 shrink-0" />
               Executive Capability Profile
@@ -348,7 +348,7 @@ export default function Header() {
                 setOpen(false)
                 scheduleConsultation(e)
               }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
+              className="pc-header-cta w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
             >
               <Calendar className="w-4 h-4 shrink-0" />
               Discuss a Mandate

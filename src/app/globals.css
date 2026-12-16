@@ -727,3 +727,149 @@ button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.2
   a,button,.card-hover,.card-hover * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .card-hover:hover,.card-hover:focus-within { transform: none; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   FRONTEND HEADER CONTRAST GUARD
+   --------------------------------------------------------------
+   The public site and Payload admin are separate root layouts and
+   ship separate stylesheets. Tailwind v4 emits its utilities inside
+   `@layer utilities`, while Payload's admin CSS declares later
+   `@layer payload-*` rules and unlayered `a`/`button` colors. If an
+   admin sheet is ever retained in the same document (soft navigation,
+   back/forward cache restore), those rules can win over `text-white`
+   and turn header links dark grey on the navy bar.
+
+   These rules are deliberately UNLAYERED, scoped to the frontend
+   header, and use `!important` so admin CSS can never override them.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --pc-header-bg: #102337;
+  --pc-header-fg: #FFFFFF;
+  --pc-header-fg-soft: rgba(255, 255, 255, 0.8);
+  --pc-header-fg-dim: rgba(255, 255, 255, 0.55);
+  --pc-header-gold: #C9AD76;
+  --pc-header-cta: #087F75;
+  --pc-header-cta-hover: #066860;
+  --pc-header-menu-bg: #FFFFFF;
+  --pc-header-menu-ink: #102337;
+}
+
+.pc-site-header,
+.pc-site-header-drawer {
+  background-color: var(--pc-header-bg) !important;
+  color: var(--pc-header-fg) !important;
+}
+
+.pc-site-header .pc-header-fg,
+.pc-site-header-drawer .pc-header-fg {
+  color: var(--pc-header-fg) !important;
+}
+
+.pc-site-header .pc-header-logo,
+.pc-site-header .pc-header-logo span {
+  color: var(--pc-header-fg) !important;
+}
+.pc-site-header .pc-header-logo-sub,
+.pc-site-header-drawer .pc-header-logo-sub {
+  color: var(--pc-header-gold) !important;
+}
+
+.pc-site-header .pc-header-link,
+.pc-site-header-drawer .pc-header-link {
+  color: var(--pc-header-fg-soft) !important;
+}
+.pc-site-header .pc-header-link:hover,
+.pc-site-header-drawer .pc-header-link:hover {
+  color: var(--pc-header-fg) !important;
+}
+.pc-site-header .pc-header-link--active,
+.pc-site-header-drawer .pc-header-link--active,
+.pc-site-header .pc-header-link--active:hover,
+.pc-site-header-drawer .pc-header-link--active:hover {
+  color: var(--pc-header-gold) !important;
+}
+.pc-site-header .pc-header-link--active > span,
+.pc-site-header-drawer .pc-header-link--active > span {
+  background-color: var(--pc-header-gold) !important;
+}
+
+.pc-site-header .pc-header-gold {
+  color: var(--pc-header-gold) !important;
+}
+.pc-site-header .pc-header-gold:hover {
+  color: var(--pc-header-fg) !important;
+}
+
+.pc-site-header .pc-header-muted,
+.pc-site-header-drawer .pc-header-muted {
+  color: var(--pc-header-fg-soft) !important;
+}
+
+.pc-site-header .pc-header-icon {
+  color: var(--pc-header-fg) !important;
+}
+.pc-site-header .pc-header-icon:hover {
+  color: var(--pc-header-gold) !important;
+}
+
+.pc-site-header .pc-header-cta,
+.pc-site-header-drawer .pc-header-cta,
+.pc-site-header .pc-header-cta:hover,
+.pc-site-header-drawer .pc-header-cta:hover {
+  background-color: var(--pc-header-cta) !important;
+  color: var(--pc-header-fg) !important;
+}
+.pc-site-header .pc-header-cta:hover,
+.pc-site-header-drawer .pc-header-cta:hover {
+  background-color: var(--pc-header-cta-hover) !important;
+}
+
+.pc-site-header .pc-header-theme button,
+.pc-site-header-drawer .pc-header-theme button {
+  background-color: transparent !important;
+  color: var(--pc-header-fg-dim) !important;
+}
+.pc-site-header .pc-header-theme button:hover,
+.pc-site-header-drawer .pc-header-theme button:hover {
+  color: var(--pc-header-fg) !important;
+}
+.pc-site-header .pc-header-theme button[aria-pressed="true"],
+.pc-site-header-drawer .pc-header-theme button[aria-pressed="true"] {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: var(--pc-header-gold) !important;
+}
+
+/* Dropdowns inside the navy bar are light surfaces: force dark ink. */
+.pc-site-header .pc-header-menu,
+.pc-site-header-drawer .pc-header-menu {
+  background-color: var(--pc-header-menu-bg) !important;
+  color: var(--pc-header-menu-ink) !important;
+}
+.pc-site-header .pc-header-menu a,
+.pc-site-header .pc-header-menu button,
+.pc-site-header-drawer .pc-header-menu a,
+.pc-site-header-drawer .pc-header-menu button {
+  color: var(--pc-header-menu-ink) !important;
+}
+.pc-site-header .pc-header-menu a:hover,
+.pc-site-header .pc-header-menu button:hover,
+.pc-site-header-drawer .pc-header-menu a:hover,
+.pc-site-header-drawer .pc-header-menu button:hover {
+  background-color: #F5F3EE !important;
+}
+.pc-site-header .pc-header-menu .pc-header-menu-logout {
+  color: #B42318 !important;
+}
+
+/* Mobile drawer links and outlined secondary actions. */
+.pc-site-header-drawer .pc-drawer-label {
+  color: var(--pc-header-fg-soft) !important;
+}
+.pc-site-header-drawer .pc-drawer-gold {
+  border-color: var(--pc-header-gold) !important;
+  color: var(--pc-header-gold) !important;
+}
+.pc-site-header-drawer .pc-drawer-gold:hover {
+  background-color: rgba(201, 173, 118, 0.1) !important;
+  color: var(--pc-header-gold) !important;
+}

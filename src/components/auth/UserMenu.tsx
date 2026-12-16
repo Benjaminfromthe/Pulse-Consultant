@@ -66,7 +66,7 @@ export default function UserMenu({
   }
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="pc-header-account relative" ref={ref}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -86,16 +86,16 @@ export default function UserMenu({
               onError={() => setPhotoFailed(true)}
             />
           ) : (
-            <span className="text-xs font-bold text-white">{initials}</span>
+            <span className="pc-header-fg text-xs font-bold text-white">{initials}</span>
           )}
         </span>
-        <ChevronDown className="w-4 h-4 text-white/70" aria-hidden="true" />
+        <ChevronDown className="pc-header-fg w-4 h-4 text-white/70" aria-hidden="true" />
       </button>
 
       {open && (
         <div
           id="account-menu"
-          className="absolute right-0 top-full mt-1 z-50 min-w-[200px] bg-white rounded-xl shadow-xl border border-[#D9D7D0] p-1.5"
+          className="pc-header-menu absolute right-0 top-full mt-1 z-50 min-w-[200px] bg-white rounded-xl shadow-xl border border-[#D9D7D0] p-1.5"
           role="menu"
         >
           <div className="px-3 py-2 border-b border-[#D9D7D0] mb-1">
@@ -123,7 +123,10 @@ export default function UserMenu({
           </Link>
 
           {canAccessAdmin && (
-            <Link
+            // Hard navigation: Payload admin is a separate root layout with its
+            // own CSS layers and `data-theme`. A client-side Link would inject
+            // admin styles into this document and leave them behind on Back.
+            <a
               href="/admin"
               onClick={() => setOpen(false)}
               role="menuitem"
@@ -131,7 +134,7 @@ export default function UserMenu({
             >
               <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
               Admin Dashboard
-            </Link>
+            </a>
           )}
 
           <button
@@ -139,7 +142,7 @@ export default function UserMenu({
             role="menuitem"
             onClick={handleLogOut}
             disabled={pending}
-            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-[#B42318] rounded-lg hover:bg-red-50 transition-colors disabled:opacity-60"
+            className="pc-header-menu-logout w-full flex items-center gap-2 px-3 py-2 text-sm text-[#B42318] rounded-lg hover:bg-red-50 transition-colors disabled:opacity-60"
           >
             <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
             {pending ? 'Logging out...' : 'Log Out'}
