@@ -4,9 +4,9 @@ import { useActionState, useEffect, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { CheckCircle, Eye, EyeOff, Lock, Mail, ShieldCheck, User as UserIcon } from 'lucide-react'
 import { signIn, signUp, type AuthState } from '@/app/actions/auth'
+import { isValidEmail } from '@/lib/validation'
 
 const initialState: AuthState = { success: false, message: '' }
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const GoogleGIcon = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -180,7 +180,7 @@ export default function AuthCard({
     const password = String(fd.get('password') || '')
 
     if (!email) { e.preventDefault(); setLocalError('Email is required.'); return }
-    if (!emailPattern.test(email)) { e.preventDefault(); setLocalError('Enter a valid email address.'); return }
+    if (!isValidEmail(email)) { e.preventDefault(); setLocalError('Enter a valid email address.'); return }
     if (!password) { e.preventDefault(); setLocalError('Password is required.'); return }
   }
 
@@ -198,7 +198,7 @@ export default function AuthCard({
     if (!name) { e.preventDefault(); setLocalError('Full name is required.'); return }
     if (name.length < 2) { e.preventDefault(); setLocalError('Full name must be at least 2 characters.'); return }
     if (!email) { e.preventDefault(); setLocalError('Email is required.'); return }
-    if (!emailPattern.test(email)) { e.preventDefault(); setLocalError('Enter a valid email address.'); return }
+    if (!isValidEmail(email)) { e.preventDefault(); setLocalError('Enter a valid email address.'); return }
     if (!password) { e.preventDefault(); setLocalError('Password is required.'); return }
     if (password.length < 8) { e.preventDefault(); setLocalError('Password must be at least 8 characters.'); return }
     if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {

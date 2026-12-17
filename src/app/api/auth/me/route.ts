@@ -37,7 +37,10 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       },
       { headers: { 'Cache-Control': 'no-store' } },
     )
-  } catch {
+  } catch (err) {
+    // The session check is intentionally non-fatal for the visitor, but the
+    // failure must be visible in server logs instead of being swallowed.
+    console.error('[auth/me] session lookup failed:', err)
     return NextResponse.json(
       { user: null },
       { headers: { 'Cache-Control': 'no-store' } },

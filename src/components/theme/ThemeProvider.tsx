@@ -14,19 +14,16 @@ import { usePathname } from 'next/navigation'
 import { THEME_STORAGE_KEY } from './themeScript'
 
 export type ThemeMode = 'light' | 'dark'
-export type ResolvedTheme = ThemeMode
 
 export { THEME_STORAGE_KEY }
 
 interface ThemeContextValue {
   mode: ThemeMode
-  resolved: ResolvedTheme
   setMode: (mode: ThemeMode) => void
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   mode: 'light',
-  resolved: 'light',
   setMode: () => {},
 })
 
@@ -45,25 +42,23 @@ export function readStoredTheme(): ThemeMode {
 }
 
 /** Apply the chosen theme to <html> so Tailwind tokens and CSS overrides flip. */
-export function applyTheme(mode: ThemeMode): ResolvedTheme {
-  if (typeof document === 'undefined') return mode
+export function applyTheme(mode: ThemeMode): void {
+  if (typeof document === 'undefined') return
   const root = document.documentElement
   root.dataset.theme = mode
   root.style.colorScheme = mode
-  return mode
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   // The blocking script in the layout has already painted the correct theme;
   // state starts at the neutral default and syncs after mount.
   const [mode, setModeState] = useState<ThemeMode>('light')
-  const [resolved, setResolved] = useState<ResolvedTheme>('light')
   const modeRef = useRef<ThemeMode>('light')
 
   const setMode = useCallback((next: ThemeMode) => {
     modeRef.current = next
     setModeState(next)
-    setResolved(applyTheme(next))
+    applyTheme(next)
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {
@@ -80,7 +75,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const stored = readStoredTheme()
     modeRef.current = stored
     setModeState(stored)
-    setResolved(applyTheme(stored))
+    applyTheme(stored)
   }, [])
 
   useEffect(() => {
@@ -116,7 +111,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [pathname, syncTheme])
 
   return (
-    <ThemeContext.Provider value={{ mode, resolved, setMode }}>
+    <ThemeContext.Provider value={{ mode, setMode }}>
       {children}
     </ThemeContext.Provider>
   )

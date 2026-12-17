@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { Camera, Pencil, Trash2, X } from 'lucide-react'
+import { PHOTO_ACCEPT } from '@/lib/photo'
 
 /**
  * Full-size profile photo lightbox with quick actions.
@@ -115,7 +116,7 @@ export default function PhotoViewerModal({
           <input
             ref={fileRef}
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+            accept={PHOTO_ACCEPT}
             className="sr-only"
             onChange={(event) => {
               const file = event.target.files?.[0]

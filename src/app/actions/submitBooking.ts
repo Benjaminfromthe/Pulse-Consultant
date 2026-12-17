@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/app/actions/auth'
 import { getPayloadClient } from '@/lib/payload'
 import { renderAdvisorEmail, sendAdvisorNotification } from '@/lib/notifications'
 import { REQUEST_CONFIRMATION_MESSAGE } from '@/lib/requestMessages'
+import { isValidEmail } from '@/lib/validation'
 
 export type SubmitBookingInput = {
   name: string
@@ -21,7 +22,6 @@ export type SubmitBookingState = {
   errors?: Record<string, string>
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
 const ALLOWED_SLOTS = new Set(['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'])
@@ -52,7 +52,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<SubmitBo
 
   const errors: Record<string, string> = {}
   if (name.length < 2) errors.name = 'Your name is required.'
-  if (!EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email address.'
+  if (!isValidEmail(email)) errors.email = 'Enter a valid email address.'
   if (!DATE_PATTERN.test(date)) errors.date = 'Choose a valid date.'
   if (!TIME_PATTERN.test(timeSlot) || !ALLOWED_SLOTS.has(timeSlot)) {
     errors.timeSlot = 'Choose an available time slot.'

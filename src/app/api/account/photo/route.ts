@@ -18,19 +18,10 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/app/actions/auth'
 import { getPayloadClient } from '@/lib/payload'
-import { mediaUrl } from '@/lib/photo'
+import { isPhotoMime, MAX_PHOTO_BYTES, mediaUrl } from '@/lib/photo'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-
-const ALLOWED_TYPES = new Set([
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-  'image/avif',
-])
-const MAX_BYTES = 5 * 1024 * 1024
 
 function json(body: Record<string, unknown>, status = 200): NextResponse {
   return NextResponse.json(body, {
@@ -118,10 +109,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
   const file = entry as File
   const mime = (file.type || '').toLowerCase()
-  if (!ALLOWED_TYPES.has(mime)) {
+  if (!isPhotoMime(mime)) {
     return json({ message: 'Please choose a JPG, PNG, WebP, GIF, or AVIF image.' }, 400)
   }
-  if (!file.size || file.size > MAX_BYTES) {
+  if (!file.size || file.size > MAX_PHOTO_BYTES) {
     return json({ message: 'Please choose an image smaller than 5 MB.' }, 400)
   }
 

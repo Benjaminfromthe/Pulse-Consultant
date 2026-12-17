@@ -15,6 +15,24 @@ export type SafePhoto = {
   alt?: string
 } | null
 
+/** Single source of truth for avatar uploads, shared by client and API route. */
+export const PHOTO_MIME_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+] as const
+
+export type PhotoMimeType = (typeof PHOTO_MIME_TYPES)[number]
+
+export const MAX_PHOTO_BYTES = 5 * 1024 * 1024
+export const PHOTO_ACCEPT = PHOTO_MIME_TYPES.join(',')
+
+export function isPhotoMime(value: string): value is PhotoMimeType {
+  return (PHOTO_MIME_TYPES as readonly string[]).includes(value.toLowerCase())
+}
+
 /** Strip a Media relationship down to the fields the browser may see. */
 export function toSafePhoto(value: unknown): SafePhoto {
   if (typeof value === 'string' || typeof value === 'number') return { id: value }

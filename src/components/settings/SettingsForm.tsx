@@ -8,6 +8,7 @@ import ThemeToggle from '@/components/theme/ThemeToggle'
 import PhotoViewerModal from '@/components/settings/PhotoViewerModal'
 import PhotoEditorModal from '@/components/settings/PhotoEditorModal'
 import { logout } from '@/lib/logout'
+import { isPhotoMime, MAX_PHOTO_BYTES, PHOTO_ACCEPT } from '@/lib/photo'
 
 const roleBadgeClasses: Record<string, string> = {
   'super-admin': 'bg-[#102337] text-white',
@@ -20,15 +21,6 @@ const roleLabels: Record<string, string> = {
   editor: 'Editor',
   viewer: 'Member',
 }
-
-const ALLOWED_PHOTO_TYPES = new Set([
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-  'image/avif',
-])
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 
 type PhotoState = { id?: string | number; url?: string } | null
 
@@ -116,7 +108,7 @@ export default function SettingsForm({
     setMessage('')
 
     const mime = (file.type || '').toLowerCase()
-    if (!ALLOWED_PHOTO_TYPES.has(mime)) {
+    if (!isPhotoMime(mime)) {
       setError('Please choose a JPG, PNG, WebP, GIF, or AVIF image.')
       return
     }
@@ -267,7 +259,7 @@ export default function SettingsForm({
             {photoUploading ? 'Uploading...' : 'Upload photo'}
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              accept={PHOTO_ACCEPT}
               className="sr-only"
               onChange={(e) => {
                 void uploadPhoto(e.target.files?.[0] || null)
