@@ -13,8 +13,8 @@ import { usePathname } from 'next/navigation'
 
 import { THEME_STORAGE_KEY } from './themeScript'
 
-export type ThemeMode = 'light' | 'dark' | 'system'
-export type ResolvedTheme = 'light' | 'dark'
+export type ThemeMode = 'light' | 'dark'
+export type ResolvedTheme = ThemeMode
 
 export { THEME_STORAGE_KEY }
 
@@ -25,13 +25,13 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  mode: 'system',
+  mode: 'light',
   resolved: 'light',
   setMode: () => {},
 })
 
 function isThemeMode(value: unknown): value is ThemeMode {
-  return value === 'light' || value === 'dark' || value === 'system'
+  return value === 'light' || value === 'dark'
 }
 
 export function readStoredTheme(): ThemeMode {
@@ -39,37 +39,26 @@ export function readStoredTheme(): ThemeMode {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
     if (isThemeMode(stored)) return stored
   } catch {
-    // Storage can be blocked (private mode, hardened browsers). Fall back to
-    // the system preference instead of failing.
+    // Storage can be blocked (private mode, hardened browsers). Fall back to Light.
   }
-  return 'system'
+  return 'light'
 }
 
-function systemTheme(): ResolvedTheme {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'light'
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-function resolveTheme(mode: ThemeMode): ResolvedTheme {
-  return mode === 'system' ? systemTheme() : mode
-}
-
-/** Apply the resolved theme to <html> so Tailwind tokens and CSS overrides flip. */
+/** Apply the chosen theme to <html> so Tailwind tokens and CSS overrides flip. */
 export function applyTheme(mode: ThemeMode): ResolvedTheme {
-  const resolved = resolveTheme(mode)
-  if (typeof document === 'undefined') return resolved
+  if (typeof document === 'undefined') return mode
   const root = document.documentElement
-  root.dataset.theme = resolved
-  root.style.colorScheme = resolved
-  return resolved
+  root.dataset.theme = mode
+  root.style.colorScheme = mode
+  return mode
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   // The blocking script in the layout has already painted the correct theme;
   // state starts at the neutral default and syncs after mount.
-  const [mode, setModeState] = useState<ThemeMode>('system')
+  const [mode, setModeState] = useState<ThemeMode>('light')
   const [resolved, setResolved] = useState<ResolvedTheme>('light')
-  const modeRef = useRef<ThemeMode>('system')
+  const modeRef = useRef<ThemeMode>('light')
 
   const setMode = useCallback((next: ThemeMode) => {
     modeRef.current = next
@@ -97,10 +86,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     syncTheme()
 
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onSystemChange = () => {
-      if (modeRef.current === 'system') setResolved(applyTheme('system'))
-    }
     const onStorage = (event: StorageEvent) => {
       if (event.key === THEME_STORAGE_KEY) syncTheme()
     }
@@ -113,12 +98,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       window.requestAnimationFrame(() => syncTheme())
     }
 
-    media.addEventListener?.('change', onSystemChange)
     window.addEventListener('storage', onStorage)
     window.addEventListener('pageshow', onPageShow)
     window.addEventListener('popstate', onPopState)
     return () => {
-      media.removeEventListener?.('change', onSystemChange)
       window.removeEventListener('storage', onStorage)
       window.removeEventListener('pageshow', onPageShow)
       window.removeEventListener('popstate', onPopState)

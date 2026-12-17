@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { ArrowLeft } from 'lucide-react'
 import AuthShowcase from '@/components/auth/AuthShowcase'
+import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { themeInitScript } from '@/components/theme/themeScript'
 import '../globals.css'
 
@@ -25,6 +26,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="bg-[#F5F3EE] text-[#102337] min-h-dvh flex flex-col lg:h-dvh lg:overflow-hidden">
+        <ThemeProvider>
         {/* Slim brand bar */}
         <header className="pc-site-header shrink-0 border-b border-white/10 bg-[#102337]">
           <div className="mx-auto flex h-12 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -62,6 +64,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Contact
           </Link>
         </footer>
+        </ThemeProvider>
       </body>
     </html>
   )

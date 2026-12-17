@@ -351,8 +351,8 @@ export default function SettingsForm({
       <section className="bg-white rounded-xl shadow-sm p-6 md:p-8">
         <h2 className="text-lg font-bold text-[#102337] mb-1">Appearance</h2>
         <p className="text-sm text-[#59636E] mb-5">
-          Choose how Pulse Consultant looks on this device. System follows your
-          operating-system setting.
+          Choose Light or Dark. Your preference applies consistently across
+          every page of the platform.
         </p>
         <ThemeToggle variant="full" />
       </section>

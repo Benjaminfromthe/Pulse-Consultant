@@ -477,10 +477,15 @@ html[data-theme="dark"] .border-border,
 html[data-theme="dark"] .border-slate-200 {
   border-color: var(--pc-line);
 }
-html[data-theme="dark"] .text-teal {
+html[data-theme="dark"] .text-teal,
+html[data-theme="dark"] .text-\[\#087F75\] {
   color: #6FD3C7;
 }
+html[data-theme="dark"] .border-\[\#087F75\] {
+  border-color: #6FD3C7;
+}
 html[data-theme="dark"] .hover\:bg-\[\#F5F3EE\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#EFEBE1\]:hover,
 html[data-theme="dark"] .hover\:bg-white:hover {
   background-color: var(--pc-overlay);
 }
@@ -835,8 +840,8 @@ button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.2
 }
 .pc-site-header .pc-header-theme button[aria-pressed="true"],
 .pc-site-header-drawer .pc-header-theme button[aria-pressed="true"] {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  color: var(--pc-header-gold) !important;
+  background-color: var(--pc-header-gold) !important;
+  color: var(--pc-header-bg) !important;
 }
 
 /* Dropdowns inside the navy bar are light surfaces: force dark ink. */

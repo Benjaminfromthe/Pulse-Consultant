@@ -1,6 +1,6 @@
 'use client'
 
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { useTheme, type ThemeMode } from './ThemeProvider'
 
 const OPTIONS: Array<{
@@ -10,11 +10,10 @@ const OPTIONS: Array<{
 }> = [
   { value: 'light', label: 'Light', Icon: Sun },
   { value: 'dark', label: 'Dark', Icon: Moon },
-  { value: 'system', label: 'System', Icon: Monitor },
 ]
 
 /**
- * Three-way appearance switcher shared by the header and Settings.
+ * Two-way Light / Dark switch shared by the header and Settings.
  *
  * `compact` sits on the navy header (white chrome); `full` is a labelled
  * segmented control used on light/dark content surfaces.
@@ -30,7 +29,7 @@ export default function ThemeToggle({
 
   if (variant === 'full') {
     return (
-      <div className={`grid grid-cols-3 gap-2 ${className}`} role="group" aria-label="Color theme">
+      <div className={`grid grid-cols-2 gap-2 ${className}`} role="group" aria-label="Color theme">
         {OPTIONS.map(({ value, label, Icon }) => {
           const selected = mode === value
           return (
@@ -66,11 +65,12 @@ export default function ThemeToggle({
             aria-pressed={selected}
             aria-label={`${label} theme`}
             title={`${label} theme`}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+            className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold transition-colors ${
               selected ? 'bg-white/15 text-[#C9AD76]' : 'text-white/55 hover:text-white'
             }`}
           >
-            <Icon className="w-4 h-4" aria-hidden="true" />
+            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {label}
           </button>
         )
       })}
