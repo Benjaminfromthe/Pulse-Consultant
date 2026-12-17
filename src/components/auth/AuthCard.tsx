@@ -229,10 +229,10 @@ export default function AuthCard({
   return (
     <div className="w-full max-w-lg">
       <div className="w-full p-5">
-        <div
-          key={mode}
-          className="pc-auth-reveal relative mb-3 overflow-hidden rounded-xl border border-[#C9AD76]/35 bg-[#102337] px-4 py-2.5 text-white shadow-[0_14px_32px_-22px_rgba(16,36,61,0.8)]"
-        >
+        {/* A single persistent banner. Content swaps in place; keying this node
+            on `mode` could leave two animated teal cards overlapping on quick
+            tab switches and push the form below the viewport. */}
+        <div className="pc-auth-reveal relative mb-3 overflow-hidden rounded-xl border border-[#C9AD76]/35 bg-[#102337] px-4 py-2.5 text-white shadow-[0_14px_32px_-22px_rgba(16,36,61,0.8)]">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -247,9 +247,14 @@ export default function AuthCard({
             </p>
             <h1 className="mt-1 text-base font-bold leading-snug tracking-tight sm:text-lg">
               {mode === 'signin'
-                ? 'Welcome back — your mandate awaits.'
-                : 'Onboard with confidence.'}
+                ? 'Sign in to your advisory workspace.'
+                : 'Create your Pulse Consultant account.'}
             </h1>
+            <p className="mt-0.5 text-[11px] leading-snug text-white/70">
+              {mode === 'signin'
+                ? 'Welcome back — your mandate awaits exactly where you left it.'
+                : 'Onboard with confidence. New accounts start with safe viewer access.'}
+            </p>
           </div>
         </div>
 

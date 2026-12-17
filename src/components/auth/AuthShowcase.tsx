@@ -121,7 +121,7 @@ export default function AuthShowcase() {
       </div>
 
       <div className="relative z-10 flex flex-col gap-3">
-        <div className="max-w-xl" key={mode}>
+        <div className="max-w-xl">
           <p className="pc-auth-reveal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9AD76]">
             {mode === 'signin' ? 'Welcome back' : 'New to Pulse'}
           </p>
