@@ -58,7 +58,7 @@ function PasswordInput({
           disabled={disabled}
           aria-invalid={invalid}
           aria-describedby={describedBy}
-          className="border border-[#D9D7D0] rounded-lg pl-10 pr-12 py-2 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="border border-[#D9D7D0] rounded-lg pl-10 pr-12 py-1.5 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15 disabled:opacity-60 disabled:cursor-not-allowed"
         />
         <button
           type="button"
@@ -209,8 +209,8 @@ export default function AuthCard({
   }
 
   const googleHref = `/api/auth/google?returnTo=${encodeURIComponent(destination)}`
-  const inputClass = 'border border-[#D9D7D0] rounded-lg px-4 py-2 pl-10 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15 disabled:opacity-60 disabled:cursor-not-allowed'
-  const labelClass = 'block text-sm font-semibold text-[#102337] mb-1.5'
+  const inputClass = 'border border-[#D9D7D0] rounded-lg px-4 py-1.5 pl-10 text-sm w-full focus:outline-none focus:border-[#087F75] focus:ring-2 focus:ring-[#087F75]/15 disabled:opacity-60 disabled:cursor-not-allowed'
+  const labelClass = 'block text-sm font-semibold text-[#102337] mb-1'
 
   function startGoogleSignIn() {
     if (authBusy) return
@@ -228,11 +228,11 @@ export default function AuthCard({
 
   return (
     <div className="w-full max-w-lg">
-      <div className="w-full p-5">
+      <div className="w-full p-4">
         {/* A single persistent banner. Content swaps in place; keying this node
             on `mode` could leave two animated teal cards overlapping on quick
             tab switches and push the form below the viewport. */}
-        <div className="pc-auth-reveal relative mb-3 overflow-hidden rounded-xl border border-[#C9AD76]/35 bg-[#102337] px-4 py-2.5 text-white shadow-[0_14px_32px_-22px_rgba(16,36,61,0.8)]">
+        <div className="pc-auth-reveal relative mb-2 overflow-hidden rounded-xl border border-[#C9AD76]/35 bg-[#102337] px-4 py-2 text-white shadow-[0_14px_32px_-22px_rgba(16,36,61,0.8)]">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -259,7 +259,7 @@ export default function AuthCard({
         </div>
 
         <div
-          className="mb-3 flex gap-1 rounded-xl border border-[#D9D7D0] bg-[#F5F3EE] p-1"
+          className="mb-2 flex gap-1 rounded-xl border border-[#D9D7D0] bg-[#F5F3EE] p-1"
           role="tablist"
           aria-label="Authentication mode"
         >
@@ -269,7 +269,7 @@ export default function AuthCard({
             aria-selected={mode === 'signin'}
             onClick={() => changeMode('signin')}
             disabled={authBusy}
-            className={`flex-1 rounded-lg px-3 py-2 text-center text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+            className={`flex-1 rounded-lg px-3 py-1.5 text-center text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
               mode === 'signin'
                 ? 'bg-white text-[#102337] shadow-sm ring-1 ring-[#C9AD76]/40'
                 : 'text-[#59636E] hover:text-[#102337]'
@@ -283,7 +283,7 @@ export default function AuthCard({
             aria-selected={mode === 'signup'}
             onClick={() => changeMode('signup')}
             disabled={authBusy}
-            className={`flex-1 rounded-lg px-3 py-2 text-center text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+            className={`flex-1 rounded-lg px-3 py-1.5 text-center text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
               mode === 'signup'
                 ? 'bg-white text-[#102337] shadow-sm ring-1 ring-[#C9AD76]/40'
                 : 'text-[#59636E] hover:text-[#102337]'
@@ -297,12 +297,12 @@ export default function AuthCard({
           type="button"
           onClick={startGoogleSignIn}
           disabled={authBusy}
-          className="w-full flex items-center justify-center gap-3 border border-[#D9D7D0] bg-white rounded-lg px-6 py-2 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] transition-colors mb-2 disabled:opacity-60 disabled:cursor-not-allowed min-h-[40px]"
+          className="w-full flex items-center justify-center gap-3 border border-[#D9D7D0] bg-white rounded-lg px-6 py-1.5 text-sm font-semibold text-[#102337] hover:bg-[#F5F3EE] transition-colors mb-1.5 disabled:opacity-60 disabled:cursor-not-allowed min-h-[36px]"
         >
           <GoogleGIcon />
           {googlePending ? 'Redirecting to Google...' : 'Continue with Google'}
         </button>
-        <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center gap-3 mb-1.5">
           <div className="flex-1 h-px bg-[#D9D7D0]" />
           <span className="text-xs text-[#59636E] font-medium">or use email + password</span>
           <div className="flex-1 h-px bg-[#D9D7D0]" />
@@ -311,7 +311,7 @@ export default function AuthCard({
         {mode === 'signin' ? (
           <form
             action={signInAction}
-            className="flex flex-col gap-2.5"
+            className="flex flex-col gap-2"
             key="signin"
             onSubmit={checkSignIn}
             noValidate
@@ -349,14 +349,14 @@ export default function AuthCard({
             />
             {errorMessage && <p id={errorId} className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2" role="alert">{errorMessage}</p>}
             {successMessage && <p id={successId} className="text-sm text-[#087F75] bg-[#087F75]/10 border border-[#087F75]/20 rounded px-3 py-2 flex items-center gap-2" role="status"><CheckCircle className="w-4 h-4 shrink-0" />{successMessage}</p>}
-            <button type="submit" disabled={authBusy} className="bg-[#087F75] text-white font-semibold rounded-lg px-6 py-2 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[40px]">
+            <button type="submit" disabled={authBusy} className="bg-[#087F75] text-white font-semibold rounded-lg px-6 py-1.5 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[36px]">
               {isPending ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
         ) : (
           <form
             action={signUpAction}
-            className="flex flex-col gap-2.5"
+            className="flex flex-col gap-2"
             key="signup"
             onSubmit={checkSignUp}
             noValidate
@@ -414,17 +414,14 @@ export default function AuthCard({
             />
             {errorMessage && <p id={errorId} className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2" role="alert">{errorMessage}</p>}
             {successMessage && <p id={successId} className="text-sm text-[#087F75] bg-[#087F75]/10 border border-[#087F75]/20 rounded px-3 py-2 flex items-center gap-2" role="status"><CheckCircle className="w-4 h-4 shrink-0" />{successMessage}</p>}
-            <button type="submit" disabled={authBusy} className="bg-[#087F75] text-white font-semibold rounded-lg px-6 py-2 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[40px]">
+            <button type="submit" disabled={authBusy} className="bg-[#087F75] text-white font-semibold rounded-lg px-6 py-1.5 w-full hover:bg-[#066860] transition-colors disabled:opacity-60 disabled:cursor-not-allowed min-h-[36px]">
               {isPending ? 'Creating account...' : 'Create Account'}
             </button>
           </form>
         )}
 
-        <div className="flex items-center justify-center gap-2 text-xs text-[#59636E] mt-2">
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#59636E]">
           <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-primary" aria-hidden="true" />
-          Secure session; safe viewer access for new accounts.
-        </div>
-        <p className="text-sm text-[#59636E] text-center mt-2">
           {mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
           <button
             type="button"

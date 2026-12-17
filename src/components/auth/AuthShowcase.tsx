@@ -160,7 +160,7 @@ export default function AuthShowcase() {
             alt="Advisory case-study preview"
             width={760}
             height={352}
-            className="h-20 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+            className="h-16 w-full rounded-xl object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           />
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -183,7 +183,7 @@ export default function AuthShowcase() {
         </p>
 
         {/* Fixed-height frame: hidden/holding/fading copy never reflows the panel. */}
-        <div className="relative min-h-[72px]">
+        <div className="relative min-h-[64px]">
           <div
             className="pc-auth-cycle absolute inset-0 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3"
             data-visible={visible}
