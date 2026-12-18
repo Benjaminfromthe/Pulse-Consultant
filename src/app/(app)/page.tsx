@@ -54,8 +54,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Restored hero video: navy/gold frame, fixed aspect, no layout shift. */}
-          <div className="w-full rounded-2xl border border-[#C9AD76]/40 bg-[#0A1828] p-1.5 shadow-[0_30px_70px_-40px_rgba(16,36,61,0.75)]">
+          {/* Editorial video module: pillar-matched bezel, fixed aspect, no layout shift. */}
+          <div className="pc-video-bezel w-full min-w-0 rounded-2xl border border-[#E1DACB] p-2 shadow-[0_18px_45px_-25px_rgba(10,24,40,0.45)] transition-colors hover:border-[#C8A25E] focus-within:border-[#C8A25E] dark:border-white/10 dark:hover:border-[#C8A25E]/60 dark:focus-within:border-[#C8A25E]/60">
             <ShowcaseVideo poster="/images/hero-pan-african-advisory.svg" />
           </div>
         </div>

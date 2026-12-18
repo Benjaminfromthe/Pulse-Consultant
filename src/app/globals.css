@@ -976,6 +976,15 @@ html[data-theme="dark"] .pc-hero-architecture::after {
   opacity: 0.22;
 }
 
+/* Hairline bezel backing revealed around the hero video module. */
+.pc-video-bezel {
+  background-color: var(--pc-canvas);
+  background-image:
+    linear-gradient(to right, var(--pc-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pc-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 /* One primary action language: gold fill with deep-navy ink. This targets
    actual button/anchor CTAs only, leaving teal badges and accents untouched. */
 button.bg-teal,
