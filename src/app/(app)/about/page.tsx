@@ -40,6 +40,12 @@ const methodology = [
   { n: '04', title: 'Execution', desc: 'Hands-on implementation support, change management, and continuous performance tracking to ensure lasting results.' },
 ]
 
+const mandateStandards = [
+  { n: '01', Icon: Building2, title: 'Coverage', desc: 'Banking strategy, transactions, capital mobilization, and partnerships.' },
+  { n: '02', Icon: ShieldCheck, title: 'Governance', desc: 'Conflicts discipline, evidence standards, and confidentiality by default.' },
+  { n: '03', Icon: Network, title: 'Formats', desc: 'Board counsel, focused mandate teams, diligence, and investor materials.' },
+]
+
 const advantages = [
   { Icon: Network, title: 'Independent Advisory Model', desc: 'No conflicting mandates, proprietary products, or institutional affiliations. Pure advisory focused solely on client outcomes.' },
   { Icon: Users, title: 'Deep Banking Sector Expertise', desc: 'Practitioners with direct experience in bank strategy, transformation, and financial institution advisory — not generalist consultants.' },
@@ -195,6 +201,28 @@ export default function AboutPage() {
               <p className="font-body-sm text-body-sm text-white/60 leading-relaxed">{m.desc}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── MANDATE STANDARDS ── */}
+      <section className="w-full bg-surface px-margin-mobile py-space-xl md:px-margin-desktop">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-space-lg">
+            <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Institutional Mandate Summary</span>
+            <h2 className="font-headline-lg-mobile text-headline-lg-mobile text-[#102337] font-semibold mt-1">How we scope and deliver every mandate.</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+            {mandateStandards.map(({ n, Icon, title, desc }) => (
+              <div key={title} className="card-hover rounded-xl border border-[#D9D7D0] bg-white p-space-md shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="font-editorial text-2xl leading-none text-[#7A5C22] dark:text-[#C9AD76]">{n}</span>
+                  <Icon className="h-5 w-5 shrink-0 text-[#7A5C22] dark:text-[#C9AD76]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 font-headline-sm text-headline-sm text-[#102337]">{title}</h3>
+                <p className="mt-2 font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

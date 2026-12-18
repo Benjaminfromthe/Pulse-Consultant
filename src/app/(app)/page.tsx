@@ -5,6 +5,7 @@ import AuthGateModal from '@/components/auth/AuthGateModal';
 import { useAuthGate } from '@/hooks/useAuthGate';
 import { useAuthSession } from '@/components/auth/AuthSessionProvider';
 import ProfileGateLink from '@/components/auth/ProfileGateLink';
+import ShowcaseVideo from '@/components/ui/ShowcaseVideo';
 
 const pillars = [
   { num:'01', title:'Banking Strategy & Transformation', desc:'Bank strategy, operating model transformation, digital banking, regulatory positioning, and performance.', slug:'banking-strategy', Icon:Landmark, tags:['Strategy','Transformation'] },
@@ -53,31 +54,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Desktop-only editorial anchor: authority without video or extra CTAs. */}
-          <aside className="pc-mandate-card hidden lg:block rounded-2xl border border-[#C9AD76]/50 bg-[#102337] px-7 pb-7 pt-6 text-white shadow-[0_30px_70px_-40px_rgba(16,36,61,0.75)]" aria-label="Advisory mandate summary">
-            <div className="flex items-center gap-2 text-[#C9AD76]">
-              <ShieldCheck className="pc-mandate-icon h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Institutional mandate summary</span>
-            </div>
-            <h2 className="font-editorial mt-4 text-xl leading-snug">Scoped advice for decisions that cannot be improvised.</h2>
-            <dl className="mt-6 divide-y divide-[#C9AD76]/30 border-t border-[#C9AD76]/30">
-              <div className="flex gap-3 py-4">
-                <span className="font-editorial mt-0.5 text-sm leading-none text-[#C9AD76]/80">01</span>
-                <Landmark className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Coverage</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Banking strategy, transactions, capital mobilization, and partnerships.</dd></div>
-              </div>
-              <div className="flex gap-3 py-4">
-                <span className="font-editorial mt-0.5 text-sm leading-none text-[#C9AD76]/80">02</span>
-                <ShieldCheck className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Governance</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Conflicts discipline, evidence standards, and confidentiality by default.</dd></div>
-              </div>
-              <div className="flex gap-3 py-4">
-                <span className="font-editorial mt-0.5 text-sm leading-none text-[#C9AD76]/80">03</span>
-                <Workflow className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Formats</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Board counsel, focused mandate teams, diligence, and investor materials.</dd></div>
-              </div>
-            </dl>
-          </aside>
+          {/* Restored hero video: navy/gold frame, fixed aspect, no layout shift. */}
+          <div className="w-full rounded-2xl border border-[#C9AD76]/40 bg-[#0A1828] p-1.5 shadow-[0_30px_70px_-40px_rgba(16,36,61,0.75)]">
+            <ShowcaseVideo poster="/images/hero-pan-african-advisory.svg" />
+          </div>
         </div>
       </section>
 
