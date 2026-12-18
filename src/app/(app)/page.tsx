@@ -37,19 +37,26 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full text-[#59636E] bg-[#F5F3EE]">
       {/* 1. Above-the-fold hero + continuous showcase */}
-      <section className="w-full px-margin-mobile pt-4 pb-8 md:px-margin-desktop md:pt-5 md:pb-10 bg-surface">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <section className="pc-hero-architecture relative w-full overflow-hidden px-margin-mobile pt-4 pb-8 md:px-margin-desktop md:pt-5 md:pb-10 bg-surface">
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div className="flex flex-col gap-5">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full border border-[#C9AD76]/30 bg-[#C9AD76]/12 text-[#102337]"><span className="w-2 h-2 rounded-full bg-[#C9AD76]" /><span className="text-xs font-semibold uppercase tracking-wider">Independent Banking & Corporate Finance Strategy Advisor</span></div>
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#102337] leading-[1.08]">Institutional decisions, advanced with clarity.</h1>
-              <p className="mt-3 text-base md:text-lg leading-relaxed text-[#59636E] max-w-2xl">Independent strategy, capital, and transaction advisory for boards, banks, corporates, and investors.</p>
+              <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold tracking-[-0.03em] text-[#102337] leading-[1.05]">Institutional decisions, advanced with clarity.</h1>
+              <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-[#59636E]">Independent strategy, capital, and transaction advisory for boards, banks, corporates, and investors.</p>
             </div>
             <div className="flex flex-col items-start gap-3 pt-1">
               <a href="#mandate" onClick={discussMandate} className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C9AD76] text-[#102337] text-base font-bold rounded-lg shadow-md hover:bg-[#C9AD76]/85 transition-colors min-h-[52px]"><Calendar className="w-5 h-5 shrink-0" aria-hidden="true" /><span>Discuss a Mandate</span><ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102337] hover:underline">Explore Capabilities <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /></a>
                 <ProfileGateLink className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102337] hover:underline"><Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />Executive Capability Profile</ProfileGateLink>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#D9D7D0] pt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#59636E]">
+                <span>Independent Counsel</span>
+                <span aria-hidden="true" className="text-[#C9AD76]">·</span>
+                <span>Zero Distribution Conflicts</span>
+                <span aria-hidden="true" className="text-[#C9AD76]">·</span>
+                <span>Partner-Led Execution</span>
               </div>
             </div>
           </div>
@@ -61,16 +68,19 @@ export default function HomePage() {
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Institutional mandate summary</span>
             </div>
             <h2 className="mt-4 text-xl font-bold leading-snug">Scoped advice for decisions that cannot be improvised.</h2>
-            <dl className="mt-6 divide-y divide-white/10 border-t border-white/10">
-              <div className="flex gap-4 py-4">
+            <dl className="mt-6 divide-y divide-[#C9AD76]/30 border-t border-[#C9AD76]/30">
+              <div className="flex gap-3 py-4">
+                <span className="mt-0.5 text-[10px] font-bold tracking-widest text-[#C9AD76]/70">01</span>
                 <Landmark className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
                 <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Coverage</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Banking strategy, transactions, capital mobilization, and partnerships.</dd></div>
               </div>
-              <div className="flex gap-4 py-4">
+              <div className="flex gap-3 py-4">
+                <span className="mt-0.5 text-[10px] font-bold tracking-widest text-[#C9AD76]/70">02</span>
                 <ShieldCheck className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
                 <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Governance</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Conflicts discipline, evidence standards, and confidentiality by default.</dd></div>
               </div>
-              <div className="flex gap-4 py-4">
+              <div className="flex gap-3 py-4">
+                <span className="mt-0.5 text-[10px] font-bold tracking-widest text-[#C9AD76]/70">03</span>
                 <Workflow className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
                 <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Formats</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Board counsel, focused mandate teams, diligence, and investor materials.</dd></div>
               </div>
