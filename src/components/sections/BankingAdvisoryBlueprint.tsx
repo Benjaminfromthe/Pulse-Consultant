@@ -37,7 +37,7 @@ export default function BankingAdvisoryBlueprint({ pillars }: { pillars?: Bankin
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {activePillars.map((p, i) => <Link key={p.slug} href={`/services/${p.slug}`} className="card-hover group rounded-2xl border border-[#D9D7D0] bg-white p-5 shadow-sm hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#087F75]/30"><div className="flex items-center justify-between"><span className="text-xs font-bold text-[#C9AD76]">PRACTICE {String(i+1).padStart(2,'0')}</span><ArrowRight className="w-4 h-4 text-[#087F75] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" /></div><h3 className="mt-3 text-lg font-bold text-[#102337]">{p.title}</h3>{p.description && <p className="mt-2 text-sm text-[#59636E] leading-relaxed line-clamp-3">{p.description}</p>}</Link>)}
+          {activePillars.map((p, i) => <Link key={p.slug} href={`/services/${p.slug}`} className="card-hover group rounded-2xl border-2 border-[#D9D7D0] bg-white p-5 shadow-md hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#C9AD76]/50"><div className="flex items-center justify-between"><span className="text-xs font-bold text-[#C9AD76]">PRACTICE {String(i+1).padStart(2,'0')}</span><ArrowRight className="w-4 h-4 text-[#087F75] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" /></div><h3 className="mt-3 text-lg font-bold text-[#102337]">{p.title}</h3>{p.description && <p className="mt-2 text-sm text-[#59636E] leading-relaxed line-clamp-3">{p.description}</p>}</Link>)}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

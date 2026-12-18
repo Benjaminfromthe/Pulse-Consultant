@@ -116,7 +116,7 @@ export default function Header() {
     <>
       <header className="pc-site-header fixed top-0 inset-x-0 z-50 bg-[#102337] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
         {/* ── Main nav row ── */}
-        <div className="h-16 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
+        <div className="h-14 md:h-16 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <Link href="/" className="pc-header-logo flex items-center gap-2 shrink-0">
@@ -235,7 +235,7 @@ export default function Header() {
       {open && (
         <div className="pc-site-header-drawer fixed inset-0 z-50 bg-[#102337] flex flex-col">
           {/* Drawer header */}
-          <div className="h-16 flex items-center justify-between px-6 border-b border-white/10">
+          <div className="h-14 flex items-center justify-between px-6 border-b border-white/10">
             <span className="pc-header-fg text-white font-bold text-base">Pulse Consultant</span>
             <button
               onClick={() => setOpen(false)}
@@ -253,7 +253,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`pc-header-link flex items-center justify-between py-3.5 px-3 text-base font-semibold rounded-lg mb-0.5 transition-colors ${
+                className={`pc-header-link flex items-center justify-between py-4 px-3 text-base font-semibold rounded-lg mb-1 transition-colors ${
                   isActive(link.href)
                     ? 'pc-header-link--active text-[#C9AD76] bg-white/5'
                     : 'text-white/85 hover:text-white hover:bg-white/5'
@@ -265,8 +265,29 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Bottom CTAs */}
-          <div className="px-4 pb-8 pt-4 flex flex-col gap-3 border-t border-white/10">
+          {/* Resources and conversion actions */}
+          <div className="px-4 pb-4 flex flex-col gap-3">
+            <ProfileGateLink
+              className="pc-drawer-download w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#102337] font-bold rounded-lg shadow-sm hover:brightness-95 transition-all text-sm"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              Executive Capability Profile
+            </ProfileGateLink>
+            <Link
+              href="/contact#inquiry-form"
+              onClick={(e) => {
+                setOpen(false)
+                scheduleConsultation(e)
+              }}
+              className="pc-header-cta w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
+            >
+              <Calendar className="w-4 h-4 shrink-0" />
+              Discuss a Mandate
+            </Link>
+          </div>
+
+          {/* Appearance + account controls, separated from page links */}
+          <div className="px-4 pb-6 pt-3 border-t border-white/10 flex flex-col gap-3">
             <div className="flex items-center justify-between rounded-lg border border-white/10 px-3 py-2">
               <span className="pc-drawer-label text-sm font-semibold text-white/80">Appearance</span>
               <ThemeToggle className="pc-header-theme" />
@@ -336,23 +357,6 @@ export default function Header() {
                 </Link>
               </>
             ) : null}
-            <ProfileGateLink
-              className="pc-drawer-gold w-full flex items-center justify-center gap-2 px-4 py-3 border border-[#C9AD76] text-[#C9AD76] font-semibold rounded-lg hover:bg-[#C9AD76]/10 transition-colors text-sm"
-            >
-              <Download className="w-4 h-4 shrink-0" />
-              Executive Capability Profile
-            </ProfileGateLink>
-            <Link
-              href="/contact#inquiry-form"
-              onClick={(e) => {
-                setOpen(false)
-                scheduleConsultation(e)
-              }}
-              className="pc-header-cta w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#087F75] text-white font-semibold rounded-lg hover:bg-[#066860] transition-colors text-sm"
-            >
-              <Calendar className="w-4 h-4 shrink-0" />
-              Discuss a Mandate
-            </Link>
           </div>
         </div>
       )}

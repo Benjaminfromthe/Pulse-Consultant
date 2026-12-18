@@ -70,8 +70,8 @@ export default function IndustriesPage() {
           <Landmark className="w-4 h-4 shrink-0 text-[#C9AD76]" />
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-[#C9AD76] font-semibold">Institutional Sector Focus</span>
         </div>
-        <h1 className="font-headline-lg-mobile text-headline-lg-mobile text-white font-semibold leading-tight mb-3">
-          Sector Focus
+        <h1 className="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg text-white font-bold leading-tight mb-3 max-w-3xl">
+          Five institutional sectors. One independent advisory standard.
         </h1>
         <p className="font-body-md text-body-md text-white/70 leading-relaxed max-w-2xl">
           Five institutional sectors where our independent advisory expertise runs deepest —
