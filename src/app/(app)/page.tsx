@@ -43,19 +43,12 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full border border-[#C9AD76]/30 bg-[#C9AD76]/12 text-[#102337]"><span className="w-2 h-2 rounded-full bg-[#C9AD76]" /><span className="text-xs font-semibold uppercase tracking-wider">Independent Banking & Corporate Finance Strategy Advisor</span></div>
             <div>
               <h1 className="font-editorial text-4xl md:text-5xl xl:text-6xl tracking-[-0.03em] text-[#102337] leading-[1.05]">Institutional decisions, advanced with <span className="text-[#7A5C22] dark:text-[#C8A25E]">clarity.</span></h1>
-              <p className="mt-4 max-w-xl text-xs md:text-sm font-semibold uppercase tracking-[0.12em] text-[#59636E]">Confidential by default <span className="mx-1 text-[#7A5C22] dark:text-[#C8A25E]">|</span> Conflicts-checked <span className="mx-1 text-[#7A5C22] dark:text-[#C8A25E]">|</span> Senior-led, independent.</p>
+              <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-[#59636E]">Boards, banks, and institutional investors engage Pulse Consultant for decisions that must withstand scrutiny.</p>
             </div>
             <div className="flex flex-col items-start gap-3 pt-1">
               <a href="#mandate" onClick={discussMandate} className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C9AD76] text-[#102337] text-base font-bold rounded-lg shadow-md hover:bg-[#C9AD76]/85 transition-colors min-h-[52px]"><Calendar className="w-5 h-5 shrink-0" aria-hidden="true" /><span>Discuss a Mandate</span><ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <ProfileGateLink className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102337] hover:underline"><Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />Executive Capability Profile</ProfileGateLink>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#D9D7D0] pt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#59636E]">
-                <span>Independent Counsel</span>
-                <span aria-hidden="true" className="text-[#C9AD76]">·</span>
-                <span>Zero Distribution Conflicts</span>
-                <span aria-hidden="true" className="text-[#C9AD76]">·</span>
-                <span>Partner-Led Execution</span>
               </div>
             </div>
           </div>
@@ -71,17 +64,17 @@ export default function HomePage() {
               <div className="flex gap-3 py-4">
                 <span className="font-editorial mt-0.5 text-sm leading-none text-[#C9AD76]/80">01</span>
                 <Landmark className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Coverage</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Banking strategy, transactions, capital mobilization, and partnerships.</dd></div>
+                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Coverage</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Banking strategy, transactions, capital mobilization, and partnerships.</dd></div>
               </div>
               <div className="flex gap-3 py-4">
                 <span className="font-editorial mt-0.5 text-sm leading-none text-[#C9AD76]/80">02</span>
                 <ShieldCheck className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Governance</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Conflicts discipline, evidence standards, and confidentiality by default.</dd></div>
+                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Governance</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Conflicts discipline, evidence standards, and confidentiality by default.</dd></div>
               </div>
               <div className="flex gap-3 py-4">
                 <span className="font-editorial mt-0.5 text-sm leading-none text-[#C9AD76]/80">03</span>
                 <Workflow className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
-                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Formats</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Board counsel, focused mandate teams, diligence, and investor materials.</dd></div>
+                <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Formats</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Board counsel, focused mandate teams, diligence, and investor materials.</dd></div>
               </div>
             </dl>
           </aside>

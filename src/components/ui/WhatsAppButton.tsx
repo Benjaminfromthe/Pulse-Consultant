@@ -4,7 +4,7 @@ import GatedWhatsAppLink from '@/components/auth/GatedWhatsAppLink';
 
 export default function WhatsAppButton() {
   return (
-    <div className="fixed bottom-6 right-5 z-50 group lg:bottom-8 lg:right-8">
+    <div className="fixed bottom-6 right-5 z-50 group lg:bottom-10 lg:right-10">
       <GatedWhatsAppLink
         ariaLabel="Chat on WhatsApp"
         className="flex items-center justify-center h-12 w-12 rounded-full border border-[#C9AD76]/70 bg-[#0F2238] text-[#C9AD76] shadow-[0_8px_24px_rgba(16,36,61,0.28)] transition-colors hover:bg-[#102337]"

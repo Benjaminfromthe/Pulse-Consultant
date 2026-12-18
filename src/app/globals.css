@@ -837,31 +837,30 @@ button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.2
   color: var(--pc-header-gold) !important;
 }
 
+/* Header CTA is intentionally quieter than the hero's solid gold button. */
 .pc-site-header .pc-header-cta,
-.pc-site-header-drawer .pc-header-cta,
-.pc-site-header .pc-header-cta:hover,
-.pc-site-header-drawer .pc-header-cta:hover {
-  background-color: var(--pc-gold) !important;
-  color: var(--pc-header-bg) !important;
+.pc-site-header-drawer .pc-header-cta {
+  background-color: transparent !important;
+  border-color: var(--pc-header-gold) !important;
+  color: var(--pc-header-gold) !important;
 }
 .pc-site-header .pc-header-cta:hover,
 .pc-site-header-drawer .pc-header-cta:hover {
-  background-color: #B28A45 !important;
+  background-color: rgba(201, 173, 118, 0.12) !important;
+  color: var(--pc-header-gold) !important;
 }
 
-.pc-site-header .pc-header-theme button,
-.pc-site-header-drawer .pc-header-theme button {
+.pc-site-header .pc-header-theme,
+.pc-site-header-drawer .pc-header-theme {
   background-color: transparent !important;
-  color: var(--pc-header-fg-dim) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: var(--pc-header-fg-soft) !important;
 }
-.pc-site-header .pc-header-theme button:hover,
-.pc-site-header-drawer .pc-header-theme button:hover {
-  color: var(--pc-header-fg) !important;
-}
-.pc-site-header .pc-header-theme button[aria-pressed="true"],
-.pc-site-header-drawer .pc-header-theme button[aria-pressed="true"] {
-  background-color: var(--pc-header-gold) !important;
-  color: var(--pc-header-bg) !important;
+.pc-site-header .pc-header-theme:hover,
+.pc-site-header-drawer .pc-header-theme:hover {
+  border-color: var(--pc-header-gold) !important;
+  background-color: rgba(201, 173, 118, 0.12) !important;
+  color: var(--pc-header-gold) !important;
 }
 
 /* Dropdowns inside the navy bar are light surfaces: force dark ink. */
