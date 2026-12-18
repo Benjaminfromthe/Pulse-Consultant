@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Expand, Maximize, Pause, Play, Video, Volume2, VolumeX } from 'lucide-react'
 
-export default function ShowcaseVideo({ src, poster }: { src?: string; poster?: string }) {
+export default function ShowcaseVideo({
+  src,
+  poster,
+  fill = false,
+}: {
+  src?: string
+  poster?: string
+  fill?: boolean
+}) {
   const ref = useRef<HTMLVideoElement | null>(null)
   const shellRef = useRef<HTMLDivElement | null>(null)
   const [playing, setPlaying] = useState(false)
@@ -43,10 +51,16 @@ export default function ShowcaseVideo({ src, poster }: { src?: string; poster?: 
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto">
-      <div ref={shellRef} className="card-hover group relative aspect-video w-full overflow-hidden rounded-xl border border-[#E1DACB]/70 bg-[#0A1828] shadow-[0_12px_30px_-18px_rgba(10,24,40,0.6)] transition-colors hover:border-[#C8A25E] focus-within:border-[#C8A25E]" onMouseEnter={() => { /* hover spotlight via CSS; no autoplay */ }}>
+    <div className={fill ? 'h-full w-full' : 'mx-auto w-full max-w-5xl'}>
+      <div
+        ref={shellRef}
+        className={`card-hover group relative w-full overflow-hidden rounded-xl border border-[#E1DACB]/70 bg-[#0A1828] shadow-[0_12px_30px_-18px_rgba(10,24,40,0.6)] transition-colors hover:border-[#C8A25E] focus-within:border-[#C8A25E] ${
+          fill ? 'min-h-[340px] lg:h-full lg:min-h-full' : 'aspect-video'
+        }`}
+        onMouseEnter={() => { /* hover spotlight via CSS; no autoplay */ }}
+      >
         {hasSource ? (
-          <video ref={ref} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] group-focus-within:scale-[1.035]" src={videoSrc} poster={poster} muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false) }} aria-label="10-second platform showcase video" />
+          <video ref={ref} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] group-focus-within:scale-[1.035]" src={videoSrc} poster={poster} muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false) }} aria-label="Platform showcase video" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-[#102337]" aria-hidden="true"><div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(201,173,118,0.22),transparent_35%),linear-gradient(135deg,rgba(245,243,238,0.08),rgba(16,35,55,0.95))]" /><Video className="relative w-10 h-10 text-[#C9AD76] opacity-45 shrink-0" /></div>
         )}

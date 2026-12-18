@@ -39,24 +39,24 @@ export default function HomePage() {
     <div className="flex flex-col w-full text-[#59636E] bg-[#F5F3EE]">
       {/* 1. Above-the-fold hero + continuous showcase */}
       <section className="pc-hero-architecture relative w-full overflow-hidden px-margin-mobile pt-4 pb-8 md:px-margin-desktop md:pt-5 md:pb-10 bg-surface">
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <div className="flex flex-col gap-5">
-            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full border border-[#C9AD76]/30 bg-[#C9AD76]/12 text-[#102337]"><span className="w-2 h-2 rounded-full bg-[#C9AD76]" /><span className="text-xs font-semibold uppercase tracking-wider">Independent Banking & Corporate Finance Strategy Advisor</span></div>
+        <div className="relative z-10 mx-auto grid max-w-[1240px] grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+          <div className="flex h-full flex-col justify-between gap-8 rounded-2xl border border-[#E1DACB] bg-[#F6F3EC] p-7 shadow-[0_18px_45px_-25px_rgba(10,24,40,0.45)] transition-colors hover:border-[#C8A25E]/60 dark:border-white/10 dark:bg-[#0F2238] dark:hover:border-[#C8A25E]/50 md:p-9 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#C9AD76]/30 bg-[#C9AD76]/12 px-3 py-1 text-[#102337]"><span className="h-2 w-2 rounded-full bg-[#C9AD76]" /><span className="text-xs font-semibold uppercase tracking-wider">Independent Banking & Corporate Finance Strategy Advisor</span></div>
             <div>
-              <h1 className="font-editorial text-4xl md:text-5xl xl:text-6xl tracking-[-0.03em] text-[#102337] leading-[1.05]">Institutional decisions, advanced with <span className="text-[#7A5C22] dark:text-[#C8A25E]">clarity.</span></h1>
-              <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-[#59636E]">Boards, banks, and institutional investors engage Pulse Consultant for decisions that must withstand scrutiny.</p>
+              <h1 className="font-editorial text-[42px] leading-[1.06] tracking-[-0.02em] text-[#102337] sm:text-[52px] lg:text-[56px]">Institutional decisions, advanced with <span className="text-[#7A5C22] dark:text-[#C8A25E]">clarity.</span></h1>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#59636E] md:text-base">Boards, banks, and institutional investors engage Pulse Consultant for decisions that must withstand scrutiny.</p>
             </div>
-            <div className="flex flex-col items-start gap-3 pt-1">
-              <a href="#mandate" onClick={discussMandate} className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C9AD76] text-[#102337] text-base font-bold rounded-lg shadow-md hover:bg-[#C9AD76]/85 transition-colors min-h-[52px]"><Calendar className="w-5 h-5 shrink-0" aria-hidden="true" /><span>Discuss a Mandate</span><ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" /></a>
+            <div className="flex flex-col items-start gap-3">
+              <a href="#mandate" onClick={discussMandate} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#C9AD76] px-6 py-3.5 text-base font-bold text-[#102337] shadow-md transition-colors hover:bg-[#C9AD76]/85"><Calendar className="h-5 w-5 shrink-0" aria-hidden="true" /><span>Discuss a Mandate</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <ProfileGateLink className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102337] hover:underline"><Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />Executive Capability Profile</ProfileGateLink>
+                <ProfileGateLink className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#102337] hover:underline"><Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />Executive Capability Profile</ProfileGateLink>
               </div>
             </div>
           </div>
 
-          {/* Editorial video module: pillar-matched bezel, fixed aspect, no layout shift. */}
-          <div className="pc-video-bezel w-full min-w-0 rounded-2xl border border-[#E1DACB] p-2 shadow-[0_18px_45px_-25px_rgba(10,24,40,0.45)] transition-colors hover:border-[#C8A25E] focus-within:border-[#C8A25E] dark:border-white/10 dark:hover:border-[#C8A25E]/60 dark:focus-within:border-[#C8A25E]/60">
-            <ShowcaseVideo poster="/images/hero-pan-african-advisory.svg" />
+          {/* Equal-height video card with a restrained inner bezel. */}
+          <div className="pc-video-bezel flex h-full min-w-0 flex-col rounded-2xl border border-[#E1DACB] p-2 shadow-[0_18px_45px_-25px_rgba(10,24,40,0.45)] transition-colors hover:border-[#C8A25E] focus-within:border-[#C8A25E] dark:border-white/10 dark:hover:border-[#C8A25E]/60 dark:focus-within:border-[#C8A25E]/60 lg:col-span-6">
+            <ShowcaseVideo fill poster="/images/hero-pan-african-advisory.svg" />
           </div>
         </div>
       </section>
