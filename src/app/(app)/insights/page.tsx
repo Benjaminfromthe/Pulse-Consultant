@@ -35,8 +35,15 @@ export default async function InsightsPage() {
       payload.find({ collection: 'insights', where: { and: [{ isFeatured: { equals: true } }, { status: { equals: 'published' } }] }, limit: 3, sort: '-publishedAt', depth: 2 }),
       payload.find({ collection: 'insights', where: { status: { equals: 'published' } }, limit: 24, sort: '-publishedAt', depth: 2 }),
     ])
-    featured = featuredResult.docs.map(d => normalizeInsight(d as Record<string, unknown>))
-    all = allResult.docs.map(d => normalizeInsight(d as Record<string, unknown>))
+    // Only real, dated, substantive articles are published to the page.
+    const isDatedArticle = (item: ReturnType<typeof normalizeInsight>) =>
+      Boolean(item.slug && item.title && item.excerpt && item.publishedAt)
+    featured = featuredResult.docs
+      .map(d => normalizeInsight(d as Record<string, unknown>))
+      .filter(isDatedArticle)
+    all = allResult.docs
+      .map(d => normalizeInsight(d as Record<string, unknown>))
+      .filter(isDatedArticle)
   } catch {
     // DB unavailable
   }

@@ -167,6 +167,11 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
           </div>
         )}
 
+        <p className="mb-5 text-xs leading-relaxed text-[#59636E]">
+          Three details are enough to start. We review every inquiry for suitability and
+          conflicts before any discussion; nothing is shared publicly.
+        </p>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
           <div>
             <label htmlFor="fullName" className={labelClass}>
@@ -202,7 +207,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
           </div>
           <div>
             <label htmlFor="phone" className={labelClass}>
-              Phone Number *
+              Phone Number (optional)
             </label>
             <input
               id="phone"
@@ -217,7 +222,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
           </div>
           <div>
             <label htmlFor="company" className={labelClass}>
-              Company Name *
+              Company Name (optional)
             </label>
             <input
               id="company"
@@ -237,7 +242,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
           <div>
             <label htmlFor="service" className={labelClass}>
-              Consulting Service *
+              Consulting Service (optional)
             </label>
             <select id="service" className={inputClass} {...register('service')}>
               <option value="">Select a service…</option>
@@ -277,7 +282,7 @@ export default function InquiryForm({ prefilledService }: InquiryFormProps) {
           </div>
           <div>
             <label htmlFor="sector" className={labelClass}>
-              Industry Sector *
+              Industry Sector (optional)
             </label>
             <select id="sector" className={inputClass} {...register('sector')}>
               <option value="">Select your sector…</option>

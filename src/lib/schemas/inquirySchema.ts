@@ -25,20 +25,28 @@ export const SECTORS = [
 const trimmedOptionalText = (max: number, message: string) =>
   z.string().trim().max(max, message).optional()
 
+/** Optional select: an empty string means "not selected" and normalises to undefined. */
+const optionalEnum = (values: readonly string[], message: string) =>
+  z
+    .string()
+    .refine((value) => value === '' || values.includes(value), message)
+    .transform((value) => (value === '' ? undefined : value))
+    .optional()
+
 export const inquirySchema = z
   .object({
     fullName: z.string().min(2, 'Please enter your full name'),
     email: z.string().email('Please enter a valid email address'),
-    phone: z.string().min(7, 'Please enter a valid phone number'),
-    company: z.string().min(1, 'Please enter your company name'),
-    service: z.enum(
-      CONSULTING_SERVICES.map((s) => s.value) as [string, ...string[]],
-      { error: () => 'Please select a consulting service' }
+    phone: z.string().trim().max(40, 'Please keep the phone number under 40 characters').optional(),
+    company: z.string().trim().max(120, 'Please keep the company name under 120 characters').optional(),
+    service: optionalEnum(
+      CONSULTING_SERVICES.map((s) => s.value),
+      'Please select a valid consulting service'
     ),
     otherService: trimmedOptionalText(160, 'Please keep the service description under 160 characters'),
-    sector: z.enum(
-      SECTORS.map((s) => s.value) as [string, ...string[]],
-      { error: () => 'Please select your industry sector' }
+    sector: optionalEnum(
+      SECTORS.map((s) => s.value),
+      'Please select a valid industry sector'
     ),
     otherSector: trimmedOptionalText(160, 'Please keep the sector description under 160 characters'),
     message: z.string().min(20, 'Please describe your business challenge (min 20 characters)'),

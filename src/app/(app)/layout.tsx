@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { fontClassNames } from '@/lib/fonts';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import '../globals.css';
@@ -15,13 +15,6 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { themeInitScript } from '@/components/theme/themeScript';
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'https://pulseconsultant.com';
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
 
 const siteTitle =
   'Pulse Consultant | Strategy. Capital. Growth.';
@@ -87,7 +80,7 @@ export default async function AppLayout({
   return (
     <html
       lang={locale}
-      className={jakarta.variable}
+      className={fontClassNames}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

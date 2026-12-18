@@ -95,7 +95,7 @@ export default function UserMenu({
       {open && (
         <div
           id="account-menu"
-          className="pc-header-menu absolute right-0 top-full mt-1 z-50 min-w-[200px] bg-white rounded-xl shadow-xl border border-[#D9D7D0] p-1.5"
+          className="pc-header-menu absolute right-0 top-full mt-1 z-50 min-w-[210px] rounded-xl border border-[#E1DACB] bg-white p-1.5 shadow-lg ring-1 ring-[#C9AD76]/15"
           role="menu"
         >
           <div className="px-3 py-2 border-b border-[#D9D7D0] mb-1">

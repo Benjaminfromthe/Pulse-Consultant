@@ -1,19 +1,12 @@
 import type { Metadata } from 'next'
 import React from 'react'
 import Link from 'next/link'
-import { Plus_Jakarta_Sans } from 'next/font/google'
 import { ArrowLeft } from 'lucide-react'
+import { fontClassNames } from '@/lib/fonts'
 import AuthShowcase from '@/components/auth/AuthShowcase'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { themeInitScript } from '@/components/theme/themeScript'
 import '../globals.css'
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -21,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
+    <html lang="en" className={fontClassNames} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

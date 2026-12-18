@@ -80,11 +80,15 @@ export async function submitInquiry(
   const serviceLabel =
     inquiry.service === 'other'
       ? `Other: ${inquiry.otherService ?? ''}`
-      : CONSULTING_SERVICES.find((s) => s.value === inquiry.service)?.label ?? inquiry.service
+      : inquiry.service
+        ? CONSULTING_SERVICES.find((s) => s.value === inquiry.service)?.label ?? inquiry.service
+        : 'Not specified'
   const sectorLabel =
     inquiry.sector === 'other'
       ? `Other: ${inquiry.otherSector ?? ''}`
-      : SECTORS.find((s) => s.value === inquiry.sector)?.label ?? inquiry.sector
+      : inquiry.sector
+        ? SECTORS.find((s) => s.value === inquiry.sector)?.label ?? inquiry.sector
+        : 'Not specified'
 
   const notification = await sendAdvisorNotification({
     subject: `New Inquiry: ${serviceLabel} — ${inquiry.company}`,
@@ -95,8 +99,8 @@ export async function submitInquiry(
       rows: [
         { label: 'Name', value: inquiry.fullName },
         { label: 'Email', value: inquiry.email },
-        { label: 'Phone', value: inquiry.phone },
-        { label: 'Company', value: inquiry.company },
+        { label: 'Phone', value: inquiry.phone || 'Not provided' },
+        { label: 'Company', value: inquiry.company || 'Not provided' },
         { label: 'Service', value: serviceLabel },
         { label: 'Sector', value: sectorLabel },
       ],

@@ -114,7 +114,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="pc-site-header fixed top-0 inset-x-0 z-50 bg-[#102337] shadow-[0_2px_12px_rgba(16,36,61,0.25)]">
+      <header className="pc-site-header fixed top-0 inset-x-0 z-50 bg-[#102337] shadow-[0_2px_12px_rgba(16,36,61,0.25)] backdrop-blur-md">
         {/* ── Main nav row ── */}
         <div className="h-14 md:h-16 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
 

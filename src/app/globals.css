@@ -2,6 +2,9 @@
    No serif / swash fonts, no Material Symbols icon font, no remote @import. All icons are lucide-react. */
 @import "tailwindcss";
 
+/* The site's Light/Dark switch is driven by `data-theme`, not OS preference. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   /* ── Brand colors ── */
   --color-navy:    #102337;
@@ -68,26 +71,28 @@
   --color-slate-600:    #59636E;
   --color-border:       #D9D7D0;
 
-  /* ── Font family: SANS-SERIF ONLY ── */
-  --font-family-sans: var(--font-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-family-jakarta: var(--font-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  /* All Stitch "display/headline" font slots now map to Jakarta Sans too */
-  --font-family-display-lg:         var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-display-lg-mobile:  var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-display-md:         var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-display-md-mobile:  var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-headline-lg:        var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-headline-lg-mobile: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-headline-md:        var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-headline-sm:        var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-body-xl:            var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-body-lg:            var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-body-md:            var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-body-sm:            var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-label-lg:           var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-label-md:           var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-family-label-sm:           var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  /* ── Editorial type: Inter for UI, Fraunces for display + numerals ── */
+  --font-jakarta: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-family-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-family-jakarta: var(--font-jakarta);
+  --font-display: var(--font-fraunces), 'Fraunces', Georgia, serif;
+
+  --font-family-display-lg:         var(--font-display);
+  --font-family-display-lg-mobile:  var(--font-display);
+  --font-family-display-md:         var(--font-display);
+  --font-family-display-md-mobile:  var(--font-display);
+  --font-family-headline-lg:        var(--font-display);
+  --font-family-headline-lg-mobile: var(--font-display);
+  --font-family-headline-md:        var(--font-display);
+  --font-family-headline-sm:        var(--font-jakarta);
+  --font-family-body-xl:            var(--font-jakarta);
+  --font-family-body-lg:            var(--font-jakarta);
+  --font-family-body-md:            var(--font-jakarta);
+  --font-family-body-sm:            var(--font-jakarta);
+  --font-family-label-lg:           var(--font-jakarta);
+  --font-family-label-md:           var(--font-jakarta);
+  --font-family-label-sm:           var(--font-jakarta);
 
   /* ── Font size scale ── */
   --font-size-display-lg:        3.5rem;
@@ -341,6 +346,12 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+/* Explicit Fraunces treatment for major headings, numerals and lede accents. */
+.font-editorial {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+}
+
 .section-container {
   max-width: 80rem;
   margin-left: auto;
@@ -378,6 +389,15 @@ html {
   --pc-line: #D9D7D0;        /* hairline borders */
   --pc-subtle: #EFEBE1;      /* inset chips and quiet fills */
   --pc-overlay: rgba(16, 36, 61, 0.06);
+
+  /* Editorial tokens (contrast-aligned) */
+  --pc-navy-deep: #0A1828;
+  --pc-navy-rich: #0F2238;
+  --pc-gold: #C8A25E;
+  --pc-gold-ink: #7A5C22;
+  --pc-ivory: #F6F3EC;
+  --pc-border-strong: #E1DACB;
+  --pc-muted-strong: #5B6470;
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -821,12 +841,12 @@ button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.2
 .pc-site-header-drawer .pc-header-cta,
 .pc-site-header .pc-header-cta:hover,
 .pc-site-header-drawer .pc-header-cta:hover {
-  background-color: var(--pc-header-cta) !important;
-  color: var(--pc-header-fg) !important;
+  background-color: var(--pc-gold) !important;
+  color: var(--pc-header-bg) !important;
 }
 .pc-site-header .pc-header-cta:hover,
 .pc-site-header-drawer .pc-header-cta:hover {
-  background-color: var(--pc-header-cta-hover) !important;
+  background-color: #B28A45 !important;
 }
 
 .pc-site-header .pc-header-theme button,
@@ -955,4 +975,21 @@ button, a, [role="menuitem"] { -webkit-tap-highlight-color: rgba(201,173,118,0.2
 }
 html[data-theme="dark"] .pc-hero-architecture::after {
   opacity: 0.22;
+}
+
+/* One primary action language: gold fill with deep-navy ink. This targets
+   actual button/anchor CTAs only, leaving teal badges and accents untouched. */
+button.bg-teal,
+a.bg-teal,
+button.bg-\[\#087F75\],
+a.bg-\[\#087F75\] {
+  background-color: var(--pc-gold) !important;
+  color: var(--pc-navy-deep) !important;
+}
+button.bg-teal:hover,
+a.bg-teal:hover,
+button.bg-\[\#087F75\]:hover,
+a.bg-\[\#087F75\]:hover {
+  background-color: #B28A45 !important;
+  color: var(--pc-navy-deep) !important;
 }

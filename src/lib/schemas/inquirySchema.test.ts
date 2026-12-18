@@ -12,6 +12,15 @@ const base = {
 }
 
 describe('inquirySchema', () => {
+  it('accepts an inquiry with only the three required fields', () => {
+    const result = inquirySchema.safeParse({
+      fullName: 'Ada Lovelace',
+      email: 'ada@example.com',
+      message: 'We need support preparing a board-level strategy review this quarter.',
+    })
+    expect(result.success).toBe(true)
+  })
+
   it('accepts a standard inquiry without custom Other text', () => {
     const result = inquirySchema.safeParse({ ...base, otherService: undefined, otherSector: undefined })
     expect(result.success).toBe(true)
