@@ -38,7 +38,7 @@ export default function HomePage() {
     <div className="flex flex-col w-full text-[#59636E] bg-[#F5F3EE]">
       {/* 1. Above-the-fold hero + continuous showcase */}
       <section className="w-full px-margin-mobile pt-4 pb-8 md:px-margin-desktop md:pt-5 md:pb-10 bg-surface">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div className="flex flex-col gap-5">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full border border-[#C9AD76]/30 bg-[#C9AD76]/12 text-[#102337]"><span className="w-2 h-2 rounded-full bg-[#C9AD76]" /><span className="text-xs font-semibold uppercase tracking-wider">Independent Banking & Corporate Finance Strategy Advisor</span></div>
             <div>
@@ -55,23 +55,23 @@ export default function HomePage() {
           </div>
 
           {/* Desktop-only editorial anchor: authority without video or extra CTAs. */}
-          <aside className="hidden lg:block rounded-2xl border border-[#C9AD76]/50 bg-[#102337] p-7 text-white shadow-[0_30px_70px_-40px_rgba(16,36,61,0.75)]" aria-label="Advisory mandate summary">
+          <aside className="pc-mandate-card hidden lg:block rounded-2xl border border-[#C9AD76]/50 bg-[#102337] px-7 pb-7 pt-6 text-white shadow-[0_30px_70px_-40px_rgba(16,36,61,0.75)]" aria-label="Advisory mandate summary">
             <div className="flex items-center gap-2 text-[#C9AD76]">
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ShieldCheck className="pc-mandate-icon h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">Institutional mandate summary</span>
             </div>
             <h2 className="mt-4 text-xl font-bold leading-snug">Scoped advice for decisions that cannot be improvised.</h2>
             <dl className="mt-6 divide-y divide-white/10 border-t border-white/10">
               <div className="flex gap-4 py-4">
-                <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
+                <Landmark className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
                 <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Coverage</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Banking strategy, transactions, capital mobilization, and partnerships.</dd></div>
               </div>
               <div className="flex gap-4 py-4">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
+                <ShieldCheck className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
                 <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Governance</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Conflicts discipline, evidence standards, and confidentiality by default.</dd></div>
               </div>
               <div className="flex gap-4 py-4">
-                <Workflow className="mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
+                <Workflow className="pc-mandate-icon mt-0.5 h-4 w-4 shrink-0 text-[#C9AD76]" aria-hidden="true" />
                 <div><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">Formats</dt><dd className="mt-1 text-sm leading-relaxed text-white/80">Board counsel, focused mandate teams, diligence, and investor materials.</dd></div>
               </div>
             </dl>
